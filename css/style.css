@@ -561,7 +561,7 @@ a { color: var(--gold-2); }
 .stage[data-phase="results"] :is(.stage-shake, .stage-tray, .stage-controls) { display: none; }
 .stage[data-phase="results"] .stage-flood { opacity: 0.35; }
 .stage[data-phase="results"] .stage-rays { opacity: 0.2; --ray: color-mix(in srgb, var(--tell) 30%, transparent); }
-#results-title { margin: 0; font-family: var(--display); font-size: clamp(30px, 5vw, 54px); letter-spacing: 0.12em; color: var(--gold); text-shadow: var(--outline-red), 0 0 24px #ffb34788; animation: pop-in 0.4s both; }
+#results-title { outline: none; margin: 0; font-family: var(--display); font-size: clamp(30px, 5vw, 54px); letter-spacing: 0.12em; color: var(--gold); text-shadow: var(--outline-red), 0 0 24px #ffb34788; animation: pop-in 0.4s both; }
 .results-summary { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; }
 .tally, .tally-new { padding: 4px 12px; border-radius: 99px; font-weight: 800; font-size: 14px; }
 .tally { color: #fff; border: 1.5px solid var(--rc); background: color-mix(in srgb, var(--rc) 28%, #000a); }

@@ -267,6 +267,28 @@ def run_main_checks(browser, base, cards, ur):
     check('keyboard focus is visible', focus_ring not in ('none', ''), focus_ring)
     context.close()
 
+    # Holding Enter on 十連抽: the key pulls once, and its auto-repeat neither runs through the
+    # cards nor closes the results. Playwright sends repeat=true for a key that is already down.
+    context, page = open_page(browser, 1440, 900)
+    page.clock.install()
+    load(page, f'{base}?seed=7')
+    page.focus('#pull-10')
+    page.keyboard.down('Enter')
+    trail = []
+    for _ in range(400):
+        page.keyboard.down('Enter')
+        page.clock.run_for(100)
+        trail.append(phase(page))
+        if trail[-20:] == ['results'] * 20:
+            break
+    page.keyboard.up('Enter')
+    check('holding Enter through a ten-pull leaves the results open',
+          phase(page) == 'results' and saved(page)['totalPulls'] == 10,
+          f"{' > '.join(dict.fromkeys(trail))}, saved pulls {saved(page)['totalPulls']}")
+    check('results move focus to their title', page.evaluate('document.activeElement.id') == 'results-title',
+          page.evaluate('document.activeElement.id || document.activeElement.tagName'))
+    context.close()
+
     # Collection after 30 pulls, both sizes.
     context, page = open_page(browser, 1440, 900)
     load(page, f'{base}?seed=7')

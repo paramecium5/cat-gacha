@@ -83,7 +83,7 @@ function resultAction(act) {
 }
 
 document.addEventListener('keydown', (e) => {
-  if (seq.phase === 'idle') return;
+  if (seq.phase === 'idle' || e.repeat) return; // a held key acts once
   if (e.key === 'Escape') {
     e.preventDefault();
     dispatch({ type: seq.phase === 'results' ? 'CLOSE' : 'SKIP' });

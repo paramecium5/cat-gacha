@@ -36,7 +36,7 @@ Escalation lives in one table in `js/machine.js` (phase durations) and in CSS ke
 
 Durations in milliseconds: `summon` 1500. `omen` 900 (N), 1000 (R), 1400 (SR), 2000 (SSR), 3000 (UR) by the best card. `jackpot` 2600 (SSR), 4400 (UR). `reveal` 650, 750, 1000, 1500 and 1900 from N to UR. Reduced motion halves every duration.
 
-Space and Enter send `ADVANCE`. Esc sends `SKIP`, or `CLOSE` on the results screen. A tap on the stage sends `ADVANCE`. A LOADED event from an earlier batch is ignored, so a late image load cannot skip the next pull's tell.
+Space and Enter send `ADVANCE`. Esc sends `SKIP`, or `CLOSE` on the results screen. Auto-repeat from a held key is ignored, and the results screen focuses its title, not a button, so a held Enter cannot run through the cards or press 收下. A tap on the stage sends `ADVANCE`. A LOADED event from an earlier batch is ignored, so a late image load cannot skip the next pull's tell.
 
 ## Code layout
 

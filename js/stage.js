@@ -167,7 +167,7 @@ export function createStage(root, { reducedMotion, onAction }) {
         </li>`).join('');
       say('');
       sfx.results();
-      el('[data-act="close"]').focus({ preventScroll: true });
+      el('#results-title').focus({ preventScroll: true });
     },
   };
 

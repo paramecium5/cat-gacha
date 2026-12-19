@@ -60,6 +60,10 @@ def load(page, url):
     page.evaluate('window.__sameDocument = true')
 
 
+def chip(row, key):
+    return f'.chip[data-row="{row}"][data-key="{key}"]'
+
+
 def phase(page):
     return page.get_attribute('#stage', 'data-phase')
 
@@ -318,26 +322,45 @@ def run_main_checks(browser, base, cards, ur):
         return page.eval_on_selector_all('#grid > li', '''els => els.map(li =>
             li.querySelector('.card-button')?.dataset.id ?? li.querySelector('.card-no').textContent)''')
 
-    page.click('[data-filter="owned"]')
+    def grid_numbers():
+        return page.eval_on_selector_all('#grid .card-no', 'els => els.map(e => e.textContent)')
+
+    def numbers(keep):
+        return [f'No.{i + 1:03d}' for i, c in enumerate(cards) if keep(c)]
+
+    page.click(chip('own', 'owned'))
     check('filter 已擁有', page.locator('#grid > li').count() == len(owned_ids))
-    page.click('[data-filter="missing"]')
+    page.click(chip('own', 'missing'))
     check('filter 未擁有', page.locator('#grid > li').count() == len(cards) - len(owned_ids))
+    page.click(chip('own', 'all'))
     for rarity in RANK:
-        page.click(f'[data-filter="{rarity}"]')
+        page.click(chip('rarity', rarity))
         want = sum(c['rarity'] == rarity for c in cards)
         if page.locator('#grid > li').count() != want:
             check(f'filter {rarity}', False, f"{page.locator('#grid > li').count()} != {want}")
             break
     else:
         check('filter by each rarity', True)
-    page.click('[data-filter="all"]')
-    page.click('[data-sort="rarity"]')
+    wrong = []
+    for own in ('owned', 'missing'):
+        page.click(chip('own', own))
+        for rarity in RANK:
+            page.click(chip('rarity', rarity))
+            want = numbers(lambda c: c['rarity'] == rarity and (c['id'] in save['cards']) == (own == 'owned'))
+            if grid_numbers() != want:
+                wrong.append(f'{own}+{rarity}: {grid_numbers()} != {want}')
+    pressed = page.eval_on_selector_all('.chip[aria-pressed="true"]', 'els => els.map(e => e.dataset.key)')
+    check('ownership and rarity filters combine', not wrong and pressed == ['missing', 'UR', 'no'],
+          f"{wrong or 'all 10 pairs match'}, pressed {pressed}")
+    page.click(chip('own', 'all'))
+    page.click(chip('rarity', 'all'))
+    page.click(chip('sort', 'rarity'))
     ranks = page.eval_on_selector_all('#grid .card', 'els => els.map(e => e.dataset.rarity)')
     check('sort 稀有度', all(RANK[a] >= RANK[b] for a, b in zip(ranks, ranks[1:])))
-    page.click('[data-sort="recent"]')
+    page.click(chip('sort', 'recent'))
     newest = max(save['cards'].items(), key=lambda kv: kv[1]['last'])[0]
     check('sort 最近獲得', grid_ids()[0] == newest, f'first {grid_ids()[0]}, newest {newest}')
-    page.click('[data-sort="no"]')
+    page.click(chip('sort', 'no'))
 
     # Card detail: opens on click, tilts with the pointer, back button closes it.
     first = owned_ids[0]
@@ -438,13 +461,14 @@ def run_reduced_motion(browser, base, ur):
 
 
 def run_synthetic_200(cards):
-    """A temporary copy of the site with 200 cards, built by repeating the sample under new ids."""
+    """A temporary copy of the site with 200 cards and no SSR, built by repeating the sample under new ids."""
     tmp = Path(tempfile.mkdtemp(prefix='cat-gacha-200-'))
     site = tmp / 'site'
     shutil.copytree(OUT, site, ignore=shutil.ignore_patterns('shots', 'tests', 'tools'))
+    sample = [c for c in cards if c['rarity'] != 'SSR']
     big = []
     for i in range(200):
-        base = cards[i % len(cards)]
+        base = sample[i % len(sample)]
         big.append({**base, 'id': f'x{i + 1:03d}', 'name': f"{base['name'][:5]}{i + 1}"})
     (site / 'data/cards.json').write_text(json.dumps({'version': 1, 'cards': big}, ensure_ascii=False))
     server, base_url = serve(site)
@@ -457,13 +481,19 @@ def run_synthetic_200(cards):
             page.click('.tabs a[data-route="collection"]')
             page.wait_for_selector('#grid > li')
             check('200 cards: grid shows all', page.locator('#grid > li').count() == 200)
+            progress = page.inner_text('#rarity-progress [data-rarity="SSR"] .rp-count')
+            page.click(chip('rarity', 'SSR'))
+            check('200 cards: a rarity with no cards shows 本池無', progress == '本池無'
+                  and page.locator('#grid > li').count() == 0 and '本池無' in page.inner_text('#empty'),
+                  f"progress {progress!r}, empty grid says {page.inner_text('#empty')!r}")
+            page.click(chip('rarity', 'all'))
             timings = {}
-            for key in ['owned', 'missing', 'SR', 'all']:
-                timings[key] = page.evaluate('''key => new Promise(done => {
+            for row, key in [('own', 'owned'), ('own', 'missing'), ('own', 'all'), ('rarity', 'SR'), ('rarity', 'all')]:
+                timings[f'{row}:{key}'] = page.evaluate('''selector => new Promise(done => {
                     const t0 = performance.now();
-                    document.querySelector(`[data-filter="${key}"]`).click();
+                    document.querySelector(selector).click();
                     requestAnimationFrame(() => requestAnimationFrame(() => done(Math.round(performance.now() - t0))));
-                })''', key)
+                })''', chip(row, key))
             check('200 cards: filter to next frame under 100 ms', max(timings.values()) < 100, timings)
             scroll = page.evaluate('''() => new Promise(done => {
                 const end = document.documentElement.scrollHeight - innerHeight;

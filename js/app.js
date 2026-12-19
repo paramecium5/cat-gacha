@@ -18,7 +18,7 @@ let seq = IDLE;
 let seqTimer = 0;
 let lastView = null;
 let detailPushed = false;
-const view = { filter: 'all', sort: 'no' };
+const view = { own: 'all', rarity: 'all', sort: 'no' };
 
 const stage = createStage($('#stage'), { reducedMotion, onAction: resultAction });
 
@@ -132,21 +132,29 @@ function renderTicker() {
 
 // ---- Collection view
 
-const FILTERS = [
-  ['all', '全部', () => true],
-  ['owned', '已擁有', (e) => e.own],
-  ['missing', '未擁有', (e) => !e.own],
-  ...RARITIES.slice().reverse().map((r) => [r, rarityText(r), (e) => e.card.rarity === r]),
-];
-const SORTS = [
-  ['no', '編號', (a, b) => a.card.no - b.card.no],
-  ['rarity', '稀有度', (a, b) => rank(b.card.rarity) - rank(a.card.rarity) || a.card.no - b.card.no],
-  ['recent', '最近獲得', (a, b) => (b.own?.last ?? -1) - (a.own?.last ?? -1) || a.card.no - b.card.no],
-];
+// Each chip row sets one key of `view`: two filters that combine, and the sort.
+const CHIP_ROWS = {
+  own: [
+    ['all', '全部', () => true],
+    ['owned', '已擁有', (e) => e.own],
+    ['missing', '未擁有', (e) => !e.own],
+  ],
+  rarity: [
+    ['all', '全稀有度', () => true],
+    ...RARITIES.slice().reverse().map((r) => [r, rarityText(r), (e) => e.card.rarity === r]),
+  ],
+  sort: [
+    ['no', '編號', (a, b) => a.card.no - b.card.no],
+    ['rarity', '稀有度', (a, b) => rank(b.card.rarity) - rank(a.card.rarity) || a.card.no - b.card.no],
+    ['recent', '最近獲得', (a, b) => (b.own?.last ?? -1) - (a.own?.last ?? -1) || a.card.no - b.card.no],
+  ],
+};
+const chosen = (row) => CHIP_ROWS[row].find(([key]) => key === view[row])[2];
 
-function chipsHTML(list, active, kind) {
-  return list.map(([key, label]) => `<button type="button" class="chip" data-${kind}="${key}"
-    ${key in RARITY_INFO ? `data-rarity="${key}"` : ''} aria-pressed="${key === active}">${label}</button>`).join('');
+// Rendered once, so a chip keeps keyboard focus after it is pressed.
+for (const [row, chips] of Object.entries(CHIP_ROWS)) {
+  $(`#chips-${row}`).innerHTML = chips.map(([key, label]) => `<button type="button" class="chip" data-row="${row}"
+    data-key="${key}" ${key in RARITY_INFO ? `data-rarity="${key}"` : ''} aria-pressed="false">${label}</button>`).join('');
 }
 
 function renderCollection() {
@@ -163,29 +171,32 @@ function renderCollection() {
     const have = owned.filter((e) => e.card.rarity === r).length;
     return `<li data-rarity="${r}"><span class="rp-label">${rarityText(r)}</span>
       <span class="rp-bar"><i style="--fill:${all ? have / all : 0}"></i></span>
-      <span class="rp-count">${have} / ${all}</span></li>`;
+      <span class="rp-count">${all ? `${have} / ${all}` : '本池無'}</span></li>`;
   }).join('');
 
-  $('#filters').innerHTML = chipsHTML(FILTERS, view.filter, 'filter');
-  $('#sorts').innerHTML = chipsHTML(SORTS, view.sort, 'sort');
-  const keep = FILTERS.find(([k]) => k === view.filter)[2];
-  const order = SORTS.find(([k]) => k === view.sort)[2];
-  const shown = entries.filter(keep).sort(order);
+  for (const chip of document.querySelectorAll('.chip[data-row]')) {
+    chip.setAttribute('aria-pressed', chip.dataset.key === view[chip.dataset.row]);
+  }
+  const keepOwn = chosen('own');
+  const keepRarity = chosen('rarity');
+  const shown = entries.filter((e) => keepOwn(e) && keepRarity(e)).sort(chosen('sort'));
   $('#grid').innerHTML = shown.map(({ card, own }) => (own
     ? `<li><button type="button" class="card-button" data-id="${esc(card.id)}"
         aria-label="${esc(`${cardNo(card)} ${card.name}，${rarityText(card.rarity)}，持有 ${own.count} 張`)}">
         ${cardHTML(card, { lazy: true })}<span class="count">×${own.count}</span></button></li>`
     : `<li aria-label="${esc(`${cardNo(card)}，${rarityText(card.rarity)}，尚未入手`)}">${lockedCardHTML(card)}</li>`)).join('');
-  $('#empty').hidden = shown.length > 0;
+  const empty = $('#empty');
+  empty.hidden = shown.length > 0;
+  empty.textContent = view.rarity in RARITY_INFO && !pool.byRarity[view.rarity].length
+    ? `本池無${RARITY_INFO[view.rarity].label}卡，喵祖還沒把這種醜貓放進籤筒。`
+    : '這裡空空如也，跟抽完卡的錢包一樣。';
 }
 
-$('#filters').addEventListener('click', (e) => {
-  const key = e.target.closest('[data-filter]')?.dataset.filter;
-  if (key) { view.filter = key; renderCollection(); }
-});
-$('#sorts').addEventListener('click', (e) => {
-  const key = e.target.closest('[data-sort]')?.dataset.sort;
-  if (key) { view.sort = key; renderCollection(); }
+$('.col-controls').addEventListener('click', (e) => {
+  const chip = e.target.closest('[data-row]');
+  if (!chip) return;
+  view[chip.dataset.row] = chip.dataset.key;
+  renderCollection();
 });
 $('#grid').addEventListener('click', (e) => {
   const id = e.target.closest('.card-button')?.dataset.id;

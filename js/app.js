@@ -248,8 +248,11 @@ detail.addEventListener('pointerleave', () => {
 
 const confirmDialog = $('#confirm');
 $('#reset').addEventListener('click', () => confirmDialog.showModal());
+// returnValue outlives the dialog, and a close with no choice (Esc, per the spec) keeps the old one.
 confirmDialog.addEventListener('close', () => {
-  if (confirmDialog.returnValue !== 'reset') return;
+  const confirmed = confirmDialog.returnValue === 'reset';
+  confirmDialog.returnValue = '';
+  if (!confirmed) return;
   player = emptyPlayer();
   savePlayer(player);
   renderStats();

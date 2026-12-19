@@ -359,6 +359,23 @@ def run_main_checks(browser, base, cards, ur):
     page.click('#confirm button[value="reset"]')
     page.wait_for_timeout(100)
     check('reset confirm clears the collection', saved(page)['totalPulls'] == 0 and page.inner_text('#overall-owned') == '0')
+    page.click('.tabs a[data-route="gacha"]')
+    ten_pulls_skipped(page, 1)
+    page.click('.tabs a[data-route="collection"]')
+    page.wait_for_selector('.view[data-view="collection"]:not([hidden])')
+    owned = page.inner_text('#overall-owned')
+    # Chromium clears returnValue on Esc. The spec, which Firefox and Safari follow, closes with no
+    # result and keeps the old one, the same as requestClose(). Both must leave the collection alone.
+    for name, close in [('a close with no choice', lambda: page.evaluate('document.querySelector("#confirm").requestClose()')),
+                        ('Esc', lambda: page.keyboard.press('Escape'))]:
+        page.click('#reset')
+        page.wait_for_selector('#confirm[open]')
+        close()
+        page.wait_for_function('!document.querySelector("#confirm").open')
+        page.wait_for_timeout(50)
+        check(f'{name} after an earlier reset keeps the collection',
+              saved(page)['totalPulls'] == 10 and page.inner_text('#overall-owned') == owned,
+              f"saved pulls {saved(page)['totalPulls']}, owned {page.inner_text('#overall-owned')} (was {owned})")
 
     # Mute persists across reloads.
     page.click('.topbar .mute')

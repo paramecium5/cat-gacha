@@ -79,5 +79,5 @@ Last run, on the interim 120-card set:
 - The storyboard steps a fake clock and paused CSS animations by 250 ms, so an animation that starts inside a step shows up at the next frame boundary.
 - The verify run's seed has a UR but no SSR, so only manual runs (seed 1) covered the SSR moment.
 - The contract does not say what pity does when SSR has no cards. Rule 2 runs inside the guaranteed set, so pity then always gives UR.
-- `shots/` holds about 80 MB of PNG frames and is ignored by git. Keep it out of the deploy.
+- `shots/` holds about 93 MB of PNG frames and is ignored by git. Keep it out of the deploy.
 - On touch screens, a drag that starts on the detail card tilts the card and does not scroll the dialog.

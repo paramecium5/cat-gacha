@@ -1,4 +1,3 @@
-// Particle bursts on one full-screen canvas. The loop runs only while particles or emitters live.
 let canvas = null;
 let g = null;
 let width = 0;
@@ -40,7 +39,6 @@ function add(p) {
 }
 
 const KINDS = {
-  // A ring of sparks from one point.
   sparkle({ x = width / 2, y = height / 2, rarity = 'SR', n = 48, speed = 7 }) {
     for (let i = 0; i < n; i++) {
       const a = (i / n) * Math.PI * 2 + rand(-0.1, 0.1);
@@ -49,7 +47,6 @@ const KINDS = {
         color: pick(PALETTE[rarity]), shape: 'star', drag: 0.94 });
     }
   },
-  // A string of firecrackers popping: small red and gold paper bits plus a flash dot.
   firecracker({ x = rand(0, width), y = rand(height * 0.55, height), n = 26 }) {
     add({ x, y, vx: 0, vy: 0, life: 0.12, size: 26, color: '#fff6c9', shape: 'flash' });
     for (let i = 0; i < n; i++) {
@@ -59,7 +56,6 @@ const KINDS = {
         color: pick(['#ff2d2d', '#ff2d2d', '#ffd447', '#ffefb0']), shape: 'rect', spin: rand(-0.4, 0.4), gravity: 0.25, drag: 0.95 });
     }
   },
-  // Gold joss paper drifting down.
   paper({ n = 30 }) {
     for (let i = 0; i < n; i++) {
       add({ x: rand(0, width), y: rand(-height * 0.4, -10), vx: rand(-1, 1), vy: rand(1.5, 3.5), life: rand(2.5, 4),
@@ -67,7 +63,6 @@ const KINDS = {
         sway: rand(0.5, 1.5), drag: 1 });
     }
   },
-  // A firework shell bursting high on screen.
   firework({ x = rand(width * 0.15, width * 0.85), y = rand(height * 0.1, height * 0.45), rarity = 'UR', n = 70 }) {
     const color = pick(PALETTE[rarity]);
     for (let i = 0; i < n; i++) {
@@ -85,7 +80,6 @@ export function burst(kind, options = {}) {
   run();
 }
 
-// Fires `kind` every `every` seconds for `seconds`. Emitters tick inside the animation loop.
 export function emit(kind, seconds, every, options = {}) {
   if (!g) return;
   emitters.push({ kind, left: seconds, every, wait: 0, options });

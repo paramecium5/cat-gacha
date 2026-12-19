@@ -1,5 +1,3 @@
-// Presents the pull sequence. `present` is called once per phase change with the new state;
-// each phase has one entry in ENTER, and CSS keyed on data-phase does the rest.
 import { RARITY_INFO, RARITIES, atLeast } from './rules.js';
 import { current } from './machine.js';
 import { cardHTML, esc, rarityText } from './cards.js';
@@ -22,17 +20,14 @@ const REACTIONS = {
   UR: ['神話！！喵祖顯靈！！', '這張可以傳家了'],
 };
 
-// An SSR or UR card's back glows at the end of its jackpot, then the card flips into the spotlight.
 const SPOT = {
   SSR: { seal: '大吉', ribbon: '★★★★ SSR 傳說 ★★★★ 金光閃閃 大吉大利 ' },
   UR: { seal: '籤王', ribbon: '★★★★★ UR 神話 ★★★★★ 籤王出世 全廟起立 ' },
 };
-// Beats inside a phase, as a share of its duration. CSS reads them as --tease-at and --seal-at.
-const TEASE_AT = 0.64; // the jackpot gives the screen to the glowing card back
-const SEAL_AT = 0.2; // the seal lands on the card in the spotlight
+const TEASE_AT = 0.64;
+const SEAL_AT = 0.2;
 const CARD_BACK = '<div class="flip-back" aria-hidden="true"><span>喵</span></div>';
 
-// The results headline, by the best card in the pull.
 const HEADLINE = {
   N: '蛤？就這樣？',
   R: '還行啦，小確幸也是一種幸福',
@@ -66,7 +61,6 @@ export function createStage(root, { reducedMotion, onAction }) {
     line.textContent = text;
     caption.replaceChildren(line);
   };
-  // CSS animations restart when data-phase changes. Within one phase, each card gets a fresh node.
   function fillTray(s, filledThrough) {
     tray.querySelectorAll('li').forEach((li, i) => {
       li.classList.toggle('now', i === s.index);

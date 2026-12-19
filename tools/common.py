@@ -1,8 +1,3 @@
-"""Shared paths, cached HTTP and license parsing for the cat card corpus tools.
-
-Every script takes OUT as an optional first argument. Without it, OUT is the
-parent of this tools/ folder, so the scripts keep working after a copy.
-"""
 import hashlib
 import html
 import json
@@ -76,7 +71,6 @@ def build_url(base: str, params: dict) -> str:
 
 
 def api_json(base: str, params: dict) -> dict:
-    """GET a JSON API response, cached by its full URL."""
     url = build_url(base, params)
     host = urllib.parse.urlsplit(url).hostname
     path = CACHE / "api" / host / (hashlib.sha1(url.encode()).hexdigest()[:20] + ".json")
@@ -110,7 +104,6 @@ def strip_html(s: str) -> str:
 
 
 def clean_author(s: str) -> str:
-    """Drop Commons boilerplate around a credited name."""
     m = re.match(r"No machine-readable author provided\.\s*(.+?) assumed", s)
     if m:
         return m.group(1)
@@ -122,11 +115,6 @@ _VERSIONS = {"1.0", "2.0", "2.5", "3.0", "4.0"}
 
 
 def parse_license(text: str):
-    """Map a license name to (label, url), or None when it is not allowed.
-
-    Allowed: CC0, Public Domain Mark or public domain, CC BY, CC BY-SA.
-    Anything with NC or ND, GFDL-only, or an unknown name is rejected.
-    """
     t = (text or "").strip()
     low = t.lower()
     if re.fullmatch(r"cc0(?: 1\.0)?(?: universal)?", low) or low in {"cc-zero", "cc0 1.0 universal"}:
@@ -146,11 +134,6 @@ _AUTHOR_NOISE = {"photographer", "photog", "unknown", "author", "the", "and", "o
 
 
 def author_key(author: str) -> frozenset:
-    """Same photographer under different spellings maps to the same key.
-
-    Drops Flickr's "from <place>" suffix, life dates and word order, so
-    "Frees, Harry Whittier, 1879-1953, photographer" equals "Harry Whittier Frees".
-    """
     name = re.split(r" from ", author or "", maxsplit=1)[0].lower()
     return frozenset(w for w in re.findall(r"[^\W\d_]+", name) if w not in _AUTHOR_NOISE)
 
@@ -167,9 +150,7 @@ STANDARD_WIDTHS = (1920, 1280, 960, 500)
 
 
 def full_url(rec: dict) -> str:
-    """Best download URL up to about 1600 px on the long side.
-
-    Commons serves originals under a strict rate limit, so prefer its
+    """Commons serves originals under a strict rate limit, so prefer its
     standard thumbnail widths, which come from the CDN. Fall back to the
     original only when no standard width keeps a long side of 720 px.
     """

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Drive the site in headless Chromium, save screenshots to shots/, and check behavior.
 
-Run: ~/.venvs/onetake/bin/python tools/verify.py
+Run with Playwright for Python installed: python3 tools/verify.py
 Exits 1 when a check fails or the console shows an error or warning.
 """
 import json
@@ -91,8 +91,6 @@ def find_seed(cards_file, rarity='UR'):
     return json.loads(out)
 
 
-# Freezes CSS animations and steps them together with Playwright's fake clock, so frame k shows
-# the sequence exactly k * 250 ms after the click, however slow each screenshot is.
 STEP_ANIMATIONS = """ms => {
     for (const a of document.getAnimations()) {
         if (a.frozenByCapture) a.currentTime = (a.currentTime ?? 0) + ms;
@@ -102,7 +100,6 @@ STEP_ANIMATIONS = """ms => {
 
 
 def capture_sequence(page):
-    """One PNG per 250 ms of sequence time, from the click until the results screen settles."""
     for old in SHOTS.glob('seq-*.png'):
         old.unlink()
     frames = []
@@ -137,7 +134,6 @@ def capture_sequence(page):
     return frames, unloaded_reveals
 
 
-# Real time, no fake clock: how evenly does the page itself produce frames during the UR pull?
 FRAME_PACING = """() => new Promise(done => {
     const deltas = []; let last = performance.now();
     function frame(now) {
@@ -180,7 +176,6 @@ def main():
 def run_main_checks(browser, base, cards, ur):
     by_id = {c['id']: c for c in cards}
 
-    # Idle gacha view at both sizes.
     for width, height in [(1440, 900), (390, 844), (360, 740)]:
         context, page = open_page(browser, width, height)
         load(page, base)
@@ -200,7 +195,6 @@ def run_main_checks(browser, base, cards, ur):
             check('no horizontal overflow at 390', not page.evaluate('document.documentElement.scrollWidth > window.innerWidth'))
         context.close()
 
-    # Audio: no AudioContext before a gesture, a running one after the first pull.
     context, page = open_page(browser, 1440, 900)
     context.add_init_script('''(() => { const Real = window.AudioContext; window.__audio = [];
         window.AudioContext = class extends Real { constructor(...a) { super(...a); window.__audio.push(this); } }; })()''')
@@ -213,7 +207,6 @@ def run_main_checks(browser, base, cards, ur):
     check('audio starts only after a user gesture', before == 0 and after == ['running'], f'before {before}, after {after}')
     context.close()
 
-    # The UR ten-pull, frame by frame, then its results screen.
     context, page = open_page(browser, 1440, 900)
     load(page, f"{base}?seed={ur['seed']}")
     page.evaluate('() => { window.__pacing = (' + FRAME_PACING + ')(); }')
@@ -259,7 +252,6 @@ def run_main_checks(browser, base, cards, ur):
     check('a UR pull gets the UR headline', page.inner_text('#results-headline') == '天選之人！！快去買樂透！！',
           page.inner_text('#results-headline'))
 
-    # Keyboard: Enter on the focused results title closes, Space advances, Esc skips, Esc closes.
     page.keyboard.press('Enter')
     wait_phase(page, 'idle')
     check('Enter on results closes the sequence', phase(page) == 'idle')
@@ -289,8 +281,7 @@ def run_main_checks(browser, base, cards, ur):
     check('keyboard focus is visible', focus_ring not in ('none', ''), focus_ring)
     context.close()
 
-    # Holding Enter on 十連抽: the key pulls once, and its auto-repeat neither runs through the
-    # cards nor closes the results. Playwright sends repeat=true for a key that is already down.
+    # Playwright sends repeat=true for a key that is already down.
     context, page = open_page(browser, 1440, 900)
     page.clock.install()
     load(page, f'{base}?seed=7')
@@ -311,7 +302,6 @@ def run_main_checks(browser, base, cards, ur):
           page.evaluate('document.activeElement.id || document.activeElement.tagName'))
     context.close()
 
-    # Collection after 30 pulls, both sizes.
     context, page = open_page(browser, 1440, 900)
     load(page, f'{base}?seed=7')
     ten_pulls_skipped(page, 3)
@@ -380,7 +370,6 @@ def run_main_checks(browser, base, cards, ur):
     check('sort 最近獲得', grid_ids()[0] == newest, f'first {grid_ids()[0]}, newest {newest}')
     page.click(chip('sort', 'no'))
 
-    # Card detail: opens on click, tilts with the pointer, back button closes it.
     first = owned_ids[0]
     page.click(f'.card-button[data-id="{first}"]')
     page.wait_for_selector('#detail[open]')
@@ -408,11 +397,9 @@ def run_main_checks(browser, base, cards, ur):
     page.wait_for_selector('.view[data-view="gacha"]:not([hidden])')
     check('back returns to the gacha view without reload', page.evaluate('window.__sameDocument === true'))
 
-    # Credits panel lists every card.
     page.click('.tabs a[data-route="credits"]')
     check('credits list every card', page.locator('#credit-list > li').count() == len(cards))
 
-    # Reset asks first.
     page.click('.tabs a[data-route="collection"]')
     page.click('#reset')
     page.wait_for_selector('#confirm[open]')
@@ -428,7 +415,7 @@ def run_main_checks(browser, base, cards, ur):
     page.wait_for_selector('.view[data-view="collection"]:not([hidden])')
     owned = page.inner_text('#overall-owned')
     # Chromium clears returnValue on Esc. The spec, which Firefox and Safari follow, closes with no
-    # result and keeps the old one, the same as requestClose(). Both must leave the collection alone.
+    # result and keeps the old one, the same as requestClose().
     for name, close in [('a close with no choice', lambda: page.evaluate('document.querySelector("#confirm").requestClose()')),
                         ('Esc', lambda: page.keyboard.press('Escape'))]:
         page.click('#reset')
@@ -440,14 +427,12 @@ def run_main_checks(browser, base, cards, ur):
               saved(page)['totalPulls'] == 10 and page.inner_text('#overall-owned') == owned,
               f"saved pulls {saved(page)['totalPulls']}, owned {page.inner_text('#overall-owned')} (was {owned})")
 
-    # Mute persists across reloads.
     page.click('.topbar .mute')
     page.reload()
     page.wait_for_selector('html[data-ready]')
     check('mute persists', page.get_attribute('.topbar .mute', 'aria-pressed') == 'true'
           and page.get_attribute('.stage .mute', 'aria-pressed') == 'true')
 
-    # Bad saved data starts fresh without errors.
     for raw in ['garbage{', '{"v":99,"totalPulls":5}', '[]', '{"v":1,"cards":{"s01":{"count":-1}},"pity":"x"}']:
         page.evaluate('raw => localStorage.setItem("cat-gacha:v1", raw)', raw)
         page.reload()
@@ -484,7 +469,6 @@ def run_reduced_motion(browser, base, ur):
 
 
 def run_synthetic_200(cards):
-    """A temporary copy of the site with 200 cards and no SSR, built by repeating the sample under new ids."""
     tmp = Path(tempfile.mkdtemp(prefix='cat-gacha-200-'))
     site = tmp / 'site'
     shutil.copytree(OUT, site, ignore=shutil.ignore_patterns('shots', 'tests', 'tools'))

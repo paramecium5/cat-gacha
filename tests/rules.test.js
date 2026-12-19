@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { emptyPlayer, makePool, pull, RARITIES, RARITY_INFO, PITY_PULL } from '../js/rules.js';
 import { mulberry32 } from '../js/rng.js';
 
-// Three cards per listed rarity, so tests never depend on the shipped corpus.
 function poolOf(rarities, perRarity = 3) {
   const cards = rarities.flatMap((r) =>
     Array.from({ length: perRarity }, (_, i) => ({ id: `${r.toLowerCase()}-${i}`, rarity: r })));
@@ -13,7 +12,6 @@ function poolOf(rarities, perRarity = 3) {
 const ALL = poolOf(RARITIES);
 const isTop = (d) => d.card.rarity === 'SSR' || d.card.rarity === 'UR';
 
-// Fresh player each time, so pity never kicks in and only the rate table is measured.
 function observedRates(pool, n, seed) {
   const rng = mulberry32(seed);
   const counts = Object.fromEntries(RARITIES.map((r) => [r, 0]));
@@ -21,7 +19,6 @@ function observedRates(pool, n, seed) {
   return Object.fromEntries(RARITIES.map((r) => [r, counts[r] / n]));
 }
 
-// Tolerance: five standard errors of a binomial proportion at the expected rate.
 function assertRates(observed, expected, n) {
   for (const r of RARITIES) {
     const p = expected[r] ?? 0;
@@ -51,7 +48,6 @@ test('cards inside one rarity are picked uniformly', () => {
 });
 
 test('pity fires on exactly the 60th pull without SSR or UR, by single pulls', () => {
-  // A constant 0.5 rolls N on a normal pull, so only pity can produce SSR or UR.
   let player = emptyPlayer();
   const tops = [];
   for (let i = 1; i <= 2 * PITY_PULL; i++) {

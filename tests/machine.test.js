@@ -4,7 +4,6 @@ import { IDLE, step, duration } from '../js/machine.js';
 
 const drawnOf = (...rarities) => rarities.map((rarity, i) => ({ card: { id: `c${i}`, rarity }, isNew: true, count: 1 }));
 
-// Drives the machine the way the page does: LOADED arrives, then TIMEOUT until it settles.
 function run(drawn, { loadFirst = true } = {}) {
   let s = step(IDLE, { type: 'PULL', drawn });
   const trail = [s.phase];

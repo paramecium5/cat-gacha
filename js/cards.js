@@ -1,4 +1,3 @@
-// Card markup shared by the reveal, the results screen, the collection grid and the detail view.
 import { RARITY_INFO } from './rules.js';
 
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };

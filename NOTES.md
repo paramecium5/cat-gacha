@@ -55,18 +55,18 @@ Run these from this folder.
 
 1. Run `node --test tests/` for the 32 unit tests of rules, storage and the state machine.
 2. Run `tools/mutate.sh` to break six rules one at a time. Each line must say `caught`.
-3. Run `~/.venvs/onetake/bin/python tools/verify.py` to serve the folder, drive it in Chromium, and rewrite `shots/`. It exits with status 1 on a failed check or on any console error or warning.
+3. With a Python that has Playwright, run `python3 tools/verify.py` to serve the folder, drive it in Chromium, and rewrite `shots/`. It exits with status 1 on a failed check or on any console error or warning.
 4. Run `node tools/find-seed.mjs [cards.json] [rarity]` to print the first `?seed=` whose first ten-pull holds that rarity.
-5. Run `~/.venvs/onetake/bin/python tools/pacing.py [runs]` to time every frame of the UR ten-pull over several runs. It prints p95 and the share of frames that missed a vsync, for the whole pull and for the UR card's own phases.
+5. With the same Python, run `python3 tools/pacing.py [runs]` to time every frame of the UR ten-pull over several runs. It prints p95 and the share of frames that missed a vsync, for the whole pull and for the UR card's own phases.
 
-Results of the last run on the 12-card sample:
+Results of the last runs. The frame pacing figures were measured on the 12-card sample. Everything else was rerun on the 120-card set:
 
 - Unit tests: 32 passed, 0 failed. Mutation check: 6 of 6 caught.
 - `tools/verify.py`: 63 checks passed, 0 failed. Console errors and warnings: 0.
 - UR ten-pull: seed 12, captured as `shots/seq-000.png` to `shots/seq-082.png`, which is 20.5 s of sequence at 250 ms per frame.
 - Real-time frame pacing during that pull, from `tools/pacing.py` with 5 runs alternating with the build before the spotlight, in headless Chromium with CPU raster. Whole pull: p50 17 ms and p95 33 ms on both sides. The share of frames that missed a vsync went from a median of 20.8% (range 19.6 to 22.3) to 29.2% (28.2 to 32.9). The UR card's jackpot and reveal: p95 33 ms before in 5 of 5 runs, 33 ms after in 4 of 5 and 50 ms in 1. Missed vsyncs there went from 38.0% (37.6 to 42.6) to 65.3% (61.2 to 67.6).
 - What limits those frames: compositing large animated layers on the CPU. Hiding one effect at a time showed that a full-height light beam cost the most, so the spotlight has none. Scaling the whole jackpot scene while it dims was next, so it dims with opacity only. The ribbons, the glowing back and the longer hold account for the rest.
-- 200-card copy in a temporary folder, with no SSR cards: every filter reached the next painted frame in 23 to 32 ms. Scrolling the full grid in 2.5 s gave 151 frames with p95 17 ms and none over 50 ms.
+- 200-card copy in a temporary folder, with no SSR cards: every filter reached the next painted frame in 24 to 32 ms. Scrolling the full grid in 2.5 s gave 151 frames with p95 17 ms and none over 50 ms.
 - Screenshots: `idle-1440.png`, `idle-390.png`, `results-1440.png`, `collection-1440.png`, `collection-390.png`, `detail-1440.png`, `detail-390.png`, `reduced-motion-jackpot.png`, `reduced-motion-spotlight.png`, `collection-200-cards.png`, and the `seq-*.png` frames.
 
 ## Known gaps

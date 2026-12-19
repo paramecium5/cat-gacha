@@ -8,8 +8,8 @@ Usage:
                                          -> review/final-NN.png
 
 Each sheet set writes an index JSON next to it that maps tile numbers to keys.
-Near-identical photos (same dHash within a small distance) are shown once.
 """
+import os
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -20,13 +20,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import CACHE, OUT, author_key, full_file, load_json, save_json, thumb_file
 from search import COMMONS_CATEGORIES, COMMONS_SEARCHES
 
-FONT = "/home/user/projects/gpss-video/film/public/fonts/NotoSansTC-VF.ttf"
+FONT = os.environ.get("SHEET_FONT", "NotoSansTC-VF.ttf")
 REVIEW = OUT / "review"
 REVIEW_PER_AUTHOR = 8
 
 
 def priority(rec: dict) -> int:
-    """Review order of a candidate's best query: Openverse, categories, then searches."""
     order = [f"cat:{c}" for c in COMMONS_CATEGORIES] + [f"search:{q}" for q in COMMONS_SEARCHES]
     return min((-1 if q.startswith("openverse:") else order.index(q) if q in order else len(order))
                for q in rec["queries"])
@@ -46,7 +45,6 @@ def dhash(img: Image.Image) -> int:
 
 
 def sharpness(img: Image.Image) -> float:
-    """Edge energy at card size: stddev of the edge map of the 720 px version."""
     small = ImageOps.contain(img.convert("L"), (720, 720), Image.Resampling.LANCZOS)
     return ImageStat.Stat(small.filter(ImageFilter.FIND_EDGES)).stddev[0]
 
@@ -61,7 +59,7 @@ def fetch_all(recs, fn):
     def one(rec):
         try:
             return rec["key"], open_rgb(fn(rec))
-        except Exception as e:  # noqa: BLE001 - a bad download just drops that candidate
+        except Exception as e:
             print(f"skip {rec['key']}: {e}")
             return rec["key"], None
     with ThreadPoolExecutor(4) as pool:
@@ -69,7 +67,6 @@ def fetch_all(recs, fn):
 
 
 def render(tiles, prefix: str, tile: int, cols: int, rows: int, lab: int = 22, size: int = 15) -> None:
-    """tiles: list of (label, image). Writes review/<prefix>-NN.png."""
     for old in REVIEW.glob(f"{prefix}-*.png"):
         old.unlink()
     f = font(size)

@@ -1,5 +1,3 @@
-// The pull sequence as one state machine. `step` is the only place a phase changes.
-// The runner owns a single timer: entering a phase with a duration schedules one TIMEOUT.
 import { atLeast, bestRarity } from './rules.js';
 
 export const IDLE = { phase: 'idle', batch: 0, drawn: [], best: 'N', index: -1, ready: false };
@@ -43,7 +41,6 @@ const TRANSITIONS = {
   results: { ADVANCE: close, CLOSE: close, PULL: start },
 };
 
-// Returns the same object when the event does not apply, so callers can skip work.
 export function step(s, e) {
   const transition = TRANSITIONS[s.phase][e.type];
   return transition ? transition(s, e) : s;

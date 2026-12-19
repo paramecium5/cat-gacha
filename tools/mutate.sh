@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Mutation check: each rule mutation must make `node --test tests/` fail. Restores rules.js after.
 set -u
 cd "$(dirname "$0")/.."
 cp js/rules.js tools/.rules.js.bak

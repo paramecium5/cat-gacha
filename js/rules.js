@@ -1,6 +1,4 @@
-// Game rules from CONTRACT.md. Pure: no DOM, no storage, randomness is injected.
-
-export const RARITIES = ['N', 'R', 'SR', 'SSR', 'UR']; // lowest first
+export const RARITIES = ['N', 'R', 'SR', 'SSR', 'UR'];
 
 export const RARITY_INFO = {
   N: { label: '普通', rate: 0.53, stars: 1 },
@@ -10,7 +8,7 @@ export const RARITY_INFO = {
   UR: { label: '神話', rate: 0.01, stars: 5 },
 };
 
-export const PITY_PULL = 60; // the 60th pull in a row without SSR or UR is guaranteed
+export const PITY_PULL = 60;
 export const TEN_PULL = 10;
 
 const SR_UP = ['SR', 'SSR', 'UR'];
@@ -29,9 +27,6 @@ export function makePool(cards) {
   return { cards, byRarity };
 }
 
-// Rule 2, applied inside the set being rolled: an empty rarity gives its rate to the nearest
-// lower rarity in the set that has cards, else the nearest higher one. When no rarity in the
-// set has cards, the guarantee cannot be met and the rates go to the nearest filled rarity overall.
 export function rarityWeights(pool, allowed = RARITIES) {
   const filledIn = (list) => list.filter((r) => pool.byRarity[r].length > 0);
   const filled = filledIn(allowed).length ? filledIn(allowed) : filledIn(RARITIES);
@@ -56,8 +51,6 @@ export function rollRarity(pool, rng, allowed = RARITIES) {
   return entries.at(-1);
 }
 
-// Draws `count` cards for `player`. Returns the next player state and what was drawn, in order.
-// `drawn[i].count` is the copies owned right after that draw, so a duplicate inside one batch counts up.
 export function pull(player, pool, count, rng, now) {
   let { totalPulls, pity } = player;
   const cards = { ...player.cards };

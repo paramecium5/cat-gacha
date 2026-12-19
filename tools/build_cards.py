@@ -6,8 +6,6 @@ picks.json holds the curated choices: id, source key, name, caption, rarity
 and optional focus, in collection order. Credits come from the source APIs;
 a pick may set "author" or "title" where the source field is not a clean
 credit (instructions or wiki markup instead of a name).
-A key missing from .cache/candidates.json is looked up again by its id, so
-the build works from picks.json alone. Downloads are cached in .cache/full/.
 """
 import io
 import json

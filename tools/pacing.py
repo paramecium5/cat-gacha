@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Real-time frame pacing during the UR ten-pull, over several runs, in headless Chromium.
 
-Run: ~/.venvs/onetake/bin/python tools/pacing.py [runs]
+Run with Playwright for Python installed: python3 tools/pacing.py [runs]
 Prints each run's frame times for the whole pull and for the UR card's own phases, then the
-median and range of p95 across runs. Headless Chromium rasterizes on the CPU, so the numbers
-compare versions of this page on this machine, not phones.
+median and range of p95 across runs.
 """
 import statistics
 import sys
@@ -13,7 +12,6 @@ from playwright.sync_api import sync_playwright
 
 from verify import OUT, find_seed, load, open_page, serve
 
-# Records every frame's duration with the phase and rarity on screen, from the click to results.
 RECORD = """() => new Promise(done => {
     const stage = document.querySelector('#stage');
     const frames = []; let last = performance.now();
@@ -31,8 +29,6 @@ def p95(values):
     return round(ordered[int(len(ordered) * 0.95)]) if ordered else None
 
 
-# Frames land on 16.7 ms vsync steps, so p95 can only read 17, 33 or 50. The share of frames
-# that missed a vsync moves in finer steps.
 def slow_pct(values):
     return round(100 * sum(v > 20 for v in values) / len(values), 1) if values else None
 

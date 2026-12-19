@@ -1,4 +1,3 @@
-// mulberry32: a small seeded generator returning floats in [0, 1).
 export function mulberry32(seed) {
   let a = seed >>> 0;
   return () => {
@@ -10,7 +9,6 @@ export function mulberry32(seed) {
   };
 }
 
-// `?seed=<integer>` makes pulls deterministic. Anything else falls back to Math.random.
 export function rngFromSearch(search) {
   const seed = new URLSearchParams(search).get('seed');
   return seed !== null && /^-?\d+$/.test(seed) ? mulberry32(Number(seed)) : Math.random;

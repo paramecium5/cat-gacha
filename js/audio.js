@@ -1,8 +1,8 @@
-// Every sound is synthesized with the Web Audio API. The context is created on the first
-// user gesture (`unlock`), never before, so the browser never blocks or warns.
+// The context is created on the first user gesture (`unlock`), never before, so the browser
+// never blocks or warns.
 let ctx = null;
 let master = null;
-let bus = null; // sequence sounds go here so a skip can silence them at once
+let bus = null;
 let noiseBuffer = null;
 let muted = false;
 
@@ -39,7 +39,6 @@ function freshBus() {
   bus.connect(master);
 }
 
-// Silences everything the running sequence scheduled.
 export function cut() {
   if (!ctx) return;
   const old = bus;
@@ -85,7 +84,8 @@ function noise(at, dur, { gain = 0.3, type = 'bandpass', freq = 1500, q = 1, swe
   src.stop(t + dur + 0.05);
 }
 
-const NOTE = (semitones) => 523.25 * 2 ** (semitones / 12); // C5 = 0
+const C5_HZ = 523.25;
+const NOTE = (semitones) => C5_HZ * 2 ** (semitones / 12);
 
 function bell(freq, at, dur = 1.2, gain = 0.25) {
   tone(freq, at, dur, { gain });
@@ -117,7 +117,6 @@ export const sfx = {
   },
   summon(seconds) {
     if (!ready()) return;
-    // Fortune sticks rattling in the tube, faster and louder as it goes on.
     for (let t = 0; t < seconds; ) {
       const p = t / seconds;
       noise(t, 0.035, { gain: 0.15 + p * 0.3, freq: 1800 + Math.random() * 1600, q: 6 });
@@ -133,7 +132,6 @@ export const sfx = {
     bell(NOTE(pitch), 0.45, 1.4, 0.3);
     if (best === 'SSR' || best === 'UR') arpeggio([0, 4, 7, 12, 16].map((s) => s + pitch), 0.6, 0.07, { gain: 0.12 });
     if (best === 'UR') {
-      // The gold stick cracks open into rainbow.
       noise(1.4, 0.25, { gain: 0.6, type: 'highpass', freq: 3000 });
       for (let i = 0; i < 14; i++) tone(NOTE(12 + Math.random() * 24), 1.42 + i * 0.05, 0.3, { gain: 0.08 });
       arpeggio([7, 11, 14, 19, 23, 26, 31], 1.6, 0.09, { type: 'sawtooth', gain: 0.07, dur: 0.8 });
@@ -142,7 +140,7 @@ export const sfx = {
   reveal(rarity) {
     if (!ready()) return;
     noise(0, 0.06, { gain: 0.25, type: 'highpass', freq: 2000 });
-    if (rarity === 'N') tone(330, 0.05, 0.35, { type: 'triangle', gain: 0.22, glide: 160 }); // a comic "boing"
+    if (rarity === 'N') tone(330, 0.05, 0.35, { type: 'triangle', gain: 0.22, glide: 160 });
     if (rarity === 'R') bell(NOTE(0), 0.05, 0.9, 0.2);
     if (rarity === 'SR') arpeggio([0, 4, 7, 12], 0.05, 0.06);
     if (rarity === 'SSR') arpeggio([0, 4, 7, 12, 16, 19], 0.05, 0.05, { gain: 0.2 });
@@ -156,7 +154,6 @@ export const sfx = {
     tone(140, at, 0.25, { gain: 0.4, glide: 55 });
     noise(at, 0.12, { gain: 0.3, type: 'lowpass', freq: 1200 });
   },
-  // The glowing card back rattles louder until it flips.
   tease(at, seconds) {
     if (!ready()) return;
     noise(at, seconds, { gain: 0.3, type: 'bandpass', freq: 400, sweep: 5000, q: 3, attack: seconds * 0.9 });
@@ -171,7 +168,6 @@ export const sfx = {
       [0, 4, 7, 12].forEach((s) => tone(NOTE(s), 0.9, 1.4, { type: 'sawtooth', gain: 0.05, attack: 0.05 }));
       return;
     }
-    // UR: two heartbeats in the dark, then everything at once.
     tone(70, 0, 0.25, { gain: 0.6, glide: 40 });
     tone(70, 0.3, 0.25, { gain: 0.6, glide: 40 });
     noise(0.55, 2.5, { gain: 0.5, type: 'lowpass', freq: 8000, sweep: 400 });

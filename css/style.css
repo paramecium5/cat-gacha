@@ -57,8 +57,6 @@ a { color: var(--gold-2); }
 @keyframes rise-in { from { translate: 0 16px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 
-/* ---------- top bar and ticker ---------- */
-
 .topbar {
   position: sticky; top: 0; z-index: 20;
   height: var(--topbar-h);
@@ -107,8 +105,6 @@ a { color: var(--gold-2); }
   color: #ffb347; text-shadow: 0 0 8px #ff7b0088;
 }
 .ticker-track b { color: var(--rc); text-shadow: 0 0 8px var(--rc); }
-
-/* ---------- gacha view ---------- */
 
 .gacha {
   position: relative; overflow: hidden;
@@ -218,8 +214,6 @@ a { color: var(--gold-2); }
 .rates p { margin: 6px 4px; line-height: 1.6; }
 .fatal { color: #ffb3b3; font-weight: 800; }
 
-/* ---------- card ---------- */
-
 .card { container-type: inline-size; position: relative; width: 100%; aspect-ratio: 5 / 7; }
 .card-frame {
   position: absolute; inset: 0; overflow: hidden; isolation: isolate;
@@ -275,8 +269,6 @@ a { color: var(--gold-2); }
 .card.is-locked .card-name, .card.is-locked .card-caption { color: #b8958c; }
 .card.is-locked .card-stars { color: var(--rc); opacity: 0.8; }
 .lock-mark { display: grid; place-items: center; height: 100%; font-family: var(--display); font-size: 40cqw; color: #ffffff26; }
-
-/* ---------- collection view ---------- */
 
 .collection { width: min(1240px, 100%); margin: 0 auto; padding: 22px clamp(12px, 3vw, 32px) 64px; }
 .col-head {
@@ -335,8 +327,6 @@ a { color: var(--gold-2); }
 .danger:hover { background: #5c0a1c; }
 @keyframes holo-sweep { from { transform: translate(-30%, -10%); } to { transform: translate(30%, 10%); } }
 
-/* ---------- credits view ---------- */
-
 .credits { width: min(980px, 100%); margin: 0 auto; padding: 26px clamp(12px, 3vw, 32px) 64px; }
 .credits h1 { font-family: var(--display); color: var(--gold); font-size: clamp(28px, 4vw, 40px); margin: 0 0 8px; text-shadow: var(--outline-red); }
 .credits-intro { color: var(--ink-dim); line-height: 1.7; max-width: 46em; }
@@ -349,8 +339,6 @@ a { color: var(--gold-2); }
 .credit-card { font-weight: 800; color: var(--gold-2); }
 .credit-src { overflow-wrap: anywhere; color: var(--ink-dim); }
 .credit-license { white-space: nowrap; font-weight: 700; }
-
-/* ---------- pull sequence stage ---------- */
 
 .stage {
   position: fixed; inset: 0; z-index: 100; overflow: hidden; outline: none;
@@ -403,7 +391,6 @@ a { color: var(--gold-2); }
 .stage-skip { padding: 9px 18px; border-radius: 99px; border: 2px solid #ffffff66; background: #00000088; color: #fff; font-weight: 800; font-size: 15px; }
 .stage-skip kbd { font: inherit; font-size: 12px; padding: 1px 6px; border-radius: 4px; background: #ffffff22; margin-left: 4px; }
 
-/* summon: the fortune tube shakes harder and harder */
 .stage[data-phase="summon"] { --blink: 0.28s; }
 .stage[data-phase="summon"] .stage-rays { opacity: 0.35; }
 .stage[data-phase="summon"] .stage-tube, .stage[data-phase="stalled"] .stage-tube { display: block; }
@@ -425,7 +412,6 @@ a { color: var(--gold-2); }
   100% { rotate: 0deg; translate: 0 -30px; }
 }
 
-/* omen: one stick flies out, glowing in the best rarity's color */
 .stage[data-phase="omen"] { --blink: 0.14s; --bulb: var(--tell); }
 .stage[data-phase="omen"] .stage-flood { opacity: 0.55; }
 .stage[data-phase="omen"]:is([data-best="SSR"], [data-best="UR"]) .stage-flood { opacity: 0.85; }
@@ -460,7 +446,6 @@ a { color: var(--gold-2); }
   56% { translate: 10px 8px; } 58% { translate: -6px 4px; } 60% { translate: 4px -4px; } 64%, 100% { translate: 0 0; }
 }
 
-/* reveal: one card flips in at a time */
 .stage[data-phase="reveal"] .stage-card { display: grid; place-items: center; }
 .stage[data-phase="reveal"] .stage-flood { opacity: 0.4; background: radial-gradient(circle at 50% 48%, var(--rc) 0, transparent 58%); }
 .stage[data-phase="reveal"]:is([data-rarity="SR"], [data-rarity="SSR"], [data-rarity="UR"]) .stage-rays { opacity: 0.55; --ray: color-mix(in srgb, var(--rc) 38%, transparent); }
@@ -488,7 +473,6 @@ a { color: var(--gold-2); }
 .flip-badge.dup { bottom: -1%; right: -6%; padding: 0.2em 0.5em; rotate: 8deg; font-size: clamp(20px, 3.6vmin, 32px); color: var(--gold-2); background: #1a0309ee; border: 2px solid var(--gold-deep); border-radius: 99px; }
 @keyframes stamp { from { scale: 3; opacity: 0; } to { scale: 1; opacity: 1; } }
 
-/* jackpot: SSR gets a gold full-screen moment, UR a much bigger one */
 .stage[data-phase="jackpot"] .stage-jackpot { display: grid; place-items: center; position: absolute; inset: 0; }
 .stage[data-phase="jackpot"] { --blink: 0.1s; --bulb: var(--rc); }
 .stage[data-phase="jackpot"] .stage-flash { animation: flash-open calc(var(--ms) * 0.22) both; }
@@ -546,8 +530,6 @@ a { color: var(--gold-2); }
 .stage[data-phase="jackpot"][data-rarity="UR"] .stage-lights { --bulb: #fff; }
 @keyframes flash-ur { 0%, 11% { opacity: 0; } 13% { opacity: 1; } 22% { opacity: 0; } 54% { opacity: 0; } 56% { opacity: 0.55; } 62%, 100% { opacity: 0; } }
 
-/* spotlight: at --tease-at the jackpot recedes and the SSR or UR card's back rises, glowing and
-   shaking. Its reveal flips it between two marquee ribbons, and a seal lands on it. */
 .flip:is([data-rarity="SSR"], [data-rarity="UR"]) .flip-back {
   border-color: var(--rc);
   box-shadow: 0 0 24px 4px var(--rc), 0 0 80px 16px color-mix(in srgb, var(--rc) 55%, transparent);
@@ -593,7 +575,6 @@ a { color: var(--gold-2); }
 .spot-ribbon.bottom span { animation-direction: reverse; }
 @keyframes ribbon-in { from { translate: var(--from, -110%) 0; } }
 
-/* results */
 .stage-results { display: none; }
 .stage[data-phase="results"] .stage-results {
   grid-area: 1 / 1 / -1 / -1; position: relative; z-index: 5; overflow-y: auto; user-select: text;
@@ -629,8 +610,6 @@ a { color: var(--gold-2); }
 .results-actions button { min-width: 118px; padding: 12px 18px; border-radius: 12px; border: 2px solid #ffd44788; background: #2a0612; color: var(--ink); font-weight: 800; font-size: 16px; }
 .results-actions .hot { background: linear-gradient(#ff4458, #b3132b); border-color: var(--gold); }
 .results-actions .primary { background: var(--gold); color: #3a0512; border-color: #fff3b0; }
-
-/* ---------- dialogs ---------- */
 
 dialog { color: var(--ink); }
 dialog::backdrop { background: #0a0003d0; backdrop-filter: blur(4px); }
@@ -682,8 +661,6 @@ dialog::backdrop { background: #0a0003d0; backdrop-filter: blur(4px); }
 .toast.show { opacity: 1; translate: -50% 0; }
 .noscript { text-align: center; padding: 40px; }
 
-/* ---------- small screens ---------- */
-
 @media (max-width: 760px) {
   :root { --topbar-h: 56px; }
   .brand-text small { display: none; }
@@ -713,8 +690,6 @@ dialog::backdrop { background: #0a0003d0; backdrop-filter: blur(4px); }
   .pity-meter { width: 110px; }
   .grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
 }
-
-/* ---------- reduced motion: no shake, no flash, shorter transitions, same information ---------- */
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.1s !important; }

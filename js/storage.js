@@ -1,4 +1,3 @@
-// The saved collection. Parses at the boundary and never throws.
 import { emptyPlayer, PITY_PULL } from './rules.js';
 
 export const SAVE_KEY = 'cat-gacha:v1';
@@ -10,8 +9,6 @@ const isObject = (x) => typeof x === 'object' && x !== null && !Array.isArray(x)
 const isCount = (x) => Number.isInteger(x) && x > 0;
 const isNonNegInt = (x) => Number.isInteger(x) && x >= 0;
 
-// Missing, corrupt or unknown-version data gives a fresh player. A single bad card entry is
-// dropped. Ids that are no longer in cards.json are kept so a later corpus can show them again.
 export function parseSave(raw) {
   let data;
   try {
@@ -72,6 +69,5 @@ export function saveMuted(muted, storage = globalThis.localStorage) {
   try {
     storage.setItem(MUTE_KEY, muted ? '1' : '0');
   } catch {
-    // The toggle still works for this visit.
   }
 }

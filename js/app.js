@@ -1,4 +1,3 @@
-// Boot, routing, views and the single runner that feeds events to the pull-sequence machine.
 import { RARITIES, RARITY_INFO, makePool, pull, emptyPlayer, pullsToPity, rarityWeights, rank, PITY_PULL } from './rules.js';
 import { rngFromSearch } from './rng.js';
 import { loadPlayer, savePlayer, loadMuted, saveMuted } from './storage.js';
@@ -22,8 +21,6 @@ const view = { own: 'all', rarity: 'all', sort: 'no' };
 
 const stage = createStage($('#stage'), { reducedMotion, onAction: resultAction });
 
-// ---- cards.json is a boundary: keep only entries the page can render.
-
 const ID = /^[a-z0-9-]+$/;
 function parseCards(json) {
   const list = Array.isArray(json?.cards) ? json.cards : [];
@@ -31,8 +28,6 @@ function parseCards(json) {
     .map((c, i) => ({ ...c, no: i + 1, focus: typeof c?.focus === 'string' ? c.focus : '50% 50%' }))
     .filter((c) => ID.test(c.id) && RARITY_INFO[c.rarity] && typeof c.img === 'string');
 }
-
-// ---- The sequence runner: the only code that changes `seq` or owns the phase timer.
 
 function dispatch(event) {
   const prev = seq;
@@ -56,7 +51,7 @@ function preload(drawn) {
   return Promise.all(urls.map((src) => {
     const img = new Image();
     img.src = src;
-    return img.decode().catch(() => {}); // a broken image still lets the sequence go on
+    return img.decode().catch(() => {});
   }));
 }
 
@@ -83,7 +78,7 @@ function resultAction(act) {
 }
 
 document.addEventListener('keydown', (e) => {
-  if (seq.phase === 'idle' || e.repeat) return; // a held key acts once
+  if (seq.phase === 'idle' || e.repeat) return;
   if (e.key === 'Escape') {
     e.preventDefault();
     dispatch({ type: seq.phase === 'results' ? 'CLOSE' : 'SKIP' });
@@ -98,8 +93,6 @@ $('#stage').addEventListener('click', (e) => {
   dispatch({ type: 'ADVANCE' });
 });
 $('.stage-skip').addEventListener('click', () => dispatch({ type: 'SKIP' }));
-
-// ---- Gacha view
 
 function renderStats() {
   $('#pity-left').textContent = pullsToPity(player);
@@ -130,9 +123,6 @@ function renderTicker() {
   $('.ticker-track').innerHTML = lines + lines;
 }
 
-// ---- Collection view
-
-// Each chip row sets one key of `view`: two filters that combine, and the sort.
 const CHIP_ROWS = {
   own: [
     ['all', '全部', () => true],
@@ -151,7 +141,6 @@ const CHIP_ROWS = {
 };
 const chosen = (row) => CHIP_ROWS[row].find(([key]) => key === view[row])[2];
 
-// Rendered once, so a chip keeps keyboard focus after it is pressed.
 for (const [row, chips] of Object.entries(CHIP_ROWS)) {
   $(`#chips-${row}`).innerHTML = chips.map(([key, label]) => `<button type="button" class="chip" data-row="${row}"
     data-key="${key}" ${key in RARITY_INFO ? `data-rarity="${key}"` : ''} aria-pressed="false">${label}</button>`).join('');
@@ -205,8 +194,6 @@ $('#grid').addEventListener('click', (e) => {
   location.hash = `#/collection/${id}`;
 });
 
-// ---- Card detail
-
 const detail = $('#detail');
 const dateFormat = new Intl.DateTimeFormat('zh-TW', { dateStyle: 'medium', timeStyle: 'short' });
 
@@ -235,7 +222,6 @@ detail.addEventListener('cancel', (e) => { e.preventDefault(); leaveDetail(); })
 $('.detail-close').addEventListener('click', leaveDetail);
 detail.addEventListener('click', (e) => { if (e.target === detail) leaveDetail(); });
 
-// Tilt follows the pointer. Only transform and CSS custom properties change.
 detail.addEventListener('pointermove', (e) => {
   const tilt = e.target.closest('.tilt');
   if (!tilt) return;
@@ -255,8 +241,6 @@ detail.addEventListener('pointerleave', () => {
   for (const v of ['--rx', '--ry', '--mx', '--my']) tilt.style.removeProperty(v);
 });
 
-// ---- Reset
-
 const confirmDialog = $('#confirm');
 $('#reset').addEventListener('click', () => confirmDialog.showModal());
 // returnValue outlives the dialog, and a close with no choice (Esc, per the spec) keeps the old one.
@@ -271,8 +255,6 @@ confirmDialog.addEventListener('close', () => {
   toast('醜貓們都被放生了，重新開始吧');
 });
 
-// ---- Credits
-
 function renderCredits() {
   $('#credit-list').innerHTML = pool.cards.map((card) => {
     const c = card.credit ?? {};
@@ -282,8 +264,6 @@ function renderCredits() {
       <a class="credit-license" href="${esc(c.licenseUrl)}" target="_blank" rel="noopener">${esc(c.license)}</a></li>`;
   }).join('');
 }
-
-// ---- Router: #/gacha, #/collection, #/collection/<id>, #/credits
 
 const TITLES = { gacha: '抽卡', collection: '收藏庫', credits: '圖片來源與授權' };
 
@@ -319,9 +299,6 @@ function route() {
 
 window.addEventListener('hashchange', route);
 
-// ---- Mute, toast, boot
-
-// One toggle in the top bar and one on the stage, which covers the top bar during a pull.
 const muteButtons = document.querySelectorAll('.mute');
 function renderMute(muted) {
   for (const button of muteButtons) {

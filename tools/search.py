@@ -1,11 +1,6 @@
 """Collect licensed candidate photos into .cache/candidates.json.
 
 Usage: python -I tools/search.py [OUT]
-
-Sources are Openverse (anonymous, throttled) and Wikimedia Commons. Every API
-response is cached under .cache/api/, so a rerun makes no new requests for
-queries it already ran. Candidates keep only allowed licenses and originals
-whose long side is at least 720 px.
 """
 import re
 import sys
@@ -14,8 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import CACHE, COMMONS, OPENVERSE, Throttled, api_json, clean_author, parse_license, save_json, strip_html
 
-# Openverse allows only a few anonymous searches a day. The first entry was
-# spent on the API probe; the rest run until the first HTTP 429.
+# Openverse allows only a few anonymous searches a day.
 OPENVERSE_QUERIES = ["derp cat", "ugly cat"]
 
 COMMONS_CATEGORIES = [

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>傻眼喵祖廟｜超級炫砲無敵史詩醜貓抽卡</title>
+<meta name="description" content="線上求籤抽醜貓。單抽、十連抽、六十抽保底，抽到的醜貓全部收進收藏庫。">
+<meta name="theme-color" content="#1a0309">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b3132b'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23ffd447' font-weight='900'%3E%E5%96%B5%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-tube" x1="0" x2="1">
+      <stop offset="0" stop-color="#6b0918"/><stop offset=".35" stop-color="#e0283f"/>
+      <stop offset=".62" stop-color="#b3132b"/><stop offset="1" stop-color="#4d0511"/>
+    </linearGradient>
+    <linearGradient id="g-gold" x1="0" x2="1">
+      <stop offset="0" stop-color="#9c6a12"/><stop offset=".4" stop-color="#ffe08a"/><stop offset="1" stop-color="#8f5f0e"/>
+    </linearGradient>
+    <linearGradient id="g-stick" x1="0" x2="1">
+      <stop offset="0" stop-color="#b88646"/><stop offset=".5" stop-color="#f3d9a4"/><stop offset="1" stop-color="#a87a3e"/>
+    </linearGradient>
+    <linearGradient id="g-rainbow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff3fa4"/><stop offset=".25" stop-color="#ffcc33"/><stop offset=".5" stop-color="#4dff88"/>
+      <stop offset=".75" stop-color="#36f1ff"/><stop offset="1" stop-color="#8a5cff"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<template id="tube-template">
+  <svg class="tube" viewBox="0 0 200 260" aria-hidden="true" focusable="false">
+    <g class="tube-sticks">
+      <g transform="rotate(-14 70 120)"><rect x="66" y="6" width="9" height="114" rx="3" fill="url(#g-stick)"/><rect x="66" y="6" width="9" height="16" rx="3" fill="#d62839"/></g>
+      <g transform="rotate(-6 84 120)"><rect x="80" y="0" width="9" height="120" rx="3" fill="url(#g-stick)"/><rect x="80" y="0" width="9" height="16" rx="3" fill="#d62839"/></g>
+      <g transform="rotate(2 98 120)"><rect x="94" y="10" width="9" height="110" rx="3" fill="url(#g-stick)"/><rect x="94" y="10" width="9" height="16" rx="3" fill="#ffd447"/></g>
+      <g transform="rotate(9 112 120)"><rect x="108" y="2" width="9" height="118" rx="3" fill="url(#g-stick)"/><rect x="108" y="2" width="9" height="16" rx="3" fill="#d62839"/></g>
+      <g transform="rotate(16 126 120)"><rect x="122" y="12" width="9" height="108" rx="3" fill="url(#g-stick)"/><rect x="122" y="12" width="9" height="16" rx="3" fill="#d62839"/></g>
+    </g>
+    <ellipse cx="100" cy="76" rx="72" ry="14" fill="#2a0106"/>
+    <path d="M28 76 L40 236 Q42 252 58 252 H142 Q158 252 160 236 L172 76 Q100 98 28 76 Z" fill="url(#g-tube)"/>
+    <path d="M28 76 Q100 98 172 76 L171 92 Q100 114 29 92 Z" fill="url(#g-gold)"/>
+    <path d="M38 214 Q100 234 162 214 L161 230 Q100 250 39 230 Z" fill="url(#g-gold)"/>
+    <circle cx="100" cy="156" r="38" fill="#ffd447" stroke="#8a5a00" stroke-width="4"/>
+    <circle cx="100" cy="156" r="30" fill="none" stroke="#b3132b" stroke-width="2" stroke-dasharray="4 4"/>
+    <text x="100" y="172" text-anchor="middle" font-size="44" fill="#8e0f22" class="tube-glyph">籤</text>
+  </svg>
+</template>
+
+<header class="topbar">
+  <a class="brand" href="#/gacha" aria-label="傻眼喵祖廟 首頁">
+    <span class="brand-seal" aria-hidden="true">喵</span>
+    <span class="brand-text">傻眼喵祖廟<small>醜貓線上求籤所</small></span>
+  </a>
+  <nav class="tabs" aria-label="主選單">
+    <a href="#/gacha" data-route="gacha">抽卡</a>
+    <a href="#/collection" data-route="collection">收藏庫</a>
+    <a href="#/credits" data-route="credits"><span class="long">圖片來源與授權</span><span class="short">授權</span></a>
+  </nav>
+  <button class="mute" type="button" aria-pressed="false" aria-label="靜音">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
+      <path class="wave" d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path class="cross" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+</header>
+<div class="ticker" aria-hidden="true"><div class="ticker-track"></div></div>
+
+<main id="main">
+  <section class="view gacha" data-view="gacha" aria-labelledby="gacha-title">
+    <h1 id="gacha-title" class="sr-only" tabindex="-1">抽卡</h1>
+    <div class="lantern left" aria-hidden="true"><span>喵</span></div>
+    <div class="lantern right" aria-hidden="true"><span>抽</span></div>
+    <div class="temple">
+      <p class="plaque" aria-hidden="true"><span>有求必喵</span></p>
+      <div class="altar">
+        <p class="couplet" aria-hidden="true">十連必出史詩來</p>
+        <div class="shrine">
+          <div class="burst" aria-hidden="true"></div>
+          <div class="shrine-tube" data-tube></div>
+          <div class="altar-table" aria-hidden="true"></div>
+        </div>
+        <p class="couplet" aria-hidden="true">一抽醜貓二抽怪</p>
+      </div>
+      <div class="board">
+        <p class="pity">距離保底還有 <b id="pity-left">60</b> 抽</p>
+        <div class="pity-meter" role="progressbar" aria-label="保底進度" aria-valuemin="0" aria-valuemax="59" aria-valuenow="0">
+          <i></i>
+        </div>
+        <p class="total">累計抽數 <b id="total-pulls">0</b></p>
+      </div>
+      <div class="pull-row">
+        <button class="pull" id="pull-1" type="button" data-count="1" disabled>
+          <span class="pull-main">單抽</span><span class="pull-sub">求一支籤</span>
+        </button>
+        <button class="pull big" id="pull-10" type="button" data-count="10" disabled>
+          <span class="pull-main">十連抽</span><span class="pull-sub">必出史詩以上</span>
+        </button>
+      </div>
+      <details class="rates">
+        <summary>機率公示</summary>
+        <table>
+          <thead><tr><th scope="col">稀有度</th><th scope="col">表定機率</th><th scope="col">本池實際</th><th scope="col">卡片數</th></tr></thead>
+          <tbody id="rate-rows"></tbody>
+        </table>
+        <p>十連抽保證至少一張史詩以上。連續 59 抽沒有傳說或神話，第 60 抽必出其中之一。沒有卡片的稀有度，機率讓給最近的較低稀有度。</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="view collection" data-view="collection" aria-labelledby="collection-title" hidden>
+    <header class="col-head">
+      <div class="col-title">
+        <h1 id="collection-title" tabindex="-1">收藏庫</h1>
+        <p class="col-sub">抽到的醜貓都在這裡，不能退貨</p>
+      </div>
+      <div class="col-overall">
+        <div class="ring" id="overall-ring" aria-hidden="true"><span id="overall-pct">0%</span></div>
+        <p>已收集 <b id="overall-owned">0</b> / <span id="overall-total">0</span> 種<br><small>總共持有 <span id="overall-copies">0</span> 張</small></p>
+      </div>
+      <ul class="rar-progress" id="rarity-progress"></ul>
+    </header>
+    <div class="col-controls">
+      <div class="chips" role="group" aria-label="篩選" id="filters"></div>
+      <div class="chips sorts" role="group" aria-label="排序" id="sorts"></div>
+    </div>
+    <ul class="grid" id="grid"></ul>
+    <p class="empty" id="empty" hidden>這裡空空如也，跟抽完卡的錢包一樣。</p>
+    <div class="col-foot">
+      <button class="danger" id="reset" type="button">重置收藏</button>
+    </div>
+  </section>
+
+  <section class="view credits" data-view="credits" aria-labelledby="credits-title" hidden>
+    <h1 id="credits-title" tabindex="-1">圖片來源與授權</h1>
+    <p class="credits-intro">卡面照片由原作者以創用 CC 授權或公眾領域釋出。本站將照片縮小尺寸並裁切成卡面，卡名與台詞是本站的惡搞，跟照片作者無關。</p>
+    <ol class="credit-list" id="credit-list"></ol>
+  </section>
+</main>
+
+<div class="stage" id="stage" data-phase="idle" role="dialog" aria-modal="true" aria-label="抽卡演出" tabindex="-1" hidden>
+  <div class="stage-bg" aria-hidden="true">
+    <div class="stage-flood"></div>
+    <div class="stage-rays"></div>
+    <div class="stage-lights"></div>
+  </div>
+  <canvas class="stage-fx" aria-hidden="true"></canvas>
+  <div class="stage-shake">
+    <div class="stage-center">
+      <div class="stage-tube" data-tube aria-hidden="true"></div>
+      <div class="stage-stick" aria-hidden="true">
+        <span class="stick-face base"><b></b></span>
+        <span class="stick-face upgrade"><b></b></span>
+      </div>
+      <div class="stage-jackpot" aria-hidden="true"></div>
+      <div class="stage-card"></div>
+    </div>
+    <p class="stage-caption" aria-live="polite"></p>
+  </div>
+  <ol class="stage-tray" aria-hidden="true"></ol>
+  <section class="stage-results" aria-labelledby="results-title">
+    <h2 id="results-title">抽卡結果</h2>
+    <p class="results-summary" id="results-summary"></p>
+    <ul class="results-grid" id="results-grid"></ul>
+    <div class="results-actions">
+      <button type="button" data-act="pull-1">再單抽</button>
+      <button type="button" data-act="pull-10" class="hot">再十連</button>
+      <button type="button" data-act="collection">看收藏庫</button>
+      <button type="button" data-act="close" class="primary">收下</button>
+    </div>
+  </section>
+  <div class="stage-flash" aria-hidden="true"></div>
+  <div class="stage-controls">
+    <p class="stage-hint">點畫面、空白鍵或 Enter 下一張</p>
+    <button class="mute" type="button" aria-pressed="false" aria-label="靜音">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
+        <path class="wave" d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path class="cross" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <button class="stage-skip" type="button">跳過 <kbd>Esc</kbd></button>
+  </div>
+</div>
+
+<dialog class="detail" id="detail" aria-labelledby="detail-name">
+  <button class="detail-close" type="button" aria-label="關閉">×</button>
+  <div class="detail-body">
+    <div class="detail-card" id="detail-card"></div>
+    <div class="detail-info">
+      <p class="detail-rarity" id="detail-rarity"></p>
+      <h2 id="detail-name"></h2>
+      <p class="detail-caption" id="detail-caption"></p>
+      <dl class="detail-facts">
+        <div><dt>編號</dt><dd id="detail-no"></dd></div>
+        <div><dt>持有</dt><dd id="detail-count"></dd></div>
+        <div><dt>首次抽到</dt><dd id="detail-first"></dd></div>
+      </dl>
+      <p class="detail-credit" id="detail-credit"></p>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="confirm" id="confirm" aria-labelledby="confirm-title">
+  <form method="dialog">
+    <h2 id="confirm-title">真的要重置收藏嗎？</h2>
+    <p>所有醜貓會被放生，抽數和保底也歸零。這個動作不能復原。</p>
+    <div class="confirm-actions">
+      <button value="cancel" class="primary" autofocus>算了，留著</button>
+      <button value="reset" class="danger">全部放生</button>
+    </div>
+  </form>
+</dialog>
+
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+<noscript><p class="noscript">這座廟需要 JavaScript 才能求籤。</p></noscript>
+</body>
+</html>

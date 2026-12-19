@@ -1,0 +1,200 @@
+{
+  "version": 1,
+  "cards": [
+    {
+      "id": "s01",
+      "name": "趴欄杆廢貓",
+      "caption": "今天也不想努力",
+      "rarity": "N",
+      "img": "img/cards/s01.webp",
+      "w": 720,
+      "h": 524,
+      "credit": {
+        "title": "Funny cat posing",
+        "author": "be creator",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "source": "https://www.flickr.com/photos/119678691@N02/14250377907"
+      }
+    },
+    {
+      "id": "s02",
+      "name": "哈欠咆哮",
+      "caption": "你再說一次試試看？",
+      "rarity": "SR",
+      "img": "img/cards/s02.webp",
+      "w": 720,
+      "h": 546,
+      "credit": {
+        "title": "funny cat",
+        "author": "ogiienko",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "source": "https://www.flickr.com/photos/50050536@N03/4737968815"
+      }
+    },
+    {
+      "id": "s03",
+      "name": "雙橘合體",
+      "caption": "這張椅子我們的了",
+      "rarity": "N",
+      "img": "img/cards/s03.webp",
+      "w": 720,
+      "h": 540,
+      "credit": {
+        "title": "Funny cats !",
+        "author": "boklm",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://www.flickr.com/photos/85825630@N00/495324793"
+      }
+    },
+    {
+      "id": "s04",
+      "name": "傻眼貓咪",
+      "caption": "蛤？你剛剛說什麼？",
+      "rarity": "R",
+      "img": "img/cards/s04.webp",
+      "w": 480,
+      "h": 720,
+      "focus": "50% 30%",
+      "credit": {
+        "title": "Shimmer, also known as 'funny cat face'",
+        "author": "Helena Jacoba",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "source": "https://www.flickr.com/photos/69302634@N02/15994670897"
+      }
+    },
+    {
+      "id": "s05",
+      "name": "舌頭忘了收",
+      "caption": "我在思考，不要吵",
+      "rarity": "SSR",
+      "img": "img/cards/s05.webp",
+      "w": 720,
+      "h": 479,
+      "credit": {
+        "title": "Evil Ugly Cat",
+        "author": "bert_m_b",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "source": "https://www.flickr.com/photos/88138723@N00/891765178"
+      }
+    },
+    {
+      "id": "s06",
+      "name": "巷口監視員",
+      "caption": "這條巷子我管的",
+      "rarity": "N",
+      "img": "img/cards/s06.webp",
+      "w": 720,
+      "h": 436,
+      "credit": {
+        "title": "✜ Ugly cat... ✜",
+        "author": "▲ sept. ▲",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "source": "https://www.flickr.com/photos/75494607@N00/2294625272"
+      }
+    },
+    {
+      "id": "s07",
+      "name": "醜貓毛衣",
+      "caption": "穿在身上的貓也算貓",
+      "rarity": "R",
+      "img": "img/cards/s07.webp",
+      "w": 480,
+      "h": 720,
+      "focus": "50% 60%",
+      "credit": {
+        "title": "Justin's Ugly Cat Sweater",
+        "author": "nerdcoregirl",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "source": "https://www.flickr.com/photos/51352098@N00/3117802990"
+      }
+    },
+    {
+      "id": "s08",
+      "name": "投降喵",
+      "caption": "別打了，我認輸",
+      "rarity": "R",
+      "img": "img/cards/s08.webp",
+      "w": 720,
+      "h": 484,
+      "credit": {
+        "title": "I am an ugly cat",
+        "author": "松林Ｌ",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "source": "https://www.flickr.com/photos/10014440@N06/4877746048"
+      }
+    },
+    {
+      "id": "s09",
+      "name": "抱娃睡死",
+      "caption": "叫我也不會起來",
+      "rarity": "N",
+      "img": "img/cards/s09.webp",
+      "w": 720,
+      "h": 539,
+      "credit": {
+        "title": "Cute Cat spooning Ugly Cat",
+        "author": "Ryan Snyder",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "source": "https://www.flickr.com/photos/47592968@N00/2944471346"
+      }
+    },
+    {
+      "id": "s10",
+      "name": "這真的是貓嗎",
+      "caption": "標題說是貓，那就是貓",
+      "rarity": "UR",
+      "img": "img/cards/s10.webp",
+      "w": 500,
+      "h": 500,
+      "focus": "45% 30%",
+      "credit": {
+        "title": "What an ugly cat",
+        "author": "gina pina",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "source": "https://www.flickr.com/photos/11406748@N00/13717153813"
+      }
+    },
+    {
+      "id": "s11",
+      "name": "老大不爽",
+      "caption": "你最好有事",
+      "rarity": "SR",
+      "img": "img/cards/s11.webp",
+      "w": 720,
+      "h": 720,
+      "credit": {
+        "title": "Really Grumpy Cat",
+        "author": "Colby Stopa",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "source": "https://www.flickr.com/photos/93057803@N06/10573310154"
+      }
+    },
+    {
+      "id": "s12",
+      "name": "不爽貓本尊",
+      "caption": "我不爽，我很不爽",
+      "rarity": "UR",
+      "img": "img/cards/s12.webp",
+      "w": 720,
+      "h": 480,
+      "credit": {
+        "title": "Grumpy Cat",
+        "author": "Gage Skidmore",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "source": "https://www.flickr.com/photos/22007612@N05/14351391937"
+      }
+    }
+  ]
+}

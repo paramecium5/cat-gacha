@@ -1,0 +1,5 @@
+shots/
+.cache/
+__pycache__/
+review/
+*.bak

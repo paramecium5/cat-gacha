@@ -32,6 +32,15 @@ const TEASE_AT = 0.64; // the jackpot gives the screen to the glowing card back
 const SEAL_AT = 0.2; // the seal lands on the card in the spotlight
 const CARD_BACK = '<div class="flip-back" aria-hidden="true"><span>喵</span></div>';
 
+// The results headline, by the best card in the pull.
+const HEADLINE = {
+  N: '蛤？就這樣？',
+  R: '還行啦，小確幸也是一種幸福',
+  SR: '紫氣東來！今晚加顆滷蛋慶祝',
+  SSR: '喵祖保庇！傳說入袋，快截圖發限動！',
+  UR: '天選之人！！快去買樂透！！',
+};
+
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 // Each character is an outline layer under a gradient layer, so the outline never paints over the fill.
 const chars = (text) => [...text]
@@ -176,7 +185,10 @@ export function createStage(root, { reducedMotion, onAction }) {
         .map((r) => [r, s.drawn.filter((d) => d.card.rarity === r).length])
         .filter(([, n]) => n > 0)
         .map(([r, n]) => `<span class="tally" data-rarity="${r}">${RARITY_INFO[r].label}×${n}</span>`).join('');
-      el('#results-title').textContent = s.drawn.length > 1 ? '十連結果' : '單抽結果';
+      el('#results-kind').textContent = s.drawn.length > 1 ? '十連結果' : '單抽結果';
+      const headline = el('#results-headline');
+      headline.textContent = HEADLINE[s.best];
+      headline.dataset.rarity = s.best;
       summary.innerHTML = `${tally}<span class="tally-new">新卡 ${fresh} 張</span>`;
       resultsGrid.innerHTML = s.drawn.map((d, i) => `<li style="--i:${i}">
           ${cardHTML(d.card)}

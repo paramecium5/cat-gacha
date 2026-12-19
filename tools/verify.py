@@ -256,8 +256,10 @@ def run_main_checks(browser, base, cards, ur):
     check('results show duplicate counts', len(dups) == 10 - expected_new and all('×' in t for t in dups), dups)
     shown = page.eval_on_selector_all('#results-grid .card-name', 'els => els.map(e => e.textContent)')
     check('results list the drawn cards in order', shown == [by_id[i]['name'] for i in drawn_ids])
+    check('a UR pull gets the UR headline', page.inner_text('#results-headline') == '天選之人！！快去買樂透！！',
+          page.inner_text('#results-headline'))
 
-    # Keyboard: Enter on the focused 收下 closes, Space advances, Esc skips, Esc closes.
+    # Keyboard: Enter on the focused results title closes, Space advances, Esc skips, Esc closes.
     page.keyboard.press('Enter')
     wait_phase(page, 'idle')
     check('Enter on results closes the sequence', phase(page) == 'idle')
@@ -270,6 +272,10 @@ def run_main_checks(browser, base, cards, ur):
     page.keyboard.press('Escape')
     page.wait_for_timeout(50)
     check('Esc skips to results', phase(page) == 'results')
+    best = max(page.eval_on_selector_all('#results-grid .card', 'els => els.map(e => e.dataset.rarity)'), key=RANK.get)
+    headline = page.inner_text('#results-headline')
+    check('the headline follows the best card', page.get_attribute('#results-headline', 'data-rarity') == best
+          and headline and (best == 'UR') == (headline == '天選之人！！快去買樂透！！'), f'{best}: {headline}')
     page.keyboard.press('Escape')
     page.wait_for_timeout(50)
     check('Esc on results returns to idle', phase(page) == 'idle')

@@ -602,7 +602,13 @@ a { color: var(--gold-2); }
 .stage[data-phase="results"] :is(.stage-shake, .stage-tray, .stage-controls) { display: none; }
 .stage[data-phase="results"] .stage-flood { opacity: 0.35; }
 .stage[data-phase="results"] .stage-rays { opacity: 0.2; --ray: color-mix(in srgb, var(--tell) 30%, transparent); }
-#results-title { outline: none; margin: 0; font-family: var(--display); font-size: clamp(30px, 5vw, 54px); letter-spacing: 0.12em; color: var(--gold); text-shadow: var(--outline-red), 0 0 24px #ffb34788; animation: pop-in 0.4s both; }
+#results-title { outline: none; margin: 0; display: grid; justify-items: center; gap: 6px; text-align: center; font-family: var(--display); }
+#results-kind { font-size: clamp(20px, 2.6vw, 30px); letter-spacing: 0.3em; text-indent: 0.3em; color: var(--gold); text-shadow: var(--outline-red), 0 0 18px #ffb34788; animation: pop-in 0.4s both; }
+.results-headline {
+  --o: var(--rc-2); font-size: clamp(28px, 5vw, 58px); line-height: 1.15; color: #fff; word-break: keep-all; text-wrap: balance;
+  text-shadow: 3px 3px 0 var(--o), -3px -3px 0 var(--o), 3px -3px 0 var(--o), -3px 3px 0 var(--o), 0 3px 0 var(--o), 0 -3px 0 var(--o), 3px 0 0 var(--o), -3px 0 0 var(--o), 0 0 28px var(--rc), 0 10px 18px #000;
+  animation: slam 0.5s 0.15s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
 .results-summary { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; }
 .tally, .tally-new { padding: 4px 12px; border-radius: 99px; font-weight: 800; font-size: 14px; }
 .tally { color: #fff; border: 1.5px solid var(--rc); background: color-mix(in srgb, var(--rc) 28%, #000a); }
@@ -719,7 +725,7 @@ dialog::backdrop { background: #0a0003d0; backdrop-filter: blur(4px); }
   .stage-stick { animation: fade-in 0.25s both; }
   .flip-inner { animation: fade-in 0.25s both; }
   .jp-ur::before { display: none; }
-  .jp-title .ch, .flip-seal, .flip-badge, .jp-sub, .jp-cat, .jp-halo, .jp-ur .jp-halo { animation: fade-in 0.3s both !important; }
+  .jp-title .ch, .flip-seal, .flip-badge, .results-headline, .jp-sub, .jp-cat, .jp-halo, .jp-ur .jp-halo { animation: fade-in 0.3s both !important; }
   .jp-card .flip-inner, .jp-card .flip-back, .jp-card .flip-aura, .spot-ribbon span { animation: none !important; }
   .stage[data-phase="reveal"] .flip:is([data-rarity="SSR"], [data-rarity="UR"]) .flip-inner, .spot-ribbon { animation: fade-in 0.25s both !important; }
   .stage[data-phase="reveal"] .flip:is([data-rarity="SSR"], [data-rarity="UR"]) .flip-aura { animation: aura calc(var(--ms) * 0.3) ease-out both !important; }

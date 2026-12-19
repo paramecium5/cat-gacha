@@ -2,9 +2,9 @@
 
 ## Design concept
 
-The site is a neon Taiwanese temple at night where you 求籤 for ugly cats. A pull shakes the red 籤筒, and that is the anticipation. One stick flies out glowing in the best rarity's color with a fortune grade on it, from 下下籤 to 上上籤. That stick is the tell. A UR batch fakes out first. The stick glows gold as 上籤, then cracks into a rainbow 上上籤 with a flash and a shake. Cards flip one at a time from red 籤紙 backs. An SSR gets a gold 傳說 moment with firecrackers, which is 炫砲 taken literally. A UR gets a blackout, a heartbeat, a flash, and then a grumpy rainbow cat god rising over fireworks and falling 金紙 under the words 神話降臨. Either way the moment ends with the card's back rising over it, glowing and shaking. The card then flips into the spotlight: stronger rays and glow, two marquee ribbons, and a seal stamped on its corner, 大吉 for SSR and 籤王 for UR. It stays there for 2.8 s (SSR) or 3.6 s (UR). Captions use the heavy outlined style of Taiwanese variety-show subtitles, and the reactions are meme lines such as 就這？ and （又是你）.
+The site is a neon Taiwanese temple at night where you 求籤 for ugly cats. A pull shakes the red 籤筒, and that is the anticipation. One stick flies out glowing in the best rarity's color with a fortune grade on it, from 下下籤 to 上上籤. That stick is the tell. A UR batch fakes out first. The stick glows gold as 上籤, then cracks into a rainbow 上上籤 with a flash and a shake. Cards flip one at a time from red 籤紙 backs. An SSR gets a gold 傳說 moment with firecrackers, which is 炫砲 taken literally. A UR gets a blackout, a heartbeat, a flash, and then a grumpy rainbow cat god rising over fireworks and falling 金紙 under the words 神話降臨. Either way the moment ends with the card's back rising over it, glowing and shaking. The card then flips into the spotlight: stronger rays and glow, two marquee ribbons, and a seal stamped on its corner, 大吉 for SSR and 籤王 for UR. It stays there for 2.8 s (SSR) or 3.6 s (UR). Captions use the heavy outlined style of Taiwanese variety-show subtitles, and the reactions are meme lines such as 就這？ and （又是你）. The results screen opens with a headline for the best card, from 蛤？就這樣？ for N to 天選之人！！快去買樂透！！ for UR.
 
-Escalation lives in one table in `js/machine.js` (phase durations) and in CSS keyed on `data-phase`, `data-best` and `data-rarity`. Higher rarities get longer tells, slower flips, stronger rays, more particles and bigger sounds.
+Escalation lives in one table in `js/machine.js` (phase durations) and in CSS keyed on `data-phase`, `data-best` and `data-rarity`. Every line of text that depends on rarity sits in a table keyed by rarity in `js/stage.js`: `TELL`, `REACTIONS`, `SPOT` and `HEADLINE`. Higher rarities get longer tells, slower flips, stronger rays, more particles and bigger sounds.
 
 ## Alternatives considered and rejected
 
@@ -62,16 +62,18 @@ Run these from this folder.
 Results of the last run on the 12-card sample:
 
 - Unit tests: 32 passed, 0 failed. Mutation check: 6 of 6 caught.
-- `tools/verify.py`: 51 checks passed, 0 failed. Console errors and warnings: 0.
-- UR ten-pull: seed 12, captured as `shots/seq-000.png` to `shots/seq-075.png`, which is 18.75 s of sequence at 250 ms per frame.
-- Real-time frame pacing during that pull in headless Chromium with software rendering: 859 frames, p50 17 ms, p95 33 ms, max 50 ms.
-- 200-card copy in a temporary folder: every filter reached the next painted frame in 22 to 33 ms. Scrolling the full grid in 2.5 s gave 151 frames with p95 17 ms and none over 50 ms.
-- Screenshots: `idle-1440.png`, `idle-390.png`, `results-1440.png`, `collection-1440.png`, `collection-390.png`, `detail-1440.png`, `detail-390.png`, `reduced-motion-jackpot.png`, `collection-200-cards.png`, and the `seq-*.png` frames.
+- `tools/verify.py`: 63 checks passed, 0 failed. Console errors and warnings: 0.
+- UR ten-pull: seed 12, captured as `shots/seq-000.png` to `shots/seq-082.png`, which is 20.5 s of sequence at 250 ms per frame.
+- Real-time frame pacing during that pull, from `tools/pacing.py` with 5 runs alternating with the build before the spotlight, in headless Chromium with CPU raster. Whole pull: p50 17 ms and p95 33 ms on both sides. The share of frames that missed a vsync went from a median of 20.8% (range 19.6 to 22.3) to 29.2% (28.2 to 32.9). The UR card's jackpot and reveal: p95 33 ms before in 5 of 5 runs, 33 ms after in 4 of 5 and 50 ms in 1. Missed vsyncs there went from 38.0% (37.6 to 42.6) to 65.3% (61.2 to 67.6).
+- What limits those frames: compositing large animated layers on the CPU. Hiding one effect at a time showed that a full-height light beam cost the most, so the spotlight has none. Scaling the whole jackpot scene while it dims was next, so it dims with opacity only. The ribbons, the glowing back and the longer hold account for the rest.
+- 200-card copy in a temporary folder, with no SSR cards: every filter reached the next painted frame in 23 to 32 ms. Scrolling the full grid in 2.5 s gave 151 frames with p95 17 ms and none over 50 ms.
+- Screenshots: `idle-1440.png`, `idle-390.png`, `results-1440.png`, `collection-1440.png`, `collection-390.png`, `detail-1440.png`, `detail-390.png`, `reduced-motion-jackpot.png`, `reduced-motion-spotlight.png`, `collection-200-cards.png`, and the `seq-*.png` frames.
 
 ## Known gaps
 
 - Nobody listened to the sound in this run. The checks prove only that no AudioContext exists before the first click, that one is running after it, and that no sound code throws.
-- All frame timings come from headless Chromium without a GPU. No real phone was tested.
+- All frame timings come from headless Chromium without a GPU. No real phone was tested. The spotlight made the UR card's own phases miss more vsyncs there. Check them on a phone before adding more full-screen effects.
+- Only Chromium was driven. Chromium 160 clears a dialog's `returnValue` on Esc, but the spec keeps it, so `verify.py` also closes the dialog with `requestClose()`, which takes the spec's path. Firefox and Safari were not run.
 - In the storyboard capture, an animation that starts inside a 250 ms step starts at the next frame boundary. Frame times can be off by up to 250 ms.
 - The contract does not say what pity does when SSR has no cards. Here rule 2 runs inside the guaranteed set, so pity then always gives UR. When neither SSR nor UR has cards, pity gives the nearest filled rarity below.
 - The 全服廣播 ticker invents its winners as a joke. It picks card names from `cards.json`.

@@ -207,9 +207,7 @@ function openDetail(card) {
   $('#detail-count').textContent = `×${own.count}`;
   $('#detail-first').textContent = own.first ? dateFormat.format(own.first) : '很久很久以前';
   const c = card.credit ?? {};
-  $('#detail-credit').innerHTML = `照片：<a href="${esc(c.source)}" target="_blank" rel="noopener">${esc(c.title)}</a>
-    ・作者 ${esc(c.author)}・授權 <a href="${esc(c.licenseUrl)}" target="_blank" rel="noopener">${esc(c.license)}</a>
-    <small>照片經縮小與裁切</small>`;
+  $('#detail-credit').innerHTML = `圖片：${esc(c.title)}${c.author ? `・作者 ${esc(c.author)}` : ''}・來源 <a href="${esc(c.source)}" target="_blank" rel="noopener">${esc(c.site)}</a>`;
   if (!detail.open) detail.showModal();
 }
 
@@ -260,12 +258,12 @@ function renderCredits() {
     const c = card.credit ?? {};
     return `<li><span class="credit-no">${cardNo(card)}</span>
       <span class="credit-card">${esc(card.name)}</span>
-      <span class="credit-src"><a href="${esc(c.source)}" target="_blank" rel="noopener">${esc(c.title)}</a> ・ ${esc(c.author)}</span>
-      <a class="credit-license" href="${esc(c.licenseUrl)}" target="_blank" rel="noopener">${esc(c.license)}</a></li>`;
+      <span class="credit-src">${esc(c.title)}${c.author ? ` ・ ${esc(c.author)}` : ''}</span>
+      <a class="credit-site" href="${esc(c.source)}" target="_blank" rel="noopener">${esc(c.site)}</a></li>`;
   }).join('');
 }
 
-const TITLES = { gacha: '抽卡', collection: '收藏庫', credits: '圖片來源與授權' };
+const TITLES = { gacha: '抽卡', collection: '收藏庫', credits: '圖片來源' };
 
 function route() {
   const match = location.hash.match(/^#\/(gacha|collection|credits)(?:\/([a-z0-9-]+))?$/);

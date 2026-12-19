@@ -46,9 +46,9 @@ python3 -m http.server 8000
 
 要找新照片時，`tools/search.py` 會從 Openverse 和 Wikimedia Commons 收集有授權的候選照片。`tools/sheets.py` 會把候選照片排成編號縮圖表，方便挑選。
 
-## 圖片授權
+## 圖片來源
 
-照片來自 Wikimedia Commons 和 Flickr，只收 CC0、公有領域、CC BY 和 CC BY-SA 授權。每張卡的作者、授權和原始網址寫在 `data/cards.json` 的 `credit` 欄位，網站的「圖片來源與授權」頁也會列出。照片都縮小成長邊 720 px 的 WebP。
+卡面是網路上的貓咪迷因圖，權利屬於原作者。網站不營利，只把圖片縮小和裁切成卡面，卡名和台詞是本站自己的惡搞。每張卡的迷因名稱、找到圖的網站和原始網址寫在 `data/cards.json` 的 `credit` 欄位，知道作者時也會寫上作者。網站的「圖片來源」頁會列出每張卡的來源。原作者想撤下圖片，可以到 [GitHub issues](https://github.com/paramecium5/cat-gacha/issues) 提出。圖片都縮小成長邊最多 720 px 的 WebP。
 
 ## 程式結構
 

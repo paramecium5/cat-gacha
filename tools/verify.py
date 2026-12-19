@@ -5,6 +5,7 @@ Run with Playwright for Python installed: python3 tools/verify.py
 Exits 1 when a check fails or the console shows an error or warning.
 """
 import json
+import re
 import shutil
 import socket
 import subprocess
@@ -375,8 +376,12 @@ def run_main_checks(browser, base, cards, ur):
     page.wait_for_selector('#detail[open]')
     check('detail route', page.evaluate('location.hash') == f'#/collection/{first}')
     card = by_id[first]
+    credit = card['credit']
     links = page.eval_on_selector_all('#detail-credit a', 'els => els.map(a => a.getAttribute("href"))')
-    check('detail credit links', links == [card['credit']['source'], card['credit']['licenseUrl']], links)
+    check('detail credit links to the source', links == [credit['source']], links)
+    text = page.inner_text('#detail-credit')
+    check('detail credit names the meme, site and author',
+          all(credit[k] in text for k in ('title', 'site', 'author') if k in credit), text)
     check('detail shows count and first-drawn date', page.inner_text('#detail-count') == f"×{save['cards'][first]['count']}"
           and len(page.inner_text('#detail-first')) > 4)
     box = page.locator('.tilt').bounding_box()
@@ -398,7 +403,13 @@ def run_main_checks(browser, base, cards, ur):
     check('back returns to the gacha view without reload', page.evaluate('window.__sameDocument === true'))
 
     page.click('.tabs a[data-route="credits"]')
-    check('credits list every card', page.locator('#credit-list > li').count() == len(cards))
+    listed = page.eval_on_selector_all('#credit-list .credit-site', 'els => els.map(a => a.getAttribute("href"))')
+    check('credits list every card with its source', listed == [c['credit']['source'] for c in cards],
+          f'{len(listed)} of {len(cards)}')
+    check('credits page links owners to issues',
+          page.locator('.credits-intro a[href="https://github.com/paramecium5/cat-gacha/issues"]').count() == 1)
+    licence = re.findall(r'授權|創用|CC0|CC[ -]?BY|licen[cs]e|公有領域|公眾領域', page.content(), re.I)
+    check('no license text remains', not licence, licence)
 
     page.click('.tabs a[data-route="collection"]')
     page.click('#reset')

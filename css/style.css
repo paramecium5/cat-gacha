@@ -338,7 +338,7 @@ a { color: var(--gold-2); }
 .credit-no { color: var(--muted); font-variant-numeric: tabular-nums; }
 .credit-card { font-weight: 800; color: var(--gold-2); }
 .credit-src { overflow-wrap: anywhere; color: var(--ink-dim); }
-.credit-license { white-space: nowrap; font-weight: 700; }
+.credit-site { white-space: nowrap; font-weight: 700; }
 
 .stage {
   position: fixed; inset: 0; z-index: 100; overflow: hidden; outline: none;
@@ -674,7 +674,7 @@ dialog::backdrop { background: #0a0003d0; backdrop-filter: blur(4px); }
   .col-head { grid-template-columns: 1fr; }
   .rar-progress { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
   .credit-list li { grid-template-columns: auto minmax(0, 1fr); }
-  .credit-src, .credit-license { grid-column: 1 / -1; }
+  .credit-src, .credit-site { grid-column: 1 / -1; }
   .detail-body { grid-template-columns: minmax(0, 1fr); padding: 60px 18px 22px; gap: 18px; }
   .detail-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .results-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }

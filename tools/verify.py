@@ -20,6 +20,11 @@ OUT = Path(__file__).resolve().parent.parent
 SHOTS = OUT / 'shots'
 SAVE_KEY = 'cat-gacha:v1'
 RANK = {'N': 0, 'R': 1, 'SR': 2, 'SSR': 3, 'UR': 4}
+TELL = {'N': '#a7abb2', 'R': '#6f9fe8', 'SR': '#a77ee6', 'SSR': '#e8bd5c', 'UR': '#fff1cf'}
+UR_HEADLINE = '神話親臨！天選之人，快去買樂透！'
+UR_EPITHET = '神話 · 萬古唯一'
+OLD_LOOK = r'籤|廟|喵祖|燈籠|lantern|ticker|tube|couplet|plaque'
+BORROWED = r'Elden|艾爾登|褪色者|Tarnished|Erdtree|黃金樹|賜福|YOU DIED|ENEMY FELLED|Site of Grace'
 
 console = []
 results = []
@@ -122,8 +127,9 @@ def capture_sequence(page):
             return { phase: stage.dataset.phase, rarity: stage.dataset.rarity || null,
                      imgReady: img ? img.complete && img.naturalWidth > 0 : null,
                      back: back ? +getComputedStyle(back).opacity : 0,
-                     seal: document.querySelector('.stage-card .flip-seal')?.textContent ?? null,
-                     ribbons: document.querySelectorAll('.stage-card .spot-ribbon').length };
+                     tell: getComputedStyle(stage).getPropertyValue('--tell').trim() || null,
+                     epithet: document.querySelector('.stage-card .flip-epithet b')?.textContent ?? null,
+                     thrones: document.querySelectorAll('.stage-card .throne').length };
         }''')
         frames.append({'t': k * 0.25, **state})
         if state['phase'] == 'reveal' and state['imgReady'] is False:
@@ -187,6 +193,11 @@ def run_main_checks(browser, base, cards, ur):
             continue
         page.screenshot(path=str(SHOTS / f'idle-{width}.png'))
         if width == 1440:
+            sources = ''.join(p.read_text() for p in [OUT / 'index.html', OUT / 'css/style.css', *sorted((OUT / 'js').glob('*.js'))])
+            old = sorted(set(re.findall(OLD_LOOK, page.content() + sources, re.I)))
+            check('no temple, fortune stick, lantern or ticker remains', not old, old)
+            borrowed = sorted(set(re.findall(BORROWED, page.content() + sources, re.I)))
+            check('no borrowed names or UI text from the game it is styled after', not borrowed, borrowed)
             check('pity counter text', page.inner_text('.pity').replace('\n', ' ').split() == ['距離保底還有', '60', '抽'],
                   page.inner_text('.pity'))
             check('total pulls shown', page.inner_text('#total-pulls') == '0')
@@ -229,12 +240,14 @@ def run_main_checks(browser, base, cards, ur):
     check('UR gets its full-screen moment', any(f['phase'] == 'jackpot' and f['rarity'] == 'UR' for f in frames))
     check('the UR card back glows on screen before the flip',
           any(f['phase'] == 'jackpot' and f['rarity'] == 'UR' and f['back'] == 1 for f in frames))
+    tells = {f['tell'] for f in frames if f['phase'] == 'omen'}
+    check('the tell lights the sigil in the best rarity\'s color', tells == {TELL['UR']}, tells)
     spotlit = [f for f in frames if f['phase'] == 'reveal' and f['rarity'] == 'UR']
-    check('the UR card stays in the spotlight with 籤王 and two ribbons',
-          len(spotlit) * 0.25 >= 3 and all(f['seal'] == '籤王' and f['ribbons'] == 2 for f in spotlit),
-          f"{len(spotlit) * 0.25} s, seals {sorted({f['seal'] for f in spotlit})}")
-    check('cards below SSR get no spotlight',
-          all(f['seal'] is None and f['ribbons'] == 0 for f in frames if f['phase'] == 'reveal' and f['rarity'] != 'UR'))
+    check(f'the UR card is enthroned in light under {UR_EPITHET}',
+          len(spotlit) * 0.25 >= 3 and all(f['epithet'] == UR_EPITHET and f['thrones'] == 1 for f in spotlit),
+          f"{len(spotlit) * 0.25} s, epithets {sorted({str(f['epithet']) for f in spotlit})}")
+    check('cards below SSR get no throne or epithet',
+          all(f['epithet'] is None and f['thrones'] == 0 for f in frames if f['phase'] == 'reveal' and f['rarity'] != 'UR'))
     check('every revealed card image was loaded', not unloaded, unloaded or '')
     page.clock.run_for(1500)
     page.evaluate(STEP_ANIMATIONS, 1500)
@@ -250,7 +263,7 @@ def run_main_checks(browser, base, cards, ur):
     check('results show duplicate counts', len(dups) == 10 - expected_new and all('×' in t for t in dups), dups)
     shown = page.eval_on_selector_all('#results-grid .card-name', 'els => els.map(e => e.textContent)')
     check('results list the drawn cards in order', shown == [by_id[i]['name'] for i in drawn_ids])
-    check('a UR pull gets the UR headline', page.inner_text('#results-headline') == '天選之人！！快去買樂透！！',
+    check('a UR pull gets the UR headline', page.inner_text('#results-headline') == UR_HEADLINE,
           page.inner_text('#results-headline'))
 
     page.keyboard.press('Enter')
@@ -268,7 +281,7 @@ def run_main_checks(browser, base, cards, ur):
     best = max(page.eval_on_selector_all('#results-grid .card', 'els => els.map(e => e.dataset.rarity)'), key=RANK.get)
     headline = page.inner_text('#results-headline')
     check('the headline follows the best card', page.get_attribute('#results-headline', 'data-rarity') == best
-          and headline and (best == 'UR') == (headline == '天選之人！！快去買樂透！！'), f'{best}: {headline}')
+          and headline and (best == 'UR') == (headline == UR_HEADLINE), f'{best}: {headline}')
     page.keyboard.press('Escape')
     page.wait_for_timeout(50)
     check('Esc on results returns to idle', phase(page) == 'idle')
@@ -403,6 +416,15 @@ def run_main_checks(browser, base, cards, ur):
     check('back returns to the gacha view without reload', page.evaluate('window.__sameDocument === true'))
 
     page.click('.tabs a[data-route="credits"]')
+    page.wait_for_selector('.view[data-view="credits"]:not([hidden])')
+    page.wait_for_timeout(200)
+    page.screenshot(path=str(SHOTS / 'credits-1440.png'), full_page=True)
+    page.set_viewport_size({'width': 390, 'height': 844})
+    page.wait_for_timeout(200)
+    page.screenshot(path=str(SHOTS / 'credits-390.png'))
+    check('no horizontal overflow on the credits page at 390',
+          not page.evaluate('document.documentElement.scrollWidth > window.innerWidth'))
+    page.set_viewport_size({'width': 1440, 'height': 900})
     listed = page.eval_on_selector_all('#credit-list .credit-site', 'els => els.map(a => a.getAttribute("href"))')
     check('credits list every card with its source', listed == [c['credit']['source'] for c in cards],
           f'{len(listed)} of {len(cards)}')
@@ -463,19 +485,22 @@ def run_reduced_motion(browser, base, ur):
     page.click('#pull-10')
     wait_phase(page, 'jackpot')
     page.wait_for_timeout(300)
-    shake = page.eval_on_selector('.stage-shake', 'e => getComputedStyle(e).animationName')
+    shake = page.eval_on_selector('.stage-quake', 'e => getComputedStyle(e).animationName')
     flash = page.eval_on_selector('.stage-flash', 'e => getComputedStyle(e).display')
     check('reduced motion: no shake', shake == 'none', shake)
     check('reduced motion: no flash', flash == 'none', flash)
     check('reduced motion: same tell text', '神話' in page.inner_text('.stage-caption'), page.inner_text('.stage-caption'))
+    nova = page.eval_on_selector('.jp-nova', 'e => getComputedStyle(e).display')
+    check('reduced motion: no expanding nova ring', nova == 'none', nova)
     page.screenshot(path=str(SHOTS / 'reduced-motion-jackpot.png'))
     wait_phase(page, 'reveal')
     page.wait_for_timeout(500)
-    still = page.eval_on_selector_all('.jp-card .flip-back, .spot-ribbon span', 'els => els.map(e => getComputedStyle(e).animationName)')
-    check('reduced motion: the card back and the ribbons hold still', still == ['none'] * 3 and page.inner_text('.flip-seal') == '籤王', still)
+    still = page.evaluate('''() => [document.querySelector('.stage-card .card-holo'), document.querySelector('.stage-rays')]
+        .map((e, i) => getComputedStyle(e, i ? null : '::before').animationName)''')
+    check('reduced motion: the sheen and the rays hold still', still == ['none'] * 2 and page.inner_text('.flip-epithet b') == UR_EPITHET, still)
     page.screenshot(path=str(SHOTS / 'reduced-motion-spotlight.png'))
     wait_phase(page, 'results')
-    check('reduced motion: shorter sequence', time.monotonic() - start < 12, f'{time.monotonic() - start:.1f} s')
+    check('reduced motion: shorter sequence', time.monotonic() - start < 13, f'{time.monotonic() - start:.1f} s')
     context.close()
 
 

@@ -3,59 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>傻眼喵祖廟｜超級炫砲無敵史詩醜貓抽卡</title>
-<meta name="description" content="線上求籤抽醜貓。單抽、十連抽、六十抽保底，抽到的醜貓全部收進收藏庫。">
-<meta name="theme-color" content="#1a0309">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b3132b'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23ffd447' font-weight='900'%3E%E5%96%B5%3C/text%3E%3C/svg%3E">
+<title>九命聖所｜迷因貓史詩召喚</title>
+<meta name="description" content="向沉睡的貓神獻上供品，從迷霧裡召來迷因之貓。單抽、十連抽、六十抽保底，召來的貓全部載入收藏庫。">
+<meta name="theme-color" content="#07070a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2307070a'/%3E%3Cpath d='M8 32 Q32 6 56 32 Q32 58 8 32Z' fill='none' stroke='%23d9b56a' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='3' ry='11' fill='%23f3dfa6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Serif+TC:wght@500;900&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <script type="module" src="js/app.js"></script>
 </head>
 <body>
 <svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="g-tube" x1="0" x2="1">
-      <stop offset="0" stop-color="#6b0918"/><stop offset=".35" stop-color="#e0283f"/>
-      <stop offset=".62" stop-color="#b3132b"/><stop offset="1" stop-color="#4d0511"/>
-    </linearGradient>
-    <linearGradient id="g-gold" x1="0" x2="1">
-      <stop offset="0" stop-color="#9c6a12"/><stop offset=".4" stop-color="#ffe08a"/><stop offset="1" stop-color="#8f5f0e"/>
-    </linearGradient>
-    <linearGradient id="g-stick" x1="0" x2="1">
-      <stop offset="0" stop-color="#b88646"/><stop offset=".5" stop-color="#f3d9a4"/><stop offset="1" stop-color="#a87a3e"/>
-    </linearGradient>
-    <linearGradient id="g-rainbow" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ff3fa4"/><stop offset=".25" stop-color="#ffcc33"/><stop offset=".5" stop-color="#4dff88"/>
-      <stop offset=".75" stop-color="#36f1ff"/><stop offset="1" stop-color="#8a5cff"/>
-    </linearGradient>
+    <clipPath id="eye-clip"><path d="M60 80 Q120 12 180 80 Q120 148 60 80 Z"/></clipPath>
+    <radialGradient id="iris-shade">
+      <stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/>
+    </radialGradient>
+    <symbol id="sigil-mark" viewBox="0 -10 240 180">
+      <g fill="none" stroke="currentColor" stroke-linecap="round">
+        <path d="M54 70 L6 58 M52 80 L4 80 M54 90 L6 102 M186 70 L234 58 M188 80 L236 80 M186 90 L234 102" stroke-width="3"/>
+        <path d="M40 80 Q120 -8 200 80 Q120 168 40 80 Z" stroke-width="3"/>
+        <path d="M60 80 Q120 12 180 80 Q120 148 60 80 Z" stroke-width="5"/>
+      </g>
+      <ellipse cx="120" cy="80" rx="6" ry="28" fill="currentColor"/>
+    </symbol>
   </defs>
 </svg>
 
-<template id="tube-template">
-  <svg class="tube" viewBox="0 0 200 260" aria-hidden="true" focusable="false">
-    <g class="tube-sticks">
-      <g transform="rotate(-14 70 120)"><rect x="66" y="6" width="9" height="114" rx="3" fill="url(#g-stick)"/><rect x="66" y="6" width="9" height="16" rx="3" fill="#d62839"/></g>
-      <g transform="rotate(-6 84 120)"><rect x="80" y="0" width="9" height="120" rx="3" fill="url(#g-stick)"/><rect x="80" y="0" width="9" height="16" rx="3" fill="#d62839"/></g>
-      <g transform="rotate(2 98 120)"><rect x="94" y="10" width="9" height="110" rx="3" fill="url(#g-stick)"/><rect x="94" y="10" width="9" height="16" rx="3" fill="#ffd447"/></g>
-      <g transform="rotate(9 112 120)"><rect x="108" y="2" width="9" height="118" rx="3" fill="url(#g-stick)"/><rect x="108" y="2" width="9" height="16" rx="3" fill="#d62839"/></g>
-      <g transform="rotate(16 126 120)"><rect x="122" y="12" width="9" height="108" rx="3" fill="url(#g-stick)"/><rect x="122" y="12" width="9" height="16" rx="3" fill="#d62839"/></g>
+<template id="sigil-template">
+  <svg class="eye" viewBox="0 -10 240 180" aria-hidden="true" focusable="false">
+    <path class="eye-whiskers" d="M54 70 L4 57 M52 80 L0 80 M54 90 L4 103 M186 70 L236 57 M188 80 L240 80 M186 90 L236 103"/>
+    <path class="eye-outer" d="M40 80 Q120 -8 200 80 Q120 168 40 80 Z"/>
+    <g class="runes runes-dim"><path style="--k:0" transform="translate(29.9 42.0)" d="M0 -6V6M0 -6L4 -2L0 2"/><path style="--k:1" transform="translate(68.0 14.2)" d="M-3 -6V6M3 -6V6M-3 -1L3 1"/><path style="--k:2" transform="translate(120.0 4.0)" d="M0 -6V6M-4 -3L0 0L4 -3"/><path style="--k:3" transform="translate(172.0 14.2)" d="M-4 6L0 -6L4 6M-2 1H2"/><path style="--k:4" transform="translate(210.1 42.0)" d="M0 -6V6M0 -2L4 -6M0 2L-4 6"/><path style="--k:5" transform="translate(199.7 128.9)" d="M-3 -6L3 0L-3 6"/><path style="--k:6" transform="translate(146.9 153.4)" d="M0 -6L4 0L0 6L-4 0Z"/><path style="--k:7" transform="translate(93.1 153.4)" d="M-4 -6V6H4"/><path style="--k:8" transform="translate(40.3 128.9)" d="M0 -6V6M-4 -6L4 -2M-4 2L4 6"/></g>
+    <g class="runes runes-lit"><path style="--k:0" transform="translate(29.9 42.0)" d="M0 -6V6M0 -6L4 -2L0 2"/><path style="--k:1" transform="translate(68.0 14.2)" d="M-3 -6V6M3 -6V6M-3 -1L3 1"/><path style="--k:2" transform="translate(120.0 4.0)" d="M0 -6V6M-4 -3L0 0L4 -3"/><path style="--k:3" transform="translate(172.0 14.2)" d="M-4 6L0 -6L4 6M-2 1H2"/><path style="--k:4" transform="translate(210.1 42.0)" d="M0 -6V6M0 -2L4 -6M0 2L-4 6"/><path style="--k:5" transform="translate(199.7 128.9)" d="M-3 -6L3 0L-3 6"/><path style="--k:6" transform="translate(146.9 153.4)" d="M0 -6L4 0L0 6L-4 0Z"/><path style="--k:7" transform="translate(93.1 153.4)" d="M-4 -6V6H4"/><path style="--k:8" transform="translate(40.3 128.9)" d="M0 -6V6M-4 -6L4 -2M-4 2L4 6"/></g>
+    <g clip-path="url(#eye-clip)">
+      <rect class="eye-white" x="50" y="0" width="140" height="160"/>
+      <circle class="eye-iris" cx="120" cy="80" r="34"/>
+      <circle cx="120" cy="80" r="34" fill="url(#iris-shade)"/>
+      <ellipse class="eye-pupil" cx="120" cy="80" rx="4" ry="30"/>
+      <rect class="lid lid-top" x="50" y="0" width="140" height="81"/>
+      <rect class="lid lid-bottom" x="50" y="80" width="140" height="81"/>
     </g>
-    <ellipse cx="100" cy="76" rx="72" ry="14" fill="#2a0106"/>
-    <path d="M28 76 L40 236 Q42 252 58 252 H142 Q158 252 160 236 L172 76 Q100 98 28 76 Z" fill="url(#g-tube)"/>
-    <path d="M28 76 Q100 98 172 76 L171 92 Q100 114 29 92 Z" fill="url(#g-gold)"/>
-    <path d="M38 214 Q100 234 162 214 L161 230 Q100 250 39 230 Z" fill="url(#g-gold)"/>
-    <circle cx="100" cy="156" r="38" fill="#ffd447" stroke="#8a5a00" stroke-width="4"/>
-    <circle cx="100" cy="156" r="30" fill="none" stroke="#b3132b" stroke-width="2" stroke-dasharray="4 4"/>
-    <text x="100" y="172" text-anchor="middle" font-size="44" fill="#8e0f22" class="tube-glyph">籤</text>
+    <path class="eye-inner" d="M60 80 Q120 12 180 80 Q120 148 60 80 Z"/>
   </svg>
 </template>
 
 <header class="topbar">
-  <a class="brand" href="#/gacha" aria-label="傻眼喵祖廟 首頁">
-    <span class="brand-seal" aria-hidden="true">喵</span>
-    <span class="brand-text">傻眼喵祖廟<small>醜貓線上求籤所</small></span>
+  <a class="brand" href="#/gacha" aria-label="九命聖所 首頁">
+    <svg class="brand-mark" aria-hidden="true" focusable="false"><use href="#sigil-mark"/></svg>
+    <span class="brand-text">九命聖所<small>NOVEM · VITAE</small></span>
   </a>
   <nav class="tabs" aria-label="主選單">
     <a href="#/gacha" data-route="gacha">抽卡</a>
@@ -65,42 +62,40 @@
   <button class="mute" type="button" aria-pressed="false" aria-label="靜音">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
-      <path class="wave" d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      <path class="cross" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path class="wave" d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      <path class="cross" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
     </svg>
   </button>
 </header>
-<div class="ticker" aria-hidden="true"><div class="ticker-track"></div></div>
 
 <main id="main">
   <section class="view gacha" data-view="gacha" aria-labelledby="gacha-title">
     <h1 id="gacha-title" class="sr-only" tabindex="-1">抽卡</h1>
-    <div class="lantern left" aria-hidden="true"><span>喵</span></div>
-    <div class="lantern right" aria-hidden="true"><span>抽</span></div>
-    <div class="temple">
-      <p class="plaque" aria-hidden="true"><span>有求必喵</span></p>
-      <div class="altar">
-        <p class="couplet" aria-hidden="true">十連必出史詩來</p>
-        <div class="shrine">
-          <div class="burst" aria-hidden="true"></div>
-          <div class="shrine-tube" data-tube></div>
-          <div class="altar-table" aria-hidden="true"></div>
-        </div>
-        <p class="couplet" aria-hidden="true">一抽醜貓二抽怪</p>
-      </div>
+    <div class="hall" aria-hidden="true">
+      <div class="hall-light"></div>
+      <svg class="hall-arch" viewBox="0 0 400 600" preserveAspectRatio="xMidYMax meet" focusable="false">
+        <path d="M30 600 V270 Q30 70 200 6 Q370 70 370 270 V600"/>
+        <path d="M58 600 V280 Q58 96 200 38 Q342 96 342 280 V600"/>
+      </svg>
+      <div class="hall-fog"><i></i><i></i><i></i></div>
+      <div class="hall-embers"><i style="--x:5%;--d:9s;--t:0.0s;--s:2px"></i><i style="--x:42%;--d:16s;--t:-2.3s;--s:3px"></i><i style="--x:79%;--d:15s;--t:-4.6s;--s:4px"></i><i style="--x:26%;--d:14s;--t:-6.9s;--s:2px"></i><i style="--x:63%;--d:13s;--t:-9.2s;--s:3px"></i><i style="--x:10%;--d:12s;--t:-11.5s;--s:4px"></i><i style="--x:47%;--d:11s;--t:-13.8s;--s:2px"></i><i style="--x:84%;--d:10s;--t:-2.1s;--s:3px"></i><i style="--x:31%;--d:9s;--t:-4.4s;--s:4px"></i><i style="--x:68%;--d:16s;--t:-6.7s;--s:2px"></i><i style="--x:15%;--d:15s;--t:-9.0s;--s:3px"></i><i style="--x:52%;--d:14s;--t:-11.3s;--s:4px"></i><i style="--x:89%;--d:13s;--t:-13.6s;--s:2px"></i><i style="--x:36%;--d:12s;--t:-1.9s;--s:3px"></i><i style="--x:73%;--d:11s;--t:-4.2s;--s:4px"></i><i style="--x:20%;--d:10s;--t:-6.5s;--s:2px"></i><i style="--x:57%;--d:9s;--t:-8.8s;--s:3px"></i><i style="--x:94%;--d:16s;--t:-11.1s;--s:4px"></i></div>
+    </div>
+    <div class="altar">
+      <p class="kicker" aria-hidden="true">NOVEM · VITAE</p>
+      <p class="hall-title" aria-hidden="true">九命聖所</p>
+      <div class="sigil" data-sigil></div>
+      <p class="verse">向沉睡的貓神獻上供品，<br>祂將從迷霧深處，喚來一隻迷因之貓。</p>
       <div class="board">
         <p class="pity">距離保底還有 <b id="pity-left">60</b> 抽</p>
-        <div class="pity-meter" role="progressbar" aria-label="保底進度" aria-valuemin="0" aria-valuemax="59" aria-valuenow="0">
-          <i></i>
-        </div>
+        <div class="pity-meter" role="progressbar" aria-label="保底進度" aria-valuemin="0" aria-valuemax="59" aria-valuenow="0"><i></i></div>
         <p class="total">累計抽數 <b id="total-pulls">0</b></p>
       </div>
       <div class="pull-row">
         <button class="pull" id="pull-1" type="button" data-count="1" disabled>
-          <span class="pull-main">單抽</span><span class="pull-sub">求一支籤</span>
+          <span class="pull-main">單抽</span><span class="pull-sub">獻上一份供品</span>
         </button>
         <button class="pull big" id="pull-10" type="button" data-count="10" disabled>
-          <span class="pull-main">十連抽</span><span class="pull-sub">必出史詩以上</span>
+          <span class="pull-main">十連抽</span><span class="pull-sub">必得史詩以上</span>
         </button>
       </div>
       <details class="rates">
@@ -117,8 +112,9 @@
   <section class="view collection" data-view="collection" aria-labelledby="collection-title" hidden>
     <header class="col-head">
       <div class="col-title">
+        <p class="kicker" aria-hidden="true">CODEX · FELIUM</p>
         <h1 id="collection-title" tabindex="-1">收藏庫</h1>
-        <p class="col-sub">抽到的醜貓都在這裡，不能退貨</p>
+        <p class="col-sub">諸貓名冊。凡被召喚者，皆在此留名，概不退貨。</p>
       </div>
       <div class="col-overall">
         <div class="ring" id="overall-ring" aria-hidden="true"><span id="overall-pct">0%</span></div>
@@ -139,6 +135,7 @@
   </section>
 
   <section class="view credits" data-view="credits" aria-labelledby="credits-title" hidden>
+    <p class="kicker" aria-hidden="true">PROVENANCE</p>
     <h1 id="credits-title" tabindex="-1">圖片來源</h1>
     <p class="credits-intro">卡面是網路上流傳的貓咪迷因圖，圖片的權利屬於原作者。本站不營利，只把圖片縮小並裁切成卡面，卡名與台詞是本站自己的惡搞，跟原作者無關。如果你是原作者，想把圖片撤下，請到 <a href="https://github.com/paramecium5/cat-gacha/issues" target="_blank" rel="noopener">GitHub 開 issue</a> 告訴我們。</p>
     <ol class="credit-list" id="credit-list"></ol>
@@ -147,25 +144,21 @@
 
 <div class="stage" id="stage" data-phase="idle" role="dialog" aria-modal="true" aria-label="抽卡演出" tabindex="-1" hidden>
   <div class="stage-bg" aria-hidden="true">
-    <div class="stage-flood"></div>
+    <div class="stage-void"></div>
+    <div class="stage-fog"><i></i><i></i></div>
     <div class="stage-rays"></div>
-    <div class="stage-lights"></div>
+    <div class="stage-bloom"></div>
   </div>
   <canvas class="stage-fx" aria-hidden="true"></canvas>
-  <div class="stage-shake">
-    <div class="stage-center">
-      <div class="stage-tube" data-tube aria-hidden="true"></div>
-      <div class="stage-stick" aria-hidden="true">
-        <span class="stick-face base"><b></b></span>
-        <span class="stick-face upgrade"><b></b></span>
-      </div>
-      <div class="stage-jackpot" aria-hidden="true"></div>
-      <div class="stage-card"></div>
-    </div>
+  <div class="stage-quake">
+    <div class="stage-push" aria-hidden="true"><div class="stage-sigil" data-sigil></div></div>
+    <div class="stage-jackpot" aria-hidden="true"></div>
+    <div class="stage-card"></div>
     <p class="stage-caption" aria-live="polite"></p>
   </div>
   <ol class="stage-tray" aria-hidden="true"></ol>
   <section class="stage-results" aria-labelledby="results-title">
+    <p class="kicker" aria-hidden="true">· LIBER · FATI ·</p>
     <h2 id="results-title" tabindex="-1"><span id="results-kind">抽卡結果</span><span class="results-headline" id="results-headline"></span></h2>
     <p class="results-summary" id="results-summary"></p>
     <ul class="results-grid" id="results-grid"></ul>
@@ -178,12 +171,12 @@
   </section>
   <div class="stage-flash" aria-hidden="true"></div>
   <div class="stage-controls">
-    <p class="stage-hint">點畫面、空白鍵或 Enter 下一張</p>
+    <p class="stage-hint">點畫面、空白鍵或 Enter 繼續</p>
     <button class="mute" type="button" aria-pressed="false" aria-label="靜音">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
         <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
-        <path class="wave" d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        <path class="cross" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path class="wave" d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <path class="cross" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
       </svg>
     </button>
     <button class="stage-skip" type="button">跳過 <kbd>Esc</kbd></button>
@@ -201,7 +194,7 @@
       <dl class="detail-facts">
         <div><dt>編號</dt><dd id="detail-no"></dd></div>
         <div><dt>持有</dt><dd id="detail-count"></dd></div>
-        <div><dt>首次抽到</dt><dd id="detail-first"></dd></div>
+        <div><dt>首次召喚</dt><dd id="detail-first"></dd></div>
       </dl>
       <p class="detail-credit" id="detail-credit"></p>
     </div>
@@ -211,15 +204,15 @@
 <dialog class="confirm" id="confirm" aria-labelledby="confirm-title">
   <form method="dialog">
     <h2 id="confirm-title">真的要重置收藏嗎？</h2>
-    <p>所有醜貓會被放生，抽數和保底也歸零。這個動作不能復原。</p>
+    <p>所有貓將歸於迷霧，抽數與保底一併歸零。此舉無法挽回。</p>
     <div class="confirm-actions">
-      <button value="cancel" class="primary" autofocus>算了，留著</button>
-      <button value="reset" class="danger">全部放生</button>
+      <button value="cancel" class="primary" autofocus>且慢，留著</button>
+      <button value="reset" class="danger">全部遺忘</button>
     </div>
   </form>
 </dialog>
 
 <p class="toast" id="toast" role="status" aria-live="polite"></p>
-<noscript><p class="noscript">這座廟需要 JavaScript 才能求籤。</p></noscript>
+<noscript><p class="noscript">聖所需要 JavaScript 才能召喚。</p></noscript>
 </body>
 </html>

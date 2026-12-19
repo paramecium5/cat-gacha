@@ -6,13 +6,16 @@ let particles = [];
 let emitters = [];
 let frame = 0;
 let last = 0;
+const sprites = new Map();
 
 const PALETTE = {
-  N: ['#cfd3da', '#8d939c'],
-  R: ['#5cc8ff', '#2f7bff', '#d9f3ff'],
-  SR: ['#c77dff', '#ff7ae0', '#f1d9ff'],
-  SSR: ['#ffd447', '#ff9f1c', '#fff3b0', '#ff4d4d'],
-  UR: ['#ff3fa4', '#ffcc33', '#4dff88', '#36f1ff', '#8a5cff', '#ffffff'],
+  ember: ['#ffb45c', '#ff8a3d', '#ffd79a'],
+  dust: ['#cfc6b4', '#9c9384'],
+  N: ['#c9ccd1', '#8f949b'],
+  R: ['#7fb2ff', '#3f7bdc', '#d8e8ff'],
+  SR: ['#b88cff', '#8a52e0', '#ecdcff'],
+  SSR: ['#ffd77a', '#e9ae3f', '#fff1c7'],
+  UR: ['#fff6dc', '#ffd9f0', '#d8f6ff', '#fff0b0', '#e2d6ff'],
 };
 
 export function initFx(element) {
@@ -31,45 +34,61 @@ function resize() {
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 
+// A soft glow is drawn once per color and stamped with drawImage, which is far cheaper than shadowBlur.
+function sprite(color) {
+  if (!sprites.has(color)) {
+    const s = document.createElement('canvas');
+    s.width = s.height = 64;
+    const c = s.getContext('2d');
+    const grad = c.createRadialGradient(32, 32, 0, 32, 32, 32);
+    grad.addColorStop(0, '#ffffff');
+    grad.addColorStop(0.12, color);
+    grad.addColorStop(0.4, `${color}55`);
+    grad.addColorStop(1, `${color}00`);
+    c.fillStyle = grad;
+    c.fillRect(0, 0, 64, 64);
+    sprites.set(color, s);
+  }
+  return sprites.get(color);
+}
+
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 const rand = (a, b) => a + Math.random() * (b - a);
 
 function add(p) {
-  particles.push({ rot: 0, spin: 0, drag: 0.985, gravity: 0, sway: 0, shape: 'dot', ...p, age: 0 });
+  particles.push({ drag: 0.99, lift: 0, sway: 0, fadeIn: 0.15, ...p, age: 0 });
 }
 
 const KINDS = {
-  sparkle({ x = width / 2, y = height / 2, rarity = 'SR', n = 48, speed = 7 }) {
+  ember({ n = 3 }) {
     for (let i = 0; i < n; i++) {
-      const a = (i / n) * Math.PI * 2 + rand(-0.1, 0.1);
-      const v = rand(speed * 0.4, speed);
-      add({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rand(0.6, 1.2), size: rand(2, 5),
-        color: pick(PALETTE[rarity]), shape: 'star', drag: 0.94 });
+      add({ x: rand(0, width), y: height + 10, vx: rand(-0.3, 0.3), vy: rand(-1.4, -0.6), lift: -0.004, life: rand(3, 6),
+        size: rand(3, 7), color: pick(PALETTE.ember), sway: rand(0.2, 0.6) });
     }
   },
-  firecracker({ x = rand(0, width), y = rand(height * 0.55, height), n = 26 }) {
-    add({ x, y, vx: 0, vy: 0, life: 0.12, size: 26, color: '#fff6c9', shape: 'flash' });
+  gather({ n = 4 }) {
     for (let i = 0; i < n; i++) {
       const a = rand(0, Math.PI * 2);
-      const v = rand(2, 9);
-      add({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2, life: rand(0.5, 1.1), size: rand(3, 7),
-        color: pick(['#ff2d2d', '#ff2d2d', '#ffd447', '#ffefb0']), shape: 'rect', spin: rand(-0.4, 0.4), gravity: 0.25, drag: 0.95 });
+      const r = Math.hypot(width, height) * rand(0.35, 0.55);
+      const x = width / 2 + Math.cos(a) * r;
+      const y = height / 2 + Math.sin(a) * r;
+      const t = rand(1.4, 2.2);
+      add({ x, y, vx: (width / 2 - x) / (t * 60), vy: (height / 2 - y) / (t * 60), drag: 1, life: t, fadeIn: 0.5,
+        size: rand(2, 5), color: pick(PALETTE.dust) });
     }
   },
-  paper({ n = 30 }) {
+  sparks({ rarity = 'SR', n = 40, speed = 4, x = width / 2, y = height / 2 }) {
     for (let i = 0; i < n; i++) {
-      add({ x: rand(0, width), y: rand(-height * 0.4, -10), vx: rand(-1, 1), vy: rand(1.5, 3.5), life: rand(2.5, 4),
-        size: rand(10, 18), color: pick(['#ffd447', '#f6b93b', '#ffe58a']), shape: 'paper', spin: rand(-0.08, 0.08),
-        sway: rand(0.5, 1.5), drag: 1 });
+      const a = rand(0, Math.PI * 2);
+      const v = rand(speed * 0.2, speed);
+      add({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, drag: 0.955, lift: -0.02, life: rand(1.2, 2.6), fadeIn: 0,
+        size: rand(3, 9), color: pick(PALETTE[rarity]), sway: rand(0, 0.4) });
     }
   },
-  firework({ x = rand(width * 0.15, width * 0.85), y = rand(height * 0.1, height * 0.45), rarity = 'UR', n = 70 }) {
-    const color = pick(PALETTE[rarity]);
+  motes({ rarity = 'SSR', n = 3 }) {
     for (let i = 0; i < n; i++) {
-      const a = (i / n) * Math.PI * 2;
-      const v = rand(3, 7.5);
-      add({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rand(0.9, 1.6), size: rand(2, 3.5),
-        color: Math.random() < 0.8 ? color : '#ffffff', gravity: 0.08, drag: 0.965 });
+      add({ x: rand(width * 0.2, width * 0.8), y: rand(-20, height * 0.3), vx: rand(-0.2, 0.2), vy: rand(0.3, 0.9), life: rand(2.5, 4.5),
+        fadeIn: 0.3, size: rand(4, 10), color: pick(PALETTE[rarity]), sway: rand(0.3, 0.8) });
     }
   },
 };
@@ -80,9 +99,9 @@ export function burst(kind, options = {}) {
   run();
 }
 
-export function emit(kind, seconds, every, options = {}) {
+export function emit(kind, seconds, every, { after = 0, ...options } = {}) {
   if (!g) return;
-  emitters.push({ kind, left: seconds, every, wait: 0, options });
+  emitters.push({ kind, left: after + seconds, every, wait: after, options });
   run();
 }
 
@@ -112,51 +131,22 @@ function tick(now) {
   }
   emitters = emitters.filter((e) => e.left > 0);
   g.clearRect(0, 0, width, height);
+  g.globalCompositeOperation = 'lighter';
   for (const p of particles) {
     p.age += dt;
     p.vx *= p.drag ** k;
-    p.vy = p.vy * p.drag ** k + p.gravity * k;
-    p.x += (p.vx + (p.sway ? Math.sin(p.age * 3 + p.size) * p.sway : 0)) * k;
+    p.vy = p.vy * p.drag ** k + p.lift * k;
+    p.x += (p.vx + (p.sway ? Math.sin(p.age * 1.7 + p.size) * p.sway : 0)) * k;
     p.y += p.vy * k;
-    p.rot += p.spin * k;
-    const alpha = Math.max(0, 1 - p.age / p.life);
+    const life = p.age / p.life;
+    const alpha = Math.min(1, p.fadeIn ? life / p.fadeIn : 1, (1 - life) * 2.5);
+    if (alpha <= 0) continue;
     g.globalAlpha = alpha;
-    g.fillStyle = p.color;
-    draw(p);
+    const s = p.size * 2;
+    g.drawImage(sprite(p.color), p.x - s, p.y - s, s * 2, s * 2);
   }
   g.globalAlpha = 1;
+  g.globalCompositeOperation = 'source-over';
   particles = particles.filter((p) => p.age < p.life);
   frame = particles.length || emitters.length ? requestAnimationFrame(tick) : 0;
-}
-
-function draw(p) {
-  if (p.shape === 'dot') {
-    g.beginPath();
-    g.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-    g.fill();
-    return;
-  }
-  if (p.shape === 'flash') {
-    const grad = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size);
-    grad.addColorStop(0, 'rgba(255,250,220,1)');
-    grad.addColorStop(1, 'rgba(255,200,80,0)');
-    g.fillStyle = grad;
-    g.fillRect(p.x - p.size, p.y - p.size, p.size * 2, p.size * 2);
-    return;
-  }
-  g.save();
-  g.translate(p.x, p.y);
-  g.rotate(p.rot);
-  if (p.shape === 'star') {
-    g.fillRect(-p.size * 1.6, -p.size * 0.25, p.size * 3.2, p.size * 0.5);
-    g.fillRect(-p.size * 0.25, -p.size * 1.6, p.size * 0.5, p.size * 3.2);
-  } else if (p.shape === 'paper') {
-    g.scale(1, Math.cos(p.age * 4 + p.size));
-    g.fillRect(-p.size / 2, -p.size * 0.35, p.size, p.size * 0.7);
-    g.fillStyle = '#c0392b';
-    g.fillRect(-p.size * 0.15, -p.size * 0.15, p.size * 0.3, p.size * 0.3);
-  } else {
-    g.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
-  }
-  g.restore();
 }

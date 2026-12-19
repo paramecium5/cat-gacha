@@ -111,18 +111,6 @@ function renderRates() {
     </tr>`).join('');
 }
 
-const FANS = ['路過的阿伯', '台南林志玲', '社畜小陳', '貓奴本奴', '下班的工程師', '阿嬤的乖孫', '鹽酥雞老闆', '住在超商的人', '期末考前的大學生', '巷口檳榔西施'];
-function renderTicker() {
-  const top = pool.cards.filter((c) => rank(c.rarity) >= rank('SR'));
-  const source = top.length ? top : pool.cards;
-  const pickOne = (list) => list[Math.floor(Math.random() * list.length)];
-  const lines = Array.from({ length: 6 }, () => {
-    const card = pickOne(source);
-    return `<span>【全服廣播】恭喜 ${esc(pickOne(FANS))} 抽到 <b data-rarity="${card.rarity}">${RARITY_INFO[card.rarity].label}「${esc(card.name)}」</b>！</span>`;
-  }).join('');
-  $('.ticker-track').innerHTML = lines + lines;
-}
-
 const CHIP_ROWS = {
   own: [
     ['all', '全部', () => true],
@@ -177,8 +165,8 @@ function renderCollection() {
   const empty = $('#empty');
   empty.hidden = shown.length > 0;
   empty.textContent = view.rarity in RARITY_INFO && !pool.byRarity[view.rarity].length
-    ? `本池無${RARITY_INFO[view.rarity].label}卡，喵祖還沒把這種醜貓放進籤筒。`
-    : '這裡空空如也，跟抽完卡的錢包一樣。';
+    ? `本池無${RARITY_INFO[view.rarity].label}卡。迷霧之中，尚無此等存在。`
+    : '此處空無一物，一如抽卡之後的錢包。';
 }
 
 $('.col-controls').addEventListener('click', (e) => {
@@ -250,7 +238,7 @@ confirmDialog.addEventListener('close', () => {
   savePlayer(player);
   renderStats();
   renderCollection();
-  toast('醜貓們都被放生了，重新開始吧');
+  toast('諸貓已歸於迷霧。一切重新開始。');
 });
 
 function renderCredits() {
@@ -278,7 +266,7 @@ function route() {
     if (tab.dataset.route === name) tab.setAttribute('aria-current', 'page');
     else tab.removeAttribute('aria-current');
   }
-  document.title = `${TITLES[name]}｜傻眼喵祖廟`;
+  document.title = `${TITLES[name]}｜九命聖所`;
   if (!pool) return;
   if (name !== lastView) {
     if (name === 'collection') renderCollection();
@@ -332,8 +320,8 @@ async function boot() {
   const muted = loadMuted();
   setMuted(muted);
   renderMute(muted);
-  const template = $('#tube-template');
-  for (const host of document.querySelectorAll('[data-tube]')) host.append(template.content.cloneNode(true));
+  const template = $('#sigil-template');
+  for (const host of document.querySelectorAll('[data-sigil]')) host.append(template.content.cloneNode(true));
   player = loadPlayer();
   route();
   try {
@@ -342,13 +330,12 @@ async function boot() {
     if (pool.cards.length === 0) throw new Error('no cards');
   } catch {
     pool = null;
-    $('.pull-row').insertAdjacentHTML('afterend', '<p class="fatal">卡池讀不到，喵祖今天休息。請重新整理再試一次。</p>');
+    $('.pull-row').insertAdjacentHTML('afterend', '<p class="fatal">卡池讀不到，迷霧太濃。請重新整理再試一次。</p>');
     return;
   }
   for (const button of document.querySelectorAll('.pull')) button.disabled = false;
   renderStats();
   renderRates();
-  renderTicker();
   renderCredits();
   route();
   document.documentElement.dataset.ready = 'true';

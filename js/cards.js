@@ -4,7 +4,8 @@ const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&
 export const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ESCAPES[c]);
 
 export const cardNo = (card) => `No.${String(card.no).padStart(3, '0')}`;
-export const stars = (rarity) => '★'.repeat(RARITY_INFO[rarity].stars);
+export const stars = (rarity) => '✦'.repeat(RARITY_INFO[rarity].stars);
+export const SIGIL = '<svg class="sigil-mark" aria-hidden="true" focusable="false"><use href="#sigil-mark"/></svg>';
 export const rarityText = (rarity) => `${rarity} ${RARITY_INFO[rarity].label}`;
 
 const top = (card) => `
@@ -26,10 +27,10 @@ export function cardHTML(card, { lazy = false, alt = '' } = {}) {
 export function lockedCardHTML(card) {
   return `<div class="card is-locked" data-rarity="${card.rarity}">
     <div class="card-frame"><div class="card-inner">${top(card)}
-      <div class="card-photo"><span class="lock-mark" aria-hidden="true">?</span></div>
+      <div class="card-photo">${SIGIL}</div>
       <div class="card-stars" aria-label="${RARITY_INFO[card.rarity].stars} 星">${stars(card.rarity)}</div>
       <p class="card-name">？？？</p>
-      <p class="card-caption">尚未入手</p>
+      <p class="card-caption">尚未現身</p>
     </div></div>
   </div>`;
 }

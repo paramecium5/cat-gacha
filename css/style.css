@@ -489,7 +489,7 @@ a { color: var(--gold-2); }
 @keyframes stamp { from { scale: 3; opacity: 0; } to { scale: 1; opacity: 1; } }
 
 /* jackpot: SSR gets a gold full-screen moment, UR a much bigger one */
-.stage[data-phase="jackpot"] .stage-jackpot { display: grid; position: absolute; inset: 0; }
+.stage[data-phase="jackpot"] .stage-jackpot { display: grid; place-items: center; position: absolute; inset: 0; }
 .stage[data-phase="jackpot"] { --blink: 0.1s; --bulb: var(--rc); }
 .stage[data-phase="jackpot"] .stage-flash { animation: flash-open calc(var(--ms) * 0.22) both; }
 .stage[data-phase="jackpot"] .stage-shake { animation: quake calc(var(--ms) * 0.2) calc(var(--ms) * 0.05) both; }
@@ -500,7 +500,8 @@ a { color: var(--gold-2); }
   0%, 100% { translate: 0 0; } 10% { translate: -18px 10px; } 20% { translate: 16px -12px; } 30% { translate: -14px -8px; }
   40% { translate: 12px 12px; } 50% { translate: -10px 6px; } 60% { translate: 8px -8px; } 70% { translate: -6px 4px; } 85% { translate: 3px -2px; }
 }
-.jp { position: absolute; inset: 0; display: grid; place-items: center; isolation: isolate; }
+.jp { position: absolute; inset: 0; display: grid; place-items: center; isolation: isolate; animation: recede 0.5s calc(var(--ms) * var(--tease-at)) both; }
+@keyframes recede { to { opacity: 0.3; } }
 .jp-halo {
   position: absolute; width: min(96vmin, 820px); aspect-ratio: 1; border-radius: 50%;
   background: repeating-conic-gradient(#ffd447aa 0 4deg, transparent 4deg 10deg);
@@ -513,13 +514,6 @@ a { color: var(--gold-2); }
 .ch-line { --o: #8e0f22; --w: max(4px, 0.03em); color: var(--o); text-shadow: var(--w) 0 0 var(--o), calc(var(--w) * -1) 0 0 var(--o), 0 var(--w) 0 var(--o), 0 calc(var(--w) * -1) 0 var(--o), var(--w) var(--w) 0 var(--o), calc(var(--w) * -1) var(--w) 0 var(--o), var(--w) calc(var(--w) * -1) 0 var(--o), calc(var(--w) * -1) calc(var(--w) * -1) 0 var(--o), 0 0.12em 0.2em #000c; }
 .ch-fill { background: linear-gradient(#fffbe0 20%, #ffd447 48%, #c47b00 56%, #ffe58a 80%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 @keyframes slam { from { scale: 4; opacity: 0; } 50% { opacity: 1; } to { scale: 1; opacity: 1; } }
-.jp-seal {
-  position: absolute; left: calc(50% + min(22vmin, 190px)); top: calc(50% + min(6vmin, 50px)); margin: 0;
-  display: grid; place-items: center; width: min(22vmin, 170px); aspect-ratio: 1; border-radius: 50%;
-  font-family: var(--display); font-size: min(8vmin, 62px); color: #fff3df; background: #c8102e; border: 6px double #fff3df;
-  rotate: -14deg; box-shadow: 0 10px 30px #000a;
-  animation: stamp 0.35s calc(var(--ms) * 0.32) cubic-bezier(0.3, 1.6, 0.5, 1) both;
-}
 .jp-sub {
   position: absolute; bottom: 14%; margin: 0; font-family: var(--display); font-size: clamp(20px, 3.4vw, 38px); letter-spacing: 0.3em;
   color: #fff; text-shadow: var(--outline-red), 0 0 20px var(--rc);
@@ -551,6 +545,53 @@ a { color: var(--gold-2); }
 .stage[data-phase="jackpot"][data-rarity="UR"] .stage-shake { animation: quake calc(var(--ms) * 0.18) calc(var(--ms) * 0.12) both; }
 .stage[data-phase="jackpot"][data-rarity="UR"] .stage-lights { --bulb: #fff; }
 @keyframes flash-ur { 0%, 11% { opacity: 0; } 13% { opacity: 1; } 22% { opacity: 0; } 54% { opacity: 0; } 56% { opacity: 0.55; } 62%, 100% { opacity: 0; } }
+
+/* spotlight: at --tease-at the jackpot recedes and the SSR or UR card's back rises, glowing and
+   shaking. Its reveal flips it between two marquee ribbons, and a seal lands on it. */
+.flip:is([data-rarity="SSR"], [data-rarity="UR"]) .flip-back {
+  border-color: var(--rc);
+  box-shadow: 0 0 24px 4px var(--rc), 0 0 80px 16px color-mix(in srgb, var(--rc) 55%, transparent);
+}
+.flip[data-rarity="UR"] .flip-aura { background: conic-gradient(#ff3fa4, #ffcc33, #4dff88, #36f1ff, #8a5cff, #ff3fa4); mask: radial-gradient(circle, #000 18%, transparent 62%); }
+.jp-card { animation: fade-in 0.15s calc(var(--ms) * var(--tease-at)) both; }
+.jp-card .flip-inner { transform: rotateY(180deg); animation: back-rise calc(var(--ms) * 0.12) calc(var(--ms) * var(--tease-at)) cubic-bezier(0.2, 0.9, 0.3, 1.15) both; }
+.jp-card .flip-back { animation: jitter 0.1s linear infinite; }
+.jp-card .flip-aura { opacity: 1; animation: throb 0.3s ease-in-out infinite alternate; }
+@keyframes back-rise { from { translate: 0 60vh; scale: 0.5; } to { translate: 0 0; scale: 1; } }
+@keyframes jitter { 0%, 100% { rotate: -2deg; } 50% { rotate: 2deg; translate: 0 -3px; } }
+@keyframes throb { from { opacity: 0.55; scale: 0.85; } to { opacity: 1; scale: 1.1; } }
+
+.stage[data-phase="reveal"]:is([data-rarity="SSR"], [data-rarity="UR"]) { --blink: 0.25s; }
+.stage[data-phase="reveal"]:is([data-rarity="SSR"], [data-rarity="UR"]) .stage-flood { opacity: 0.75; }
+.stage[data-phase="reveal"]:is([data-rarity="SSR"], [data-rarity="UR"]) .stage-rays { opacity: 0.85; }
+.stage[data-phase="reveal"] .flip:is([data-rarity="SSR"], [data-rarity="UR"]) .flip-inner { animation: spot-flip calc(var(--ms) * 0.14) cubic-bezier(0.3, 1.2, 0.5, 1) both; }
+.stage[data-phase="reveal"] .flip:is([data-rarity="SSR"], [data-rarity="UR"]) .flip-aura { animation: aura calc(var(--ms) * 0.3) ease-out both, throb 0.9s calc(var(--ms) * 0.3) ease-in-out infinite alternate; }
+.flip:is([data-rarity="SSR"], [data-rarity="UR"]) .flip-badge { animation-delay: calc(var(--ms) * (var(--seal-at) + 0.06)); }
+@keyframes spot-flip { from { transform: rotateY(180deg); } 65% { transform: rotateY(-14deg) scale(1.1); } to { transform: rotateY(0deg) scale(1); } }
+
+.flip-seal {
+  position: absolute; z-index: 3; top: -6%; left: -9%; margin: 0;
+  display: grid; place-items: center; width: min(19vmin, 124px); aspect-ratio: 1; border-radius: 50%;
+  font-family: var(--display); font-size: min(6.4vmin, 42px); color: #fff3df; background: #c8102e; border: 6px double #fff3df;
+  rotate: -14deg; box-shadow: 0 10px 30px #000a;
+  animation: stamp 0.35s calc(var(--ms) * var(--seal-at)) cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+.flip[data-rarity="UR"] .flip-seal { box-shadow: 0 0 0 4px #ff3fa4, 0 0 0 8px #36f1ff, 0 0 0 12px #ffcc33, 0 10px 30px #000a; }
+
+.spot { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.spot-ribbon {
+  position: absolute; left: -6%; right: -6%; margin: 0; height: clamp(32px, 5.4vh, 46px); overflow: hidden;
+  display: flex; align-items: center; rotate: -4deg;
+  font-family: var(--display); font-size: clamp(16px, 2.6vh, 24px); white-space: nowrap; color: #3a0512;
+  background: linear-gradient(#fff3b0, #ffc93c 45%, #d99000); box-shadow: 0 6px 20px #000a;
+  animation: ribbon-in 0.45s calc(var(--ms) * 0.04) cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.spot-ribbon.top { top: 2%; }
+.spot-ribbon.bottom { bottom: 2%; --from: 110%; }
+.stage[data-rarity="UR"] .spot-ribbon { background: var(--rainbow); color: #1a0010; }
+.spot-ribbon span { flex: none; animation: marquee 18s linear infinite; }
+.spot-ribbon.bottom span { animation-direction: reverse; }
+@keyframes ribbon-in { from { translate: var(--from, -110%) 0; } }
 
 /* results */
 .stage-results { display: none; }
@@ -656,7 +697,6 @@ dialog::backdrop { background: #0a0003d0; backdrop-filter: blur(4px); }
   .results-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .stage-hint { display: none; }
   .stage-controls { justify-content: center; }
-  .jp-seal { left: auto; right: 4vw; top: 60%; }
 }
 @media (max-width: 420px) {
   .brand-text { display: none; }
@@ -679,7 +719,10 @@ dialog::backdrop { background: #0a0003d0; backdrop-filter: blur(4px); }
   .stage-stick { animation: fade-in 0.25s both; }
   .flip-inner { animation: fade-in 0.25s both; }
   .jp-ur::before { display: none; }
-  .jp-title .ch, .jp-seal, .jp-sub, .jp-cat, .jp-halo, .jp-ur .jp-halo { animation: fade-in 0.3s both !important; }
+  .jp-title .ch, .flip-seal, .flip-badge, .jp-sub, .jp-cat, .jp-halo, .jp-ur .jp-halo { animation: fade-in 0.3s both !important; }
+  .jp-card .flip-inner, .jp-card .flip-back, .jp-card .flip-aura, .spot-ribbon span { animation: none !important; }
+  .stage[data-phase="reveal"] .flip:is([data-rarity="SSR"], [data-rarity="UR"]) .flip-inner, .spot-ribbon { animation: fade-in 0.25s both !important; }
+  .stage[data-phase="reveal"] .flip:is([data-rarity="SSR"], [data-rarity="UR"]) .flip-aura { animation: aura calc(var(--ms) * 0.3) ease-out both !important; }
   .jp-cat { translate: 0 -10vh; }
   .stage-rays, .jp-halo, .burst, .card[data-rarity="UR"] .card-frame::before { animation: none !important; }
   .stage[data-phase="jackpot"][data-rarity="UR"] .stage-flood::after, .stage[data-phase="omen"][data-best="UR"] .stage-flood::after { animation: none; opacity: 1; }

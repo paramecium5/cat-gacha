@@ -151,10 +151,16 @@ export const sfx = {
       arpeggio([0, 7, 12, 16, 19, 24], 0.05, 0.05, { gain: 0.2 });
     }
   },
-  stamp() {
+  stamp(at = 0.32) {
     if (!ready()) return;
-    tone(140, 0.32, 0.25, { gain: 0.4, glide: 55 });
-    noise(0.32, 0.12, { gain: 0.3, type: 'lowpass', freq: 1200 });
+    tone(140, at, 0.25, { gain: 0.4, glide: 55 });
+    noise(at, 0.12, { gain: 0.3, type: 'lowpass', freq: 1200 });
+  },
+  // The glowing card back rattles louder until it flips.
+  tease(at, seconds) {
+    if (!ready()) return;
+    noise(at, seconds, { gain: 0.3, type: 'bandpass', freq: 400, sweep: 5000, q: 3, attack: seconds * 0.9 });
+    for (let t = 0; t < seconds; t += 0.09) noise(at + t, 0.03, { gain: 0.1 + (t / seconds) * 0.25, freq: 2400, q: 8 });
   },
   jackpot(rarity) {
     if (!ready()) return;

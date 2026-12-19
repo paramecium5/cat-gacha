@@ -120,8 +120,12 @@ def capture_sequence(page):
         state = page.evaluate('''() => {
             const stage = document.querySelector('#stage');
             const img = document.querySelector('.stage-card img');
+            const back = document.querySelector('.stage-jackpot .jp-card');
             return { phase: stage.dataset.phase, rarity: stage.dataset.rarity || null,
-                     imgReady: img ? img.complete && img.naturalWidth > 0 : null };
+                     imgReady: img ? img.complete && img.naturalWidth > 0 : null,
+                     back: back ? +getComputedStyle(back).opacity : 0,
+                     seal: document.querySelector('.stage-card .flip-seal')?.textContent ?? null,
+                     ribbons: document.querySelectorAll('.stage-card .spot-ribbon').length };
         }''')
         frames.append({'t': k * 0.25, **state})
         if state['phase'] == 'reveal' and state['imgReady'] is False:
@@ -229,6 +233,14 @@ def run_main_checks(browser, base, cards, ur):
           all(p in phases for p in ['summon', 'omen', 'reveal', 'jackpot', 'results']),
           ' > '.join(dict.fromkeys(phases)))
     check('UR gets its full-screen moment', any(f['phase'] == 'jackpot' and f['rarity'] == 'UR' for f in frames))
+    check('the UR card back glows on screen before the flip',
+          any(f['phase'] == 'jackpot' and f['rarity'] == 'UR' and f['back'] == 1 for f in frames))
+    spotlit = [f for f in frames if f['phase'] == 'reveal' and f['rarity'] == 'UR']
+    check('the UR card stays in the spotlight with 籤王 and two ribbons',
+          len(spotlit) * 0.25 >= 3 and all(f['seal'] == '籤王' and f['ribbons'] == 2 for f in spotlit),
+          f"{len(spotlit) * 0.25} s, seals {sorted({f['seal'] for f in spotlit})}")
+    check('cards below SSR get no spotlight',
+          all(f['seal'] is None and f['ribbons'] == 0 for f in frames if f['phase'] == 'reveal' and f['rarity'] != 'UR'))
     check('every revealed card image was loaded', not unloaded, unloaded or '')
     page.clock.run_for(1500)
     page.evaluate(STEP_ANIMATIONS, 1500)
@@ -455,6 +467,11 @@ def run_reduced_motion(browser, base, ur):
     check('reduced motion: no flash', flash == 'none', flash)
     check('reduced motion: same tell text', '神話' in page.inner_text('.stage-caption'), page.inner_text('.stage-caption'))
     page.screenshot(path=str(SHOTS / 'reduced-motion-jackpot.png'))
+    wait_phase(page, 'reveal')
+    page.wait_for_timeout(500)
+    still = page.eval_on_selector_all('.jp-card .flip-back, .spot-ribbon span', 'els => els.map(e => getComputedStyle(e).animationName)')
+    check('reduced motion: the card back and the ribbons hold still', still == ['none'] * 3 and page.inner_text('.flip-seal') == '籤王', still)
+    page.screenshot(path=str(SHOTS / 'reduced-motion-spotlight.png'))
     wait_phase(page, 'results')
     check('reduced motion: shorter sequence', time.monotonic() - start < 12, f'{time.monotonic() - start:.1f} s')
     context.close()

@@ -2,7 +2,7 @@
 
 ## Design concept
 
-The site is a neon Taiwanese temple at night where you 求籤 for ugly cats. A pull shakes the red 籤筒, and that is the anticipation. One stick flies out glowing in the best rarity's color with a fortune grade on it, from 下下籤 to 上上籤. That stick is the tell. A UR batch fakes out first. The stick glows gold as 上籤, then cracks into a rainbow 上上籤 with a flash and a shake. Cards flip one at a time from red 籤紙 backs. An SSR gets a gold 大吉 moment with firecrackers, which is 炫砲 taken literally. A UR gets a blackout, a heartbeat, a flash, and then a grumpy rainbow cat god rising over fireworks and falling 金紙 under the words 神話降臨. Captions use the heavy outlined style of Taiwanese variety-show subtitles, and the reactions are meme lines such as 就這？ and （又是你）.
+The site is a neon Taiwanese temple at night where you 求籤 for ugly cats. A pull shakes the red 籤筒, and that is the anticipation. One stick flies out glowing in the best rarity's color with a fortune grade on it, from 下下籤 to 上上籤. That stick is the tell. A UR batch fakes out first. The stick glows gold as 上籤, then cracks into a rainbow 上上籤 with a flash and a shake. Cards flip one at a time from red 籤紙 backs. An SSR gets a gold 傳說 moment with firecrackers, which is 炫砲 taken literally. A UR gets a blackout, a heartbeat, a flash, and then a grumpy rainbow cat god rising over fireworks and falling 金紙 under the words 神話降臨. Either way the moment ends with the card's back rising over it, glowing and shaking. The card then flips into the spotlight: stronger rays and glow, two marquee ribbons, and a seal stamped on its corner, 大吉 for SSR and 籤王 for UR. It stays there for 2.8 s (SSR) or 3.6 s (UR). Captions use the heavy outlined style of Taiwanese variety-show subtitles, and the reactions are meme lines such as 就這？ and （又是你）.
 
 Escalation lives in one table in `js/machine.js` (phase durations) and in CSS keyed on `data-phase`, `data-best` and `data-rarity`. Higher rarities get longer tells, slower flips, stronger rays, more particles and bigger sounds.
 
@@ -28,13 +28,15 @@ Escalation lives in one table in `js/machine.js` (phase durations) and in CSS ke
 | `summon` | `TIMEOUT` or `ADVANCE` | `omen` when the images are ready, else `stalled` |
 | `stalled` | `LOADED` for this batch | `omen` |
 | `omen` | `TIMEOUT` or `ADVANCE` | `jackpot` when the first card is SSR or UR, else `reveal` |
-| `jackpot` | `TIMEOUT` or `ADVANCE` | `reveal` of the same card |
+| `jackpot` | `TIMEOUT` or `ADVANCE` | `reveal` of the same card, which flips the glowing back into the spotlight |
 | `reveal` | `TIMEOUT` or `ADVANCE` | `jackpot` or `reveal` of the next card, or `results` after the last |
 | `summon`, `stalled`, `omen`, `jackpot`, `reveal` | `SKIP` | `results` |
 | `results` | `ADVANCE` or `CLOSE` | `idle` |
 | `results` | `PULL` | `summon` |
 
-Durations in milliseconds: `summon` 1500. `omen` 900 (N), 1000 (R), 1400 (SR), 2000 (SSR), 3000 (UR) by the best card. `jackpot` 2600 (SSR), 4400 (UR). `reveal` 650, 750, 1000, 1500 and 1900 from N to UR. Reduced motion halves every duration.
+Durations in milliseconds: `summon` 1500. `omen` 900 (N), 1000 (R), 1400 (SR), 2000 (SSR), 3000 (UR) by the best card. `jackpot` 3000 (SSR), 4400 (UR). `reveal` 650, 750, 1000, 2800 and 3600 from N to UR. Reduced motion halves every duration.
+
+The spotlight adds no phase. The glowing back is the last part of `jackpot`, and the flip, ribbons and seal are an SSR or UR `reveal`. So `ADVANCE` during the back goes straight to the flip and never skips the card. Two beats inside a phase are shares of its duration, set once in `js/stage.js` and read by CSS as `--tease-at` (0.64 of `jackpot`, when the back takes over) and `--seal-at` (0.2 of the reveal, when the seal lands). The tease and stamp sounds use the same numbers.
 
 Space and Enter send `ADVANCE`. Esc sends `SKIP`, or `CLOSE` on the results screen. Auto-repeat from a held key is ignored, and the results screen focuses its title, not a button, so a held Enter cannot run through the cards or press 收下. A tap on the stage sends `ADVANCE`. A LOADED event from an earlier batch is ignored, so a late image load cannot skip the next pull's tell.
 
@@ -55,6 +57,7 @@ Run these from this folder.
 2. Run `tools/mutate.sh` to break six rules one at a time. Each line must say `caught`.
 3. Run `~/.venvs/onetake/bin/python tools/verify.py` to serve the folder, drive it in Chromium, and rewrite `shots/`. It exits with status 1 on a failed check or on any console error or warning.
 4. Run `node tools/find-seed.mjs [cards.json] [rarity]` to print the first `?seed=` whose first ten-pull holds that rarity.
+5. Run `~/.venvs/onetake/bin/python tools/pacing.py [runs]` to time every frame of the UR ten-pull over several runs. It prints p95 and the share of frames that missed a vsync, for the whole pull and for the UR card's own phases.
 
 Results of the last run on the 12-card sample:
 

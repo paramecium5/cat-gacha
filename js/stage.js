@@ -22,6 +22,16 @@ const REACTIONS = {
   UR: ['神話！！喵祖顯靈！！', '這張可以傳家了'],
 };
 
+// An SSR or UR card's back glows at the end of its jackpot, then the card flips into the spotlight.
+const SPOT = {
+  SSR: { seal: '大吉', ribbon: '★★★★ SSR 傳說 ★★★★ 金光閃閃 大吉大利 ' },
+  UR: { seal: '籤王', ribbon: '★★★★★ UR 神話 ★★★★★ 籤王出世 全廟起立 ' },
+};
+// Beats inside a phase, as a share of its duration. CSS reads them as --tease-at and --seal-at.
+const TEASE_AT = 0.64; // the jackpot gives the screen to the glowing card back
+const SEAL_AT = 0.2; // the seal lands on the card in the spotlight
+const CARD_BACK = '<div class="flip-back" aria-hidden="true"><span>喵</span></div>';
+
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 // Each character is an outline layer under a gradient layer, so the outline never paints over the fill.
 const chars = (text) => [...text]
@@ -38,6 +48,8 @@ export function createStage(root, { reducedMotion, onAction }) {
   const resultsGrid = el('#results-grid');
   const summary = el('#results-summary');
   fx.initFx(el('.stage-fx'));
+  root.style.setProperty('--tease-at', TEASE_AT);
+  root.style.setProperty('--seal-at', SEAL_AT);
 
   const motion = () => !reducedMotion();
   const say = (text) => {
@@ -98,7 +110,7 @@ export function createStage(root, { reducedMotion, onAction }) {
       const { rarity } = current(s);
       root.dataset.rarity = rarity;
       fillTray(s, s.index - 1);
-      jackpot.innerHTML = rarity === 'UR'
+      const scene = rarity === 'UR'
         ? `<div class="jp jp-ur">
             <div class="jp-halo"></div>
             <svg class="jp-cat" viewBox="0 0 200 180" focusable="false">
@@ -114,40 +126,45 @@ export function createStage(root, { reducedMotion, onAction }) {
         : `<div class="jp jp-ssr">
             <div class="jp-halo"></div>
             <p class="jp-title">${chars('傳說')}</p>
-            <p class="jp-seal">大吉</p>
             <p class="jp-sub">SSR・金光閃閃</p>
           </div>`;
+      jackpot.innerHTML = `${scene}<div class="flip jp-card" data-rarity="${rarity}">
+          <div class="flip-aura"></div><div class="flip-inner">${CARD_BACK}</div>
+        </div>`;
       say(rarity === 'UR' ? '神話！！！全廟的燈都亮了！！！' : '金光閃閃！傳說級醜貓降臨！');
       sfx.jackpot(rarity);
+      sfx.tease((ms * TEASE_AT) / 1000, (ms * (1 - TEASE_AT)) / 1000);
       if (!motion()) return;
-      const seconds = ms / 1000;
+      const untilTease = (ms * TEASE_AT) / 1000;
       if (rarity === 'UR') {
-        fx.emit('firework', seconds * 0.85, 0.32, { rarity: 'UR' });
-        fx.emit('firecracker', seconds * 0.8, 0.12);
+        fx.emit('firework', untilTease, 0.32, { rarity: 'UR' });
+        fx.emit('firecracker', untilTease, 0.12);
         fx.burst('paper', { n: 60 });
       } else {
-        fx.emit('firecracker', seconds * 0.7, 0.16);
+        fx.emit('firecracker', untilTease, 0.16);
         fx.burst('paper', { n: 30 });
       }
     },
 
-    reveal(s) {
+    reveal(s, ms) {
       const d = s.drawn[s.index];
       const { card } = d;
+      const spot = SPOT[card.rarity];
       root.dataset.rarity = card.rarity;
       const badge = d.isNew ? '<p class="flip-badge new">NEW!</p>' : `<p class="flip-badge dup">×${d.count}</p>`;
-      slot.innerHTML = `<div class="flip" data-rarity="${card.rarity}">
+      const ribbon = (side) => `<p class="spot-ribbon ${side}"><span>${spot.ribbon.repeat(8)}</span></p>`;
+      slot.innerHTML = `${spot ? `<div class="spot" aria-hidden="true">${ribbon('top')}${ribbon('bottom')}</div>` : ''}
+        <div class="flip" data-rarity="${card.rarity}">
           <div class="flip-aura"></div>
-          <div class="flip-inner">
-            <div class="flip-back" aria-hidden="true"><span>喵</span></div>
-            <div class="flip-front">${cardHTML(card)}</div>
-          </div>
+          <div class="flip-inner">${CARD_BACK}<div class="flip-front">${cardHTML(card)}</div></div>
+          ${spot ? `<p class="flip-seal" aria-hidden="true">${spot.seal}</p>` : ''}
           ${badge}
         </div>`;
       fillTray(s, s.index);
       say(`${rarityText(card.rarity)}「${card.name}」 ${pick(REACTIONS[card.rarity])}${d.isNew ? '' : '（又是你）'}`);
       sfx.reveal(card.rarity);
-      if (d.isNew) sfx.stamp();
+      if (spot) sfx.stamp((ms * SEAL_AT) / 1000);
+      else if (d.isNew) sfx.stamp();
       if (motion() && atLeast(card.rarity, 'SR')) fx.burst('sparkle', { rarity: card.rarity, n: card.rarity === 'SR' ? 36 : 70 });
     },
 

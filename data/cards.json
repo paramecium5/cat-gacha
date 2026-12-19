@@ -1,200 +1,1962 @@
 {
-  "version": 1,
-  "cards": [
-    {
-      "id": "s01",
-      "name": "趴欄杆廢貓",
-      "caption": "今天也不想努力",
-      "rarity": "N",
-      "img": "img/cards/s01.webp",
-      "w": 720,
-      "h": 524,
-      "credit": {
-        "title": "Funny cat posing",
-        "author": "be creator",
-        "license": "CC BY 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-        "source": "https://www.flickr.com/photos/119678691@N02/14250377907"
-      }
-    },
-    {
-      "id": "s02",
-      "name": "哈欠咆哮",
-      "caption": "你再說一次試試看？",
-      "rarity": "SR",
-      "img": "img/cards/s02.webp",
-      "w": 720,
-      "h": 546,
-      "credit": {
-        "title": "funny cat",
-        "author": "ogiienko",
-        "license": "CC BY-SA 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-        "source": "https://www.flickr.com/photos/50050536@N03/4737968815"
-      }
-    },
-    {
-      "id": "s03",
-      "name": "雙橘合體",
-      "caption": "這張椅子我們的了",
-      "rarity": "N",
-      "img": "img/cards/s03.webp",
-      "w": 720,
-      "h": 540,
-      "credit": {
-        "title": "Funny cats !",
-        "author": "boklm",
-        "license": "CC0 1.0",
-        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "source": "https://www.flickr.com/photos/85825630@N00/495324793"
-      }
-    },
-    {
-      "id": "s04",
-      "name": "傻眼貓咪",
-      "caption": "蛤？你剛剛說什麼？",
-      "rarity": "R",
-      "img": "img/cards/s04.webp",
-      "w": 480,
-      "h": 720,
-      "focus": "50% 30%",
-      "credit": {
-        "title": "Shimmer, also known as 'funny cat face'",
-        "author": "Helena Jacoba",
-        "license": "CC BY 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-        "source": "https://www.flickr.com/photos/69302634@N02/15994670897"
-      }
-    },
-    {
-      "id": "s05",
-      "name": "舌頭忘了收",
-      "caption": "我在思考，不要吵",
-      "rarity": "SSR",
-      "img": "img/cards/s05.webp",
-      "w": 720,
-      "h": 479,
-      "credit": {
-        "title": "Evil Ugly Cat",
-        "author": "bert_m_b",
-        "license": "CC BY 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-        "source": "https://www.flickr.com/photos/88138723@N00/891765178"
-      }
-    },
-    {
-      "id": "s06",
-      "name": "巷口監視員",
-      "caption": "這條巷子我管的",
-      "rarity": "N",
-      "img": "img/cards/s06.webp",
-      "w": 720,
-      "h": 436,
-      "credit": {
-        "title": "✜ Ugly cat... ✜",
-        "author": "▲ sept. ▲",
-        "license": "CC BY 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-        "source": "https://www.flickr.com/photos/75494607@N00/2294625272"
-      }
-    },
-    {
-      "id": "s07",
-      "name": "醜貓毛衣",
-      "caption": "穿在身上的貓也算貓",
-      "rarity": "R",
-      "img": "img/cards/s07.webp",
-      "w": 480,
-      "h": 720,
-      "focus": "50% 60%",
-      "credit": {
-        "title": "Justin's Ugly Cat Sweater",
-        "author": "nerdcoregirl",
-        "license": "CC BY-SA 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-        "source": "https://www.flickr.com/photos/51352098@N00/3117802990"
-      }
-    },
-    {
-      "id": "s08",
-      "name": "投降喵",
-      "caption": "別打了，我認輸",
-      "rarity": "R",
-      "img": "img/cards/s08.webp",
-      "w": 720,
-      "h": 484,
-      "credit": {
-        "title": "I am an ugly cat",
-        "author": "松林Ｌ",
-        "license": "CC BY 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-        "source": "https://www.flickr.com/photos/10014440@N06/4877746048"
-      }
-    },
-    {
-      "id": "s09",
-      "name": "抱娃睡死",
-      "caption": "叫我也不會起來",
-      "rarity": "N",
-      "img": "img/cards/s09.webp",
-      "w": 720,
-      "h": 539,
-      "credit": {
-        "title": "Cute Cat spooning Ugly Cat",
-        "author": "Ryan Snyder",
-        "license": "CC BY 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-        "source": "https://www.flickr.com/photos/47592968@N00/2944471346"
-      }
-    },
-    {
-      "id": "s10",
-      "name": "這真的是貓嗎",
-      "caption": "標題說是貓，那就是貓",
-      "rarity": "UR",
-      "img": "img/cards/s10.webp",
-      "w": 500,
-      "h": 500,
-      "focus": "45% 30%",
-      "credit": {
-        "title": "What an ugly cat",
-        "author": "gina pina",
-        "license": "CC BY 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-        "source": "https://www.flickr.com/photos/11406748@N00/13717153813"
-      }
-    },
-    {
-      "id": "s11",
-      "name": "老大不爽",
-      "caption": "你最好有事",
-      "rarity": "SR",
-      "img": "img/cards/s11.webp",
-      "w": 720,
-      "h": 720,
-      "credit": {
-        "title": "Really Grumpy Cat",
-        "author": "Colby Stopa",
-        "license": "CC BY 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-        "source": "https://www.flickr.com/photos/93057803@N06/10573310154"
-      }
-    },
-    {
-      "id": "s12",
-      "name": "不爽貓本尊",
-      "caption": "我不爽，我很不爽",
-      "rarity": "UR",
-      "img": "img/cards/s12.webp",
-      "w": 720,
-      "h": 480,
-      "credit": {
-        "title": "Grumpy Cat",
-        "author": "Gage Skidmore",
-        "license": "CC BY-SA 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-        "source": "https://www.flickr.com/photos/22007612@N05/14351391937"
-      }
-    }
-  ]
+ "version": 1,
+ "cards": [
+  {
+   "id": "c001",
+   "name": "不爽貓本尊",
+   "caption": "笑？我這輩子沒笑過",
+   "rarity": "UR",
+   "img": "img/cards/c001.webp",
+   "w": 577,
+   "h": 720,
+   "focus": "45% 35%",
+   "credit": {
+    "title": "Grumpy Cat (cropped close)",
+    "author": "Gage Skidmore from Peoria, AZ, United States of America",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Grumpy_Cat_(cropped_close).jpg"
+   }
+  },
+  {
+   "id": "c002",
+   "name": "太空小布",
+   "caption": "舌頭收不回去，宇宙也救不了",
+   "rarity": "UR",
+   "img": "img/cards/c002.webp",
+   "w": 720,
+   "h": 281,
+   "credit": {
+    "title": "Lil-Bub-2013",
+    "author": "Joyful Noise Recordings",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Lil-Bub-2013.jpg"
+   }
+  },
+  {
+   "id": "c003",
+   "name": "吐司貓",
+   "caption": "我是吐司，請勿食用",
+   "rarity": "UR",
+   "img": "img/cards/c003.webp",
+   "w": 720,
+   "h": 480,
+   "focus": "38% 40%",
+   "credit": {
+    "title": "Breaded Cat",
+    "author": "pinguino k",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Breaded_Cat.jpg"
+   }
+  },
+  {
+   "id": "c004",
+   "name": "對天吶喊",
+   "caption": "我的老天鵝啊啊啊啊",
+   "rarity": "SSR",
+   "img": "img/cards/c004.webp",
+   "w": 540,
+   "h": 720,
+   "focus": "40% 30%",
+   "credit": {
+    "title": "قط شيرازي",
+    "author": "ترتيل سيد احمد",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:%D9%82%D8%B7_%D8%B4%D9%8A%D8%B1%D8%A7%D8%B2%D9%8A.jpg"
+   }
+  },
+  {
+   "id": "c005",
+   "name": "無毛吶喊",
+   "caption": "誰把我的毛拿走了！",
+   "rarity": "SSR",
+   "img": "img/cards/c005.webp",
+   "w": 694,
+   "h": 720,
+   "credit": {
+    "title": "CRX Family Gem's Dearest Desire (3438249431)",
+    "author": "Nickolas Titkov from Moscow, Russian Federation",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:CRX_Family_Gem%27s_Dearest_Desire_(3438249431).jpg"
+   }
+  },
+  {
+   "id": "c006",
+   "name": "笑死白貓",
+   "caption": "笑死，你再說一次",
+   "rarity": "UR",
+   "img": "img/cards/c006.webp",
+   "w": 720,
+   "h": 720,
+   "credit": {
+    "title": "Let me in! (2009; cropped 2025)",
+    "author": "Daniel van den Ouden",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Let_me_in!_(2009;_cropped_2025).jpg"
+   }
+  },
+  {
+   "id": "c007",
+   "name": "馬桶演說家",
+   "caption": "這裡是我的舞台，閃開",
+   "rarity": "SSR",
+   "img": "img/cards/c007.webp",
+   "w": 720,
+   "h": 540,
+   "focus": "55% 35%",
+   "credit": {
+    "title": "Tuxedo-tabby",
+    "author": "Andy.dnepr",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Tuxedo-tabby.jpg"
+   }
+  },
+  {
+   "id": "c008",
+   "name": "暴怒灰貓",
+   "caption": "再摸一下試試看",
+   "rarity": "SR",
+   "img": "img/cards/c008.webp",
+   "w": 720,
+   "h": 480,
+   "credit": {
+    "title": "Cat yawn with exposed teeth and claws",
+    "author": "DecafPotato",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Cat_yawn_with_exposed_teeth_and_claws.jpg"
+   }
+  },
+  {
+   "id": "c009",
+   "name": "笑到流淚",
+   "caption": "老闆說今年沒有年終",
+   "rarity": "SR",
+   "img": "img/cards/c009.webp",
+   "w": 663,
+   "h": 720,
+   "credit": {
+    "title": "Gatto europeo che sbadiglia - cat yawn",
+    "author": "G.steph.rocket",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Gatto_europeo_che_sbadiglia_-_cat_yawn.JPG"
+   }
+  },
+  {
+   "id": "c010",
+   "name": "炸毛大王",
+   "caption": "是在哈囉？？",
+   "rarity": "SR",
+   "img": "img/cards/c010.webp",
+   "w": 720,
+   "h": 626,
+   "credit": {
+    "title": "Gato BarraNa Galicia 3-2",
+    "author": "Luis Miguel Bugallo Sánchez (Lmbuga); derivative work: Bff",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Gato_BarraNa_Galicia_3-2.jpg"
+   }
+  },
+  {
+   "id": "c011",
+   "name": "狂笑長毛",
+   "caption": "哈哈哈哈你的薪水",
+   "rarity": "SR",
+   "img": "img/cards/c011.webp",
+   "w": 697,
+   "h": 720,
+   "credit": {
+    "title": "What's so funny ? (20100220978)",
+    "author": "Trish Hamme from Reno , Nevada, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:What%27s_so_funny_%3F_(20100220978).jpg"
+   }
+  },
+  {
+   "id": "c012",
+   "name": "吸血鬼伯爵",
+   "caption": "今晚想喝點番茄汁",
+   "rarity": "R",
+   "img": "img/cards/c012.webp",
+   "w": 540,
+   "h": 720,
+   "credit": {
+    "title": "2008-08-20 IMG 1883 Cat just yawning",
+    "author": "Uli Herrmann",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:2008-08-20_IMG_1883_Cat_just_yawning.jpg"
+   }
+  },
+  {
+   "id": "c013",
+   "name": "窗邊嗆聲",
+   "caption": "外面那隻鳥給我下來",
+   "rarity": "R",
+   "img": "img/cards/c013.webp",
+   "w": 720,
+   "h": 499,
+   "credit": {
+    "title": "Robert",
+    "author": "-mtnoxx-",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/102083427@N08/13004854763"
+   }
+  },
+  {
+   "id": "c014",
+   "name": "不想看醫生",
+   "caption": "我沒病！我要回家！",
+   "rarity": "N",
+   "img": "img/cards/c014.webp",
+   "w": 720,
+   "h": 656,
+   "credit": {
+    "title": "Cage-mad cat",
+    "author": "frankieleon",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Cage-mad_cat.jpg"
+   }
+  },
+  {
+   "id": "c015",
+   "name": "傻眼貓咪",
+   "caption": "蛤？你剛剛說什麼",
+   "rarity": "SSR",
+   "img": "img/cards/c015.webp",
+   "w": 720,
+   "h": 561,
+   "credit": {
+    "title": "Surprised young cat",
+    "author": "Tilman Piesk (Watchduck)",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Surprised_young_cat.JPG"
+   }
+  },
+  {
+   "id": "c016",
+   "name": "橘貓驚呆",
+   "caption": "我的罐罐被誰吃了",
+   "rarity": "SR",
+   "img": "img/cards/c016.webp",
+   "w": 720,
+   "h": 477,
+   "credit": {
+    "title": "Фунт",
+    "author": "Orion200",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%A4%D1%83%D0%BD%D1%82.JPG"
+   }
+  },
+  {
+   "id": "c017",
+   "name": "蛤貓",
+   "caption": "等等，你說要帶我去洗澡",
+   "rarity": "SR",
+   "img": "img/cards/c017.webp",
+   "w": 540,
+   "h": 720,
+   "credit": {
+    "title": "Shocked cat in the HSS",
+    "author": "Sandrasingh1",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Shocked_cat_in_the_HSS.jpg"
+   }
+  },
+  {
+   "id": "c018",
+   "name": "嚇到吃手手",
+   "caption": "剛剛那是黃瓜嗎",
+   "rarity": "R",
+   "img": "img/cards/c018.webp",
+   "w": 720,
+   "h": 480,
+   "credit": {
+    "title": "What are you doing here? (7046417743)",
+    "author": "Takashi Hososhima from Tokyo, Japan",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:What_are_you_doing_here%3F_(7046417743).jpg"
+   }
+  },
+  {
+   "id": "c019",
+   "name": "圓眼小虎",
+   "caption": "我什麼都沒看到",
+   "rarity": "N",
+   "img": "img/cards/c019.webp",
+   "w": 720,
+   "h": 578,
+   "focus": "50% 30%",
+   "credit": {
+    "title": "Europäisch-Kurzhaar-Kater Mika 2025-09-02 Porträt (RQCD6862)",
+    "author": "Roman Eisele",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Europ%C3%A4isch-Kurzhaar-Kater_Mika_2025-09-02_Portr%C3%A4t_(RQCD6862).jpg"
+   }
+  },
+  {
+   "id": "c020",
+   "name": "暹羅嚇一跳",
+   "caption": "窩不知道，不是我推的",
+   "rarity": "N",
+   "img": "img/cards/c020.webp",
+   "w": 432,
+   "h": 720,
+   "focus": "50% 30%",
+   "credit": {
+    "title": "Lolisa",
+    "author": "Bmoneil17",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Lolisa.jpg"
+   }
+  },
+  {
+   "id": "c021",
+   "name": "厭世波斯",
+   "caption": "人生好難，貓生更難",
+   "rarity": "SR",
+   "img": "img/cards/c021.webp",
+   "w": 720,
+   "h": 480,
+   "credit": {
+    "title": "The Grumpiest Cat Alive",
+    "author": "jonkeelty",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/49976436@N00/462802956"
+   }
+  },
+  {
+   "id": "c022",
+   "name": "銀色怒視",
+   "caption": "已讀不回是我的權利",
+   "rarity": "SR",
+   "img": "img/cards/c022.webp",
+   "w": 720,
+   "h": 720,
+   "credit": {
+    "title": "Cat (4615246245)",
+    "author": "Milan Nykodym, Czech Republic",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Cat_(4615246245).jpg"
+   }
+  },
+  {
+   "id": "c023",
+   "name": "殺氣虎斑",
+   "caption": "你再靠近一步試試",
+   "rarity": "R",
+   "img": "img/cards/c023.webp",
+   "w": 540,
+   "h": 720,
+   "credit": {
+    "title": "Bapak kucing",
+    "author": "Bibazi",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Bapak_kucing.jpg"
+   }
+  },
+  {
+   "id": "c024",
+   "name": "大眼三花",
+   "caption": "我很冷靜，我非常冷靜",
+   "rarity": "R",
+   "img": "img/cards/c024.webp",
+   "w": 622,
+   "h": 720,
+   "credit": {
+    "title": "Portrait of a Feline - Cat 'n' A Cup Cafe - Chiang Rai - Thailand (34472114253)",
+    "author": "Adam Jones from Kelowna, BC, Canada",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_Feline_-_Cat_%27n%27_A_Cup_Cafe_-_Chiang_Rai_-_Thailand_(34472114253).jpg"
+   }
+  },
+  {
+   "id": "c025",
+   "name": "白眼暹羅",
+   "caption": "又來了，又要拍照",
+   "rarity": "R",
+   "img": "img/cards/c025.webp",
+   "w": 719,
+   "h": 720,
+   "credit": {
+    "title": "Siamese cat with blue eyes and an angry look (9536985755) (Austria 2023, cropped 2026)",
+    "author": "Ivan Radic",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Siamese_cat_with_blue_eyes_and_an_angry_look_(9536985755)_(Austria_2023,_cropped_2026).jpg"
+   }
+  },
+  {
+   "id": "c026",
+   "name": "橘貓老闆",
+   "caption": "這個提案，我不行",
+   "rarity": "R",
+   "img": "img/cards/c026.webp",
+   "w": 636,
+   "h": 720,
+   "focus": "50% 30%",
+   "credit": {
+    "title": "Red tabby staring at the camera",
+    "author": "Roc0ast3r",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Red_tabby_staring_at_the_camera.jpg"
+   }
+  },
+  {
+   "id": "c027",
+   "name": "斜眼三花",
+   "caption": "喔，是喔，好喔",
+   "rarity": "N",
+   "img": "img/cards/c027.webp",
+   "w": 720,
+   "h": 720,
+   "credit": {
+    "title": "Zorro (2832096527) (2008; cropped 2024)",
+    "author": "Tony Austin",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Zorro_(2832096527)_(2008;_cropped_2024).jpg"
+   }
+  },
+  {
+   "id": "c028",
+   "name": "黑豆眼",
+   "caption": "我只是一顆湯圓",
+   "rarity": "N",
+   "img": "img/cards/c028.webp",
+   "w": 541,
+   "h": 720,
+   "credit": {
+    "title": "Sad Cat by Miyako",
+    "author": "Miyako Fujimiya",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Sad_Cat_by_Miyako.jpg"
+   }
+  },
+  {
+   "id": "c029",
+   "name": "拖把臉",
+   "caption": "我今天沒有梳頭",
+   "rarity": "N",
+   "img": "img/cards/c029.webp",
+   "w": 720,
+   "h": 538,
+   "credit": {
+    "title": "Furry Cat 0262",
+    "author": "Amada44",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Furry_Cat_0262.jpg"
+   }
+  },
+  {
+   "id": "c030",
+   "name": "不屑一顧",
+   "caption": "你也配跟我說話",
+   "rarity": "N",
+   "img": "img/cards/c030.webp",
+   "w": 540,
+   "h": 720,
+   "credit": {
+    "title": "Punkin (the cat)",
+    "author": "CWK-registolen",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Punkin_(the_cat).jpg"
+   }
+  },
+  {
+   "id": "c031",
+   "name": "證件照",
+   "caption": "身分證照片就這張",
+   "rarity": "N",
+   "img": "img/cards/c031.webp",
+   "w": 540,
+   "h": 720,
+   "credit": {
+    "title": "Staring stray cat",
+    "author": "Abdillah Wicaksono",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Staring_stray_cat.jpg"
+   }
+  },
+  {
+   "id": "c032",
+   "name": "假笑灰貓",
+   "caption": "我很好，我真的很好",
+   "rarity": "N",
+   "img": "img/cards/c032.webp",
+   "w": 720,
+   "h": 493,
+   "credit": {
+    "title": "RUS Coco Chanel Razdolie (14183218265)",
+    "author": "Nickolas Titkov from Moscow, Russian Federation",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:RUS_Coco_Chanel_Razdolie_(14183218265).jpg"
+   }
+  },
+  {
+   "id": "c033",
+   "name": "暹羅吐舌",
+   "caption": "舌頭忘記收了，不要管",
+   "rarity": "SR",
+   "img": "img/cards/c033.webp",
+   "w": 720,
+   "h": 720,
+   "credit": {
+    "title": "Facundo",
+    "author": "Tbnochosur",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Facundo.JPG"
+   }
+  },
+  {
+   "id": "c034",
+   "name": "舔嘴大眼",
+   "caption": "剛剛那個罐罐超好吃",
+   "rarity": "R",
+   "img": "img/cards/c034.webp",
+   "w": 719,
+   "h": 720,
+   "credit": {
+    "title": "ForestTheFatCat",
+    "author": "Amelia Shull",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:ForestTheFatCat.jpg"
+   }
+  },
+  {
+   "id": "c035",
+   "name": "小貓大舌",
+   "caption": "我的舌頭比我還大",
+   "rarity": "R",
+   "img": "img/cards/c035.webp",
+   "w": 696,
+   "h": 720,
+   "credit": {
+    "title": "Zunge Katze Namibia",
+    "author": "Hp.Baumeler",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Zunge_Katze_Namibia.jpg"
+   }
+  },
+  {
+   "id": "c036",
+   "name": "舔鼻黑貓",
+   "caption": "鼻子癢，等我一下",
+   "rarity": "N",
+   "img": "img/cards/c036.webp",
+   "w": 663,
+   "h": 720,
+   "credit": {
+    "title": "Black male domestic cat 008",
+    "author": "Julián Monge-Nájera",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Black_male_domestic_cat_008.jpg"
+   }
+  },
+  {
+   "id": "c037",
+   "name": "吐舌賓士",
+   "caption": "略略略～抓不到",
+   "rarity": "N",
+   "img": "img/cards/c037.webp",
+   "w": 540,
+   "h": 720,
+   "credit": {
+    "title": "Handsome Tuxedo Cat",
+    "author": "SebastianHandsomeCat",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Handsome_Tuxedo_Cat.jpg"
+   }
+  },
+  {
+   "id": "c038",
+   "name": "爽到吐舌",
+   "caption": "按摩師傅再大力點",
+   "rarity": "N",
+   "img": "img/cards/c038.webp",
+   "w": 653,
+   "h": 720,
+   "credit": {
+    "title": "Merong-01",
+    "author": ".Jennifer Leigh.",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Merong-01.jpg"
+   }
+  },
+  {
+   "id": "c039",
+   "name": "偷吃餅乾",
+   "caption": "這不是我吃的",
+   "rarity": "N",
+   "img": "img/cards/c039.webp",
+   "w": 720,
+   "h": 688,
+   "credit": {
+    "title": "I can haz cheese powder? (6813180236)",
+    "author": "WorldIslandInfo.com",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:I_can_haz_cheese_powder%3F_(6813180236).jpg"
+   }
+  },
+  {
+   "id": "c040",
+   "name": "睜眼哈欠",
+   "caption": "我在打哈欠但我在看你",
+   "rarity": "SR",
+   "img": "img/cards/c040.webp",
+   "w": 720,
+   "h": 720,
+   "credit": {
+    "title": "Cat tongue teeth yawn (2006; cropped 2026)",
+    "author": "Arria Belli",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Cat_tongue_teeth_yawn_(2006;_cropped_2026).jpg"
+   }
+  },
+  {
+   "id": "c041",
+   "name": "認真哈欠",
+   "caption": "哈～這週好漫長",
+   "rarity": "R",
+   "img": "img/cards/c041.webp",
+   "w": 540,
+   "h": 720,
+   "credit": {
+    "title": "YawningCat",
+    "author": "Taken by Fanghong",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+    "source": "https://commons.wikimedia.org/wiki/File:YawningCat.jpg"
+   }
+  },
+  {
+   "id": "c042",
+   "name": "派對結束",
+   "caption": "派對結束，誰來收拾",
+   "rarity": "R",
+   "img": "img/cards/c042.webp",
+   "w": 720,
+   "h": 720,
+   "focus": "60% 30%",
+   "credit": {
+    "title": "Happy mew year! (8331940420)",
+    "author": "Takashi Hososhima from Tokyo, Japan",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Happy_mew_year!_(8331940420).jpg"
+   }
+  },
+  {
+   "id": "c043",
+   "name": "深淵巨口",
+   "caption": "歡迎來到我的嘴巴",
+   "rarity": "N",
+   "img": "img/cards/c043.webp",
+   "w": 720,
+   "h": 540,
+   "credit": {
+    "title": "Detalhe boca Fred",
+    "author": "P.Fernandes ( Trebaruna )",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Detalhe_boca_Fred.jpg"
+   }
+  },
+  {
+   "id": "c044",
+   "name": "假老虎",
+   "caption": "我是老虎，怕了吧",
+   "rarity": "N",
+   "img": "img/cards/c044.webp",
+   "w": 480,
+   "h": 720,
+   "credit": {
+    "title": "Blini58673737 (2015; cropped 2026)",
+    "author": "Pancakeman88",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Blini58673737_(2015;_cropped_2026).jpg"
+   }
+  },
+  {
+   "id": "c045",
+   "name": "抱烏龜哈欠",
+   "caption": "早安，可以再睡五分鐘",
+   "rarity": "N",
+   "img": "img/cards/c045.webp",
+   "w": 720,
+   "h": 542,
+   "credit": {
+    "title": "2025-10-28 Yawning brown tabby cat",
+    "author": "Matsuoka.A",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:2025-10-28_Yawning_brown_tabby_cat.jpg"
+   }
+  },
+  {
+   "id": "c046",
+   "name": "灰波斯怒",
+   "caption": "誰說我胖，站出來",
+   "rarity": "R",
+   "img": "img/cards/c046.webp",
+   "w": 514,
+   "h": 720,
+   "focus": "50% 30%",
+   "credit": {
+    "title": "Persian Cat 3 UK",
+    "author": "Si Griffiths",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Persian_Cat_3_UK.jpg"
+   }
+  },
+  {
+   "id": "c047",
+   "name": "金色扁臉",
+   "caption": "我的鼻子去哪了",
+   "rarity": "R",
+   "img": "img/cards/c047.webp",
+   "w": 720,
+   "h": 540,
+   "credit": {
+    "title": "P5024729 (8702522266)",
+    "author": "Melv_L - MACASR",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:P5024729_(8702522266).jpg"
+   }
+  },
+  {
+   "id": "c048",
+   "name": "碗公貓",
+   "caption": "這個碗是我的床",
+   "rarity": "N",
+   "img": "img/cards/c048.webp",
+   "w": 720,
+   "h": 453,
+   "credit": {
+    "title": "ねこ鍋(neko nabe) (3353959040)",
+    "author": "temaki from Saitama, Japan (or Bastok, Vana'diel)",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:%E3%81%AD%E3%81%93%E9%8D%8B(neko_nabe)_(3353959040).jpg"
+   }
+  },
+  {
+   "id": "c049",
+   "name": "扁臉厭世",
+   "caption": "又是不想起床的一天",
+   "rarity": "N",
+   "img": "img/cards/c049.webp",
+   "w": 720,
+   "h": 540,
+   "credit": {
+    "title": "加菲貓 Garfield (9388873613)",
+    "author": "Melv_L - MACASR",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:%E5%8A%A0%E8%8F%B2%E8%B2%93_Garfield_(9388873613).jpg"
+   }
+  },
+  {
+   "id": "c050",
+   "name": "扁臉午睡",
+   "caption": "午休時間，誰都別吵",
+   "rarity": "N",
+   "img": "img/cards/c050.webp",
+   "w": 720,
+   "h": 450,
+   "credit": {
+    "title": "Matthias Bigl",
+    "author": "Sorf29",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Matthias_Bigl.jpg"
+   }
+  },
+  {
+   "id": "c051",
+   "name": "亮片天使",
+   "caption": "我是天使，請叫我小天",
+   "rarity": "SSR",
+   "img": "img/cards/c051.webp",
+   "w": 719,
+   "h": 720,
+   "focus": "50% 20%",
+   "credit": {
+    "title": "Angelic (46318679604) (2019; cropped 2024)",
+    "author": "Peter Burka",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Angelic_(46318679604)_(2019;_cropped_2024).jpg"
+   }
+  },
+  {
+   "id": "c052",
+   "name": "歪頭外星人",
+   "caption": "地球人，帶我去見你們老大",
+   "rarity": "SR",
+   "img": "img/cards/c052.webp",
+   "w": 720,
+   "h": 720,
+   "credit": {
+    "title": "Cat Sphynx. img 022",
+    "author": "Dmitry Makeev",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Cat_Sphynx._img_022.jpg"
+   }
+  },
+  {
+   "id": "c053",
+   "name": "浴缸二人組",
+   "caption": "水呢？說好的泡澡呢",
+   "rarity": "SR",
+   "img": "img/cards/c053.webp",
+   "w": 720,
+   "h": 720,
+   "credit": {
+    "title": "Two Sphynx cats in bath",
+    "author": "Shannon Badiee",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Two_Sphynx_cats_in_bath.jpg"
+   }
+  },
+  {
+   "id": "c054",
+   "name": "草帽阿伯",
+   "caption": "今年的高麗菜大豐收",
+   "rarity": "R",
+   "img": "img/cards/c054.webp",
+   "w": 720,
+   "h": 593,
+   "credit": {
+    "title": "Suspicious sphynx cat in Bergen, Norway",
+    "author": "Odd Roar Aalborg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Suspicious_sphynx_cat_in_Bergen,_Norway.jpg"
+   }
+  },
+  {
+   "id": "c055",
+   "name": "泡澡完畢",
+   "caption": "泡完澡，人生好空虛",
+   "rarity": "N",
+   "img": "img/cards/c055.webp",
+   "w": 720,
+   "h": 720,
+   "credit": {
+    "title": "Black Sphynx cat in sweater",
+    "author": "Shannon Badiee",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Black_Sphynx_cat_in_sweater.jpg"
+   }
+  },
+  {
+   "id": "c056",
+   "name": "大眼無毛",
+   "caption": "可以給我一件外套嗎",
+   "rarity": "N",
+   "img": "img/cards/c056.webp",
+   "w": 719,
+   "h": 720,
+   "credit": {
+    "title": "Arete-Green eyes (3563530048) (2009; cropped 2023)",
+    "author": "Quinton Moran from Scottsdale, USA",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Arete-Green_eyes_(3563530048)_(2009;_cropped_2023).jpg"
+   }
+  },
+  {
+   "id": "c057",
+   "name": "電競無毛",
+   "caption": "再一場就睡，真的",
+   "rarity": "N",
+   "img": "img/cards/c057.webp",
+   "w": 540,
+   "h": 720,
+   "credit": {
+    "title": "Luna The Whiskerless Cat laying on a blanket on a gaming chairr",
+    "author": "SphynxDude",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Luna_The_Whiskerless_Cat_laying_on_a_blanket_on_a_gaming_chairr.jpg"
+   }
+  },
+  {
+   "id": "c058",
+   "name": "鬥雞眼",
+   "caption": "我在看你，兩個你",
+   "rarity": "SR",
+   "img": "img/cards/c058.webp",
+   "w": 720,
+   "h": 480,
+   "credit": {
+    "title": "Kitty (11602488034)",
+    "author": "Rolland Anthony from Cluj Napoca, Transylvania",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Kitty_(11602488034).jpg"
+   }
+  },
+  {
+   "id": "c059",
+   "name": "暹羅對眼",
+   "caption": "眼睛自己會打架",
+   "rarity": "N",
+   "img": "img/cards/c059.webp",
+   "w": 720,
+   "h": 540,
+   "credit": {
+    "title": "Siamese Cat Cross-Eyed",
+    "author": "Emery",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "source": "https://commons.wikimedia.org/wiki/File:Siamese_Cat_Cross-Eyed.jpg"
+   }
+  },
+  {
+   "id": "c060",
+   "name": "中年大叔",
+   "caption": "肚子是福氣，不是胖",
+   "rarity": "SSR",
+   "img": "img/cards/c060.webp",
+   "w": 540,
+   "h": 720,
+   "focus": "50% 30%",
+   "credit": {
+    "title": "I like big guts (5473080436)",
+    "author": "Sandy Schultz from Fredericksburg, Texas, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:I_like_big_guts_(5473080436).jpg"
+   }
+  },
+  {
+   "id": "c061",
+   "name": "大餅臉",
+   "caption": "這張臉，剛剛好一個鏡頭",
+   "rarity": "SR",
+   "img": "img/cards/c061.webp",
+   "w": 720,
+   "h": 540,
+   "credit": {
+    "title": "Felis catus domesticus",
+    "author": "Michał Kaproń",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Felis_catus_domesticus.jpg"
+   }
+  },
+  {
+   "id": "c062",
+   "name": "巨型毛球",
+   "caption": "我不是胖，是毛多",
+   "rarity": "SR",
+   "img": "img/cards/c062.webp",
+   "w": 720,
+   "h": 719,
+   "credit": {
+    "title": "Chinchilla longhair cat on a garden table, UK - 20080324 (cropped 2026)",
+    "author": "allen watkin from London, UK",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Chinchilla_longhair_cat_on_a_garden_table,_UK_-_20080324_(cropped_2026).jpg"
+   }
+  },
+  {
+   "id": "c063",
+   "name": "兔貓同款",
+   "caption": "我們是雙胞胎，不像嗎",
+   "rarity": "R",
+   "img": "img/cards/c063.webp",
+   "w": 720,
+   "h": 540,
+   "credit": {
+    "title": "Cat and rabbit sitting together",
+    "author": "Ed Brey",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Cat_and_rabbit_sitting_together.jpg"
+   }
+  },
+  {
+   "id": "c064",
+   "name": "雪中黑貓",
+   "caption": "誰在我頭上撒糖粉",
+   "rarity": "R",
+   "img": "img/cards/c064.webp",
+   "w": 720,
+   "h": 540,
+   "focus": "40% 50%",
+   "credit": {
+    "title": "Black cat being snowed on",
+    "author": "Maurice07",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Black_cat_being_snowed_on.jpg"
+   }
+  },
+  {
+   "id": "c065",
+   "name": "報時貓",
+   "caption": "現在時間：吃飯時間",
+   "rarity": "R",
+   "img": "img/cards/c065.webp",
+   "w": 584,
+   "h": 720,
+   "focus": "50% 15%",
+   "credit": {
+    "title": "Mya & clock",
+    "author": "Joaquim Alves Gaspar",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "source": "https://commons.wikimedia.org/wiki/File:Mya_%26_clock.jpg"
+   }
+  },
+  {
+   "id": "c066",
+   "name": "引擎蓋守衛",
+   "caption": "這台車我先坐了",
+   "rarity": "N",
+   "img": "img/cards/c066.webp",
+   "w": 720,
+   "h": 554,
+   "focus": "52% 35%",
+   "credit": {
+    "title": "Кошка на машине",
+    "author": "Ufo Snake",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D1%88%D0%BA%D0%B0_%D0%BD%D0%B0_%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D0%B5.JPG"
+   }
+  },
+  {
+   "id": "c067",
+   "name": "豬隊友",
+   "caption": "我旁邊那隻比較胖",
+   "rarity": "N",
+   "img": "img/cards/c067.webp",
+   "w": 720,
+   "h": 540,
+   "focus": "45% 70%",
+   "credit": {
+    "title": "Katze2",
+    "author": "A.Fiebig",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Katze2.JPG"
+   }
+  },
+  {
+   "id": "c068",
+   "name": "坐扁水果",
+   "caption": "香蕉？什麼香蕉",
+   "rarity": "N",
+   "img": "img/cards/c068.webp",
+   "w": 540,
+   "h": 720,
+   "credit": {
+    "title": "Petite corbeille pour grosse chatte",
+    "author": "Isasza",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Petite_corbeille_pour_grosse_chatte.JPG"
+   }
+  },
+  {
+   "id": "c069",
+   "name": "白麻糬",
+   "caption": "請勿戳，會爆餡",
+   "rarity": "N",
+   "img": "img/cards/c069.webp",
+   "w": 720,
+   "h": 595,
+   "credit": {
+    "title": "Bel muc",
+    "author": "TadejM",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Bel_muc.jpg"
+   }
+  },
+  {
+   "id": "c070",
+   "name": "長貓",
+   "caption": "貓是液體，也是麵條",
+   "rarity": "SSR",
+   "img": "img/cards/c070.webp",
+   "w": 540,
+   "h": 720,
+   "credit": {
+    "title": "Classic blotched tabby cat relaxing",
+    "author": "Jhosking91",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Classic_blotched_tabby_cat_relaxing.jpg"
+   }
+  },
+  {
+   "id": "c071",
+   "name": "萬歲貓",
+   "caption": "萬歲！今天放假！",
+   "rarity": "SR",
+   "img": "img/cards/c071.webp",
+   "w": 720,
+   "h": 560,
+   "credit": {
+    "title": "Alongamento do Gato Preto e Branco",
+    "author": "Favoritus",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Alongamento_do_Gato_Preto_e_Branco.jpg"
+   }
+  },
+  {
+   "id": "c072",
+   "name": "雙胞胎翻肚",
+   "caption": "我們一起放棄了",
+   "rarity": "R",
+   "img": "img/cards/c072.webp",
+   "w": 720,
+   "h": 620,
+   "credit": {
+    "title": "Tonkinese cats asleep",
+    "author": "Angela Thomas from Sydney, NSW, Australia",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Tonkinese_cats_asleep.jpg"
+   }
+  },
+  {
+   "id": "c073",
+   "name": "倒立扁臉",
+   "caption": "我是一顆會呼吸的饅頭",
+   "rarity": "R",
+   "img": "img/cards/c073.webp",
+   "w": 720,
+   "h": 677,
+   "credit": {
+    "title": "My cat Sprinkle",
+    "author": "Melodylanee",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:My_cat_Sprinkle.jpg"
+   }
+  },
+  {
+   "id": "c074",
+   "name": "倒臉貓",
+   "caption": "我的臉在下巴上面",
+   "rarity": "R",
+   "img": "img/cards/c074.webp",
+   "w": 720,
+   "h": 472,
+   "credit": {
+    "title": "Ton Sai Bay, Ko Phi Phi Don, Thailand (173818958)",
+    "author": "yeowatzup",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ton_Sai_Bay,_Ko_Phi_Phi_Don,_Thailand_(173818958).jpg"
+   }
+  },
+  {
+   "id": "c075",
+   "name": "倒頭大眼",
+   "caption": "你為什麼倒過來了",
+   "rarity": "R",
+   "img": "img/cards/c075.webp",
+   "w": 720,
+   "h": 432,
+   "credit": {
+    "title": "Cat Sergio fooling around",
+    "author": "Exabyterra I.",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Cat_Sergio_fooling_around.jpg"
+   }
+  },
+  {
+   "id": "c076",
+   "name": "躺平看山",
+   "caption": "風景好美，我先躺平",
+   "rarity": "N",
+   "img": "img/cards/c076.webp",
+   "w": 719,
+   "h": 720,
+   "focus": "60% 75%",
+   "credit": {
+    "title": "A delightful cat (2015; cropped 2025)",
+    "author": "Mehmet Kurt",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:A_delightful_cat_(2015;_cropped_2025).jpg"
+   }
+  },
+  {
+   "id": "c077",
+   "name": "融化中",
+   "caption": "太熱了，我要融化了",
+   "rarity": "N",
+   "img": "img/cards/c077.webp",
+   "w": 720,
+   "h": 540,
+   "credit": {
+    "title": "Россия, Великий Новгород, Торговая сторона, Ярославово дворище, котище, 14-52 20.04.2008 - panoramio",
+    "author": "Vadim Zhivotovsky",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D1%8F,_%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9_%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4,_%D0%A2%D0%BE%D1%80%D0%B3%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D0%B0,_%D0%AF%D1%80%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D0%BE%D0%B2%D0%BE_%D0%B4%D0%B2%D0%BE%D1%80%D0%B8%D1%89%D0%B5,_%D0%BA%D0%BE%D1%82%D0%B8%D1%89%D0%B5,_14-52_20.04.2008_-_panoramio.jpg"
+   }
+  },
+  {
+   "id": "c078",
+   "name": "頭卡住了",
+   "caption": "前面是什麼？我看不到",
+   "rarity": "SSR",
+   "img": "img/cards/c078.webp",
+   "w": 720,
+   "h": 540,
+   "credit": {
+    "title": "Хвост курильского бобтейла",
+    "author": "Kusstk",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%A5%D0%B2%D0%BE%D1%81%D1%82_%D0%BA%D1%83%D1%80%D0%B8%D0%BB%D1%8C%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%B1%D0%BE%D0%B1%D1%82%D0%B5%D0%B9%D0%BB%D0%B0.jpg"
+   }
+  },
+  {
+   "id": "c079",
+   "name": "投遞口",
+   "caption": "您的貓咪已送達",
+   "rarity": "SSR",
+   "img": "img/cards/c079.webp",
+   "w": 720,
+   "h": 478,
+   "credit": {
+    "title": "Kotetsu the Ginger cat in a box 2012-08-05",
+    "author": "yoppy",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Kotetsu_the_Ginger_cat_in_a_box_2012-08-05.jpg"
+   }
+  },
+  {
+   "id": "c080",
+   "name": "完美收納",
+   "caption": "剛剛好，一公分都不差",
+   "rarity": "R",
+   "img": "img/cards/c080.webp",
+   "w": 540,
+   "h": 720,
+   "credit": {
+    "title": "Katze in Karton 20200217 131930",
+    "author": "PantheraLeo1359531",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Katze_in_Karton_20200217_131930.jpg"
+   }
+  },
+  {
+   "id": "c081",
+   "name": "購物袋貓",
+   "caption": "這袋多少錢？不賣",
+   "rarity": "R",
+   "img": "img/cards/c081.webp",
+   "w": 720,
+   "h": 720,
+   "credit": {
+    "title": "My Cat Bella in a Sees Bag (2014; cropped 2025)",
+    "author": "Madisonbauer",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:My_Cat_Bella_in_a_Sees_Bag_(2014;_cropped_2025).jpg"
+   }
+  },
+  {
+   "id": "c082",
+   "name": "太空背包",
+   "caption": "艦長，準備出發",
+   "rarity": "R",
+   "img": "img/cards/c082.webp",
+   "w": 720,
+   "h": 540,
+   "focus": "45% 50%",
+   "credit": {
+    "title": "Catpod (47697936272)",
+    "author": "Andrew Scheer",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Catpod_(47697936272).jpg"
+   }
+  },
+  {
+   "id": "c083",
+   "name": "相機貓",
+   "caption": "笑一個，我要拍了",
+   "rarity": "N",
+   "img": "img/cards/c083.webp",
+   "w": 550,
+   "h": 720,
+   "credit": {
+    "title": "Een katje kijkt uit sluitvenster van een groot fototoestel, Bestanddeelnr 252-0672",
+    "author": "Willem van de Poll",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Een_katje_kijkt_uit_sluitvenster_van_een_groot_fototoestel,_Bestanddeelnr_252-0672.jpg"
+   }
+  },
+  {
+   "id": "c084",
+   "name": "雙貓屁股",
+   "caption": "我們在開會，請稍候",
+   "rarity": "N",
+   "img": "img/cards/c084.webp",
+   "w": 720,
+   "h": 480,
+   "credit": {
+    "title": "2008-11-28 approaching another cat's bottom",
+    "author": "MiNe",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:2008-11-28_approaching_another_cat%27s_bottom.jpg"
+   }
+  },
+  {
+   "id": "c085",
+   "name": "水槽偷看",
+   "caption": "你洗你的，我看我的",
+   "rarity": "N",
+   "img": "img/cards/c085.webp",
+   "w": 720,
+   "h": 540,
+   "focus": "65% 55%",
+   "credit": {
+    "title": "Gato domestico filhote",
+    "author": "Alexhubner",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Gato_domestico_filhote.jpg"
+   }
+  },
+  {
+   "id": "c086",
+   "name": "孵蛋中",
+   "caption": "這些都是我的小孩",
+   "rarity": "N",
+   "img": "img/cards/c086.webp",
+   "w": 720,
+   "h": 480,
+   "focus": "70% 25%",
+   "credit": {
+    "title": "Thailand (4416371844)",
+    "author": "Christopher Michel",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Thailand_(4416371844).jpg"
+   }
+  },
+  {
+   "id": "c087",
+   "name": "垃圾桶住戶",
+   "caption": "我住這，不用倒",
+   "rarity": "N",
+   "img": "img/cards/c087.webp",
+   "w": 720,
+   "h": 479,
+   "credit": {
+    "title": "Wraxall 2011 MMB 18",
+    "author": "mattbuck",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Wraxall_2011_MMB_18.jpg"
+   }
+  },
+  {
+   "id": "c088",
+   "name": "火鍋料",
+   "caption": "今晚吃火鍋？母湯",
+   "rarity": "N",
+   "img": "img/cards/c088.webp",
+   "w": 720,
+   "h": 482,
+   "credit": {
+    "title": "Cat in a pot",
+    "author": "Petrb",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Cat_in_a_pot.jpg"
+   }
+  },
+  {
+   "id": "c089",
+   "name": "被鯊魚吃",
+   "caption": "救命，我被鯊魚吃了",
+   "rarity": "SSR",
+   "img": "img/cards/c089.webp",
+   "w": 405,
+   "h": 720,
+   "focus": "50% 60%",
+   "credit": {
+    "title": "Shark Costume for Cats",
+    "author": "Ell804",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Shark_Costume_for_Cats.jpg"
+   }
+  },
+  {
+   "id": "c090",
+   "name": "董事長",
+   "caption": "這個月的KPI呢",
+   "rarity": "SSR",
+   "img": "img/cards/c090.webp",
+   "w": 540,
+   "h": 720,
+   "focus": "50% 30%",
+   "credit": {
+    "title": "Scottish Straight cat with costume",
+    "author": "Eskkender",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Scottish_Straight_cat_with_costume.jpg"
+   }
+  },
+  {
+   "id": "c091",
+   "name": "紅髮歌后",
+   "caption": "下一首，我的成名曲",
+   "rarity": "SR",
+   "img": "img/cards/c091.webp",
+   "w": 720,
+   "h": 540,
+   "credit": {
+    "title": "Rockstar Cat - MEOW! (8126547765)",
+    "author": "Petful from New York City, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Rockstar_Cat_-_MEOW!_(8126547765).jpg"
+   }
+  },
+  {
+   "id": "c092",
+   "name": "西瓜頭",
+   "caption": "夏天到了，西瓜一顆",
+   "rarity": "SR",
+   "img": "img/cards/c092.webp",
+   "w": 509,
+   "h": 720,
+   "focus": "50% 30%",
+   "credit": {
+    "title": "Cat named Taiga 20150706",
+    "author": "Hal 0005",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Cat_named_Taiga_20150706.jpg"
+   }
+  },
+  {
+   "id": "c093",
+   "name": "獅子王",
+   "caption": "從今天起，我是萬獸之王",
+   "rarity": "SR",
+   "img": "img/cards/c093.webp",
+   "w": 720,
+   "h": 720,
+   "credit": {
+    "title": "Cat or lion?",
+    "author": "Yuezhi Huang",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Cat_or_lion%3F.jpg"
+   }
+  },
+  {
+   "id": "c094",
+   "name": "頭頂鴨鴨",
+   "caption": "鴨鴨是我的帽子",
+   "rarity": "R",
+   "img": "img/cards/c094.webp",
+   "w": 720,
+   "h": 540,
+   "credit": {
+    "title": "Long hair tabby cat with a rubber duck",
+    "author": "Susan Adams",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Long_hair_tabby_cat_with_a_rubber_duck.jpg"
+   }
+  },
+  {
+   "id": "c095",
+   "name": "圓框墨鏡",
+   "caption": "太陽太大，我先戴",
+   "rarity": "R",
+   "img": "img/cards/c095.webp",
+   "w": 540,
+   "h": 720,
+   "credit": {
+    "title": "Cat wearing sunglasses",
+    "author": "Smirkybec",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Cat_wearing_sunglasses.jpg"
+   }
+  },
+  {
+   "id": "c096",
+   "name": "頭巾阿伯",
+   "caption": "少年仔，來泡茶",
+   "rarity": "R",
+   "img": "img/cards/c096.webp",
+   "w": 540,
+   "h": 720,
+   "focus": "50% 25%",
+   "credit": {
+    "title": "A beautiful cat.2",
+    "author": "ملاك يوسف بدوي",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:A_beautiful_cat.2.jpg"
+   }
+  },
+  {
+   "id": "c097",
+   "name": "不爽超人",
+   "caption": "我不想拯救世界",
+   "rarity": "R",
+   "img": "img/cards/c097.webp",
+   "w": 720,
+   "h": 720,
+   "credit": {
+    "title": "Cats wearing Christmas collar; December 2019 (cropped 2022)",
+    "author": "Big Ben in Japan",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Cats_wearing_Christmas_collar;_December_2019_(cropped_2022).jpg"
+   }
+  },
+  {
+   "id": "c098",
+   "name": "生日快樂嗎",
+   "caption": "又老了一歲，開心嗎",
+   "rarity": "R",
+   "img": "img/cards/c098.webp",
+   "w": 405,
+   "h": 720,
+   "focus": "50% 30%",
+   "credit": {
+    "title": "Річмонд",
+    "author": "Diana Merkulova",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%A0%D1%96%D1%87%D0%BC%D0%BE%D0%BD%D0%B4.jpg"
+   }
+  },
+  {
+   "id": "c099",
+   "name": "蜜蜂貓",
+   "caption": "嗡嗡嗡，我不會叮人",
+   "rarity": "N",
+   "img": "img/cards/c099.webp",
+   "w": 720,
+   "h": 406,
+   "credit": {
+    "title": "Bumblebee Cat Costume (8126573448)",
+    "author": "Petful from New York City, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Bumblebee_Cat_Costume_(8126573448).jpg"
+   }
+  },
+  {
+   "id": "c100",
+   "name": "牛仔貓",
+   "caption": "這個小鎮不夠我們兩個",
+   "rarity": "N",
+   "img": "img/cards/c100.webp",
+   "w": 540,
+   "h": 720,
+   "focus": "50% 30%",
+   "credit": {
+    "title": "Cowboy cat (7912503146)",
+    "author": "Susanne Nilsson",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Cowboy_cat_(7912503146).jpg"
+   }
+  },
+  {
+   "id": "c101",
+   "name": "百年生日會",
+   "caption": "百年前我就在吃蛋糕了",
+   "rarity": "SR",
+   "img": "img/cards/c101.webp",
+   "w": 719,
+   "h": 720,
+   "focus": "65% 30%",
+   "credit": {
+    "title": "The birthday cake (1914; cropped 2024)",
+    "author": "Harry Whittier Frees",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:The_birthday_cake_(1914;_cropped_2024).jpg"
+   }
+  },
+  {
+   "id": "c102",
+   "name": "小貓婚禮",
+   "caption": "說好的喜餅呢？",
+   "rarity": "R",
+   "img": "img/cards/c102.webp",
+   "w": 720,
+   "h": 551,
+   "credit": {
+    "title": "The wedding LCCN2013648267",
+    "author": "Frees, Harry Whittier, 1879-1953, photographer",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:The_wedding_LCCN2013648267.jpg"
+   }
+  },
+  {
+   "id": "c103",
+   "name": "單槓兄弟",
+   "caption": "撐住！體育老師在看",
+   "rarity": "N",
+   "img": "img/cards/c103.webp",
+   "w": 551,
+   "h": 720,
+   "credit": {
+    "title": "The acrobats LCCN2013648278",
+    "author": "Frees, Harry Whittier, 1879-1953, photographer",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:The_acrobats_LCCN2013648278.jpg"
+   }
+  },
+  {
+   "id": "c104",
+   "name": "小提琴手",
+   "caption": "這首曲子叫〈肚子餓〉",
+   "rarity": "N",
+   "img": "img/cards/c104.webp",
+   "w": 450,
+   "h": 720,
+   "credit": {
+    "title": "Cat on a stool \"playing\" a violin",
+    "author": "Harry Pointer",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Cat_on_a_stool_%22playing%22_a_violin.jpg"
+   }
+  },
+  {
+   "id": "c105",
+   "name": "加班睡著",
+   "caption": "加班到睡著，想下班",
+   "rarity": "SR",
+   "img": "img/cards/c105.webp",
+   "w": 720,
+   "h": 540,
+   "focus": "40% 45%",
+   "credit": {
+    "title": "Wikipedians cat",
+    "author": "Remedios44",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Wikipedians_cat.jpg"
+   }
+  },
+  {
+   "id": "c106",
+   "name": "看雜誌",
+   "caption": "星座說我今天會被摸",
+   "rarity": "R",
+   "img": "img/cards/c106.webp",
+   "w": 720,
+   "h": 542,
+   "focus": "60% 60%",
+   "credit": {
+    "title": "Warlock on my keyboard, home, Burbank, California, USA - Flickr - gruntzooki",
+    "author": "Cory Doctorow from Beautiful Downtown Burbank, USA",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Warlock_on_my_keyboard,_home,_Burbank,_California,_USA_-_Flickr_-_gruntzooki.jpg"
+   }
+  },
+  {
+   "id": "c107",
+   "name": "鋼琴家",
+   "caption": "我只會彈一個音",
+   "rarity": "N",
+   "img": "img/cards/c107.webp",
+   "w": 540,
+   "h": 720,
+   "credit": {
+    "title": "Gary the cat",
+    "author": "Kankurette",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Gary_the_cat.jpg"
+   }
+  },
+  {
+   "id": "c108",
+   "name": "實習生",
+   "caption": "這個Excel怎麼用",
+   "rarity": "N",
+   "img": "img/cards/c108.webp",
+   "w": 720,
+   "h": 540,
+   "focus": "65% 45%",
+   "credit": {
+    "title": "Midge cat and computer",
+    "author": "dougwoods",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Midge_cat_and_computer.jpg"
+   }
+  },
+  {
+   "id": "c109",
+   "name": "沙發馬鈴薯",
+   "caption": "遙控器給我，我要轉台",
+   "rarity": "N",
+   "img": "img/cards/c109.webp",
+   "w": 720,
+   "h": 540,
+   "credit": {
+    "title": "Katze neben TV 20201113",
+    "author": "PantheraLeo1359531",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Katze_neben_TV_20201113.jpg"
+   }
+  },
+  {
+   "id": "c110",
+   "name": "翹腳大爺",
+   "caption": "給我一杯珍奶，半糖",
+   "rarity": "SSR",
+   "img": "img/cards/c110.webp",
+   "w": 487,
+   "h": 720,
+   "focus": "50% 30%",
+   "credit": {
+    "title": "British Longhair cat with blue and white markings and amber eyes",
+    "author": "Snowyjr",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:British_Longhair_cat_with_blue_and_white_markings_and_amber_eyes.jpg"
+   }
+  },
+  {
+   "id": "c111",
+   "name": "飛天虎斑",
+   "caption": "我會飛，只是不太會降落",
+   "rarity": "SR",
+   "img": "img/cards/c111.webp",
+   "w": 720,
+   "h": 429,
+   "focus": "80% 40%",
+   "credit": {
+    "title": "Stretching cat named Taiga 20150518",
+    "author": "Hal 0005",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Stretching_cat_named_Taiga_20150518.jpg"
+   }
+  },
+  {
+   "id": "c112",
+   "name": "肉球貼窗",
+   "caption": "開門！我知道你在家",
+   "rarity": "R",
+   "img": "img/cards/c112.webp",
+   "w": 540,
+   "h": 720,
+   "credit": {
+    "title": "The Splayed Front Paws of a Cat",
+    "author": "Maybeatressym",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Splayed_Front_Paws_of_a_Cat.jpg"
+   }
+  },
+  {
+   "id": "c113",
+   "name": "坐姿怪怪",
+   "caption": "這樣坐比較舒服啦",
+   "rarity": "R",
+   "img": "img/cards/c113.webp",
+   "w": 720,
+   "h": 719,
+   "focus": "50% 25%",
+   "credit": {
+    "title": "Ellie Waving to Her Fans (21126503286) (2015 photo; cropped 2022)",
+    "author": "GPS 56 from New Zealand",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ellie_Waving_to_Her_Fans_(21126503286)_(2015_photo;_cropped_2022).jpg"
+   }
+  },
+  {
+   "id": "c114",
+   "name": "外八走路",
+   "caption": "我走路就是這麼帥",
+   "rarity": "N",
+   "img": "img/cards/c114.webp",
+   "w": 719,
+   "h": 720,
+   "credit": {
+    "title": "2020-06-29 Katzen Bayern 45 (2020; cropped 2026)",
+    "author": "Geoprofi Lars",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:2020-06-29_Katzen_Bayern_45_(2020;_cropped_2026).jpg"
+   }
+  },
+  {
+   "id": "c115",
+   "name": "沙灘大字",
+   "caption": "這片沙灘我包了",
+   "rarity": "N",
+   "img": "img/cards/c115.webp",
+   "w": 720,
+   "h": 720,
+   "credit": {
+    "title": "Cat wild nature (Hammamet, Tunisia, 2022; cropped 2023)",
+    "author": "Lassaad Aouichaoui",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Cat_wild_nature_(Hammamet,_Tunisia,_2022;_cropped_2023).jpg"
+   }
+  },
+  {
+   "id": "c116",
+   "name": "站起來了",
+   "caption": "我站起來了！快拍！",
+   "rarity": "N",
+   "img": "img/cards/c116.webp",
+   "w": 720,
+   "h": 720,
+   "focus": "50% 25%",
+   "credit": {
+    "title": "Cat at a shop mirror - panoramio (Ireland, 2003; cropped 2023)",
+    "author": "viljun",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Cat_at_a_shop_mirror_-_panoramio_(Ireland,_2003;_cropped_2023).jpg"
+   }
+  },
+  {
+   "id": "c117",
+   "name": "衛生紙大盜",
+   "caption": "最後一捲是我的",
+   "rarity": "R",
+   "img": "img/cards/c117.webp",
+   "w": 531,
+   "h": 720,
+   "focus": "60% 60%",
+   "credit": {
+    "title": "Cats attacking toilet paper",
+    "author": "Dan4th; cropped and brightened by Melchoir",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Cats_attacking_toilet_paper.jpg"
+   }
+  },
+  {
+   "id": "c118",
+   "name": "傳送門",
+   "caption": "我剛從另一個世界回來",
+   "rarity": "N",
+   "img": "img/cards/c118.webp",
+   "w": 719,
+   "h": 720,
+   "focus": "75% 40%",
+   "credit": {
+    "title": "Back to Seoul! (5166579678) (2010; cropped 2025)",
+    "author": "Lisa Risager",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Back_to_Seoul!_(5166579678)_(2010;_cropped_2025).jpg"
+   }
+  },
+  {
+   "id": "c119",
+   "name": "馬桶水好喝",
+   "caption": "這裡的水比較甜",
+   "rarity": "N",
+   "img": "img/cards/c119.webp",
+   "w": 720,
+   "h": 556,
+   "focus": "40% 55%",
+   "credit": {
+    "title": "Siamesa curiosa",
+    "author": "CParísC",
+    "license": "Public Domain Mark 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Siamesa_curiosa.JPG"
+   }
+  },
+  {
+   "id": "c120",
+   "name": "濕貓專區",
+   "caption": "這裡沒有貓，只有罐頭",
+   "rarity": "N",
+   "img": "img/cards/c120.webp",
+   "w": 540,
+   "h": 720,
+   "focus": "45% 30%",
+   "credit": {
+    "title": "Comedic Wet Cat Food sign in an ASDA supermarket",
+    "author": "Springnuts",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Comedic_Wet_Cat_Food_sign_in_an_ASDA_supermarket.jpg"
+   }
+  }
+ ]
 }

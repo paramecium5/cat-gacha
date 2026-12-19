@@ -1,0 +1,63 @@
+# 傻眼喵祖廟
+
+醜貓抽卡網站。120 張卡，每張都是一隻醜萌、好笑或迷因級的貓。抽到的卡會存進收藏庫。
+
+網站在 <https://paramecium5.github.io/cat-gacha/>。
+
+## 抽卡規則
+
+- 單抽一次抽一張。十連抽一次抽十張，而且至少有一張史詩以上。
+- 機率是神話 1%、傳說 4%、史詩 12%、稀有 30%、普通 53%。
+- 連續 59 抽都沒有傳說或神話時，第 60 抽一定是傳說或神話。
+- 收藏只存在這個瀏覽器的 `localStorage`。換瀏覽器或清除網站資料，收藏就會消失。
+
+完整規則和卡片資料格式寫在 [CONTRACT.md](CONTRACT.md)。
+
+## 在本機執行
+
+網站是純靜態檔案，不需要建置。在 repo 根目錄執行下面的指令，再打開 <http://localhost:8000/>。
+
+```sh
+python3 -m http.server 8000
+```
+
+網址加上 `?seed=123` 時，每次抽卡的結果都一樣，方便測試。
+
+## 測試
+
+| 指令 | 檢查的東西 |
+| --- | --- |
+| `node --test tests/` | 抽卡規則、演出狀態機、存檔解析 |
+| `bash tools/mutate.sh` | 一次改壞一條規則，確認測試會失敗 |
+| `python3 -I tools/check_cards.py` | `data/cards.json` 和 `img/cards/` 符合 `CONTRACT.md` |
+| `python3 tools/verify.py` | 用無頭 Chromium 跑完整流程，截圖存到 `shots/` |
+
+`check_cards.py`、`build_cards.py` 和 `sheets.py` 需要 Pillow。`verify.py` 和 `pacing.py` 需要 Python 版的 Playwright 和它的 Chromium。
+
+## 修改卡片
+
+每張卡的照片來源、名稱、台詞、稀有度和裁切焦點都寫在 `tools/picks.json`。
+
+1. 編輯 `tools/picks.json`。
+2. 執行 `python3 -I tools/build_cards.py`，重建 `data/cards.json` 和 `img/cards/`。
+3. 執行 `python3 -I tools/check_cards.py`。
+
+玩家的收藏用卡片 id 記錄。已經上線的 id 不要改名，也不要拿來給別張卡用。
+
+要找新照片時，`tools/search.py` 會從 Openverse 和 Wikimedia Commons 收集有授權的候選照片。`tools/sheets.py` 會把候選照片排成編號縮圖表，方便挑選。
+
+## 圖片授權
+
+照片來自 Wikimedia Commons 和 Flickr，只收 CC0、公有領域、CC BY 和 CC BY-SA 授權。每張卡的作者、授權和原始網址寫在 `data/cards.json` 的 `credit` 欄位，網站的「圖片來源與授權」頁也會列出。照片都縮小成長邊 720 px 的 WebP。
+
+## 程式結構
+
+| 檔案 | 內容 |
+| --- | --- |
+| `js/rules.js` | 抽卡規則。不碰畫面，也不碰存檔。 |
+| `js/machine.js` | 抽卡演出的狀態機 |
+| `js/storage.js` | 讀寫存檔。壞掉的資料會當成新的收藏。 |
+| `js/stage.js`、`js/fx.js`、`js/audio.js` | 演出畫面、粒子特效、合成音效 |
+| `js/app.js` | 路由、收藏庫、卡片詳情 |
+
+設計說明、狀態機的轉換表和已知問題寫在 [NOTES.md](NOTES.md)。

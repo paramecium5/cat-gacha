@@ -15,20 +15,18 @@ This file is the contract between the card corpus (`data/cards.json` plus `img/c
   "version": 1,
   "cards": [
     {
-      "id": "c001",
-      "name": "不爽貓本尊",
-      "caption": "我不爽，我很不爽",
+      "id": "m001",
+      "name": "嗆聲貓",
+      "caption": "我沒點沙拉，是你在叫",
       "rarity": "UR",
-      "img": "img/cards/c001.webp",
+      "img": "img/cards/m001.webp",
       "w": 720,
-      "h": 480,
+      "h": 540,
       "focus": "50% 35%",
       "credit": {
-        "title": "Grumpy Cat",
-        "author": "Gage Skidmore",
-        "license": "CC BY-SA 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-        "source": "https://www.flickr.com/photos/22007612@N05/14351391937"
+        "title": "Smudge the Cat",
+        "site": "imgflip",
+        "source": "https://imgflip.com/meme/191245022/white-cat-table"
       }
     }
   ]
@@ -37,14 +35,14 @@ This file is the contract between the card corpus (`data/cards.json` plus `img/c
 
 | Field | Rule |
 | --- | --- |
-| `id` | Unique, matches `^[a-z0-9-]+$`. Saved collections key on it, so an id is never renamed or reused. |
+| `id` | Unique, matches `^[a-z0-9-]+$`. Saved collections key on it, so an id is never renamed or reused. Meme cards use the prefix `m`. The ids `c001` to `c120` belonged to an earlier set and stay retired. |
 | `name` | Card title. Unique. At most 8 characters. |
 | `caption` | The cat's line. At most 22 characters. |
 | `rarity` | One of `N`, `R`, `SR`, `SSR`, `UR`. |
-| `img` | Relative path to a WebP file whose long side is 720 px. |
+| `img` | Relative path to a WebP file. Its long side is 720 px, or the original's long side when that is smaller, and never under 400 px. |
 | `w`, `h` | Pixel size of that file. |
 | `focus` | Optional CSS `object-position` used when the card crops the photo. Default `50% 50%`. |
-| `credit` | Attribution for the photo. Every field is required. `license` is CC0, Public Domain Mark, CC BY or CC BY-SA, with a version. |
+| `credit` | Where the image came from. `title` is the meme's name, `site` is the name of the site it was found on, and `source` is that page's URL. All three are required. `author` is optional and names a known photographer or owner. |
 
 The order of `cards` is the collection order. Card number N on screen is the Nth entry.
 
@@ -74,6 +72,8 @@ The collection lives in `localStorage` in this browser only. There is no login.
 - It stores at least the count and first-drawn time per card id, total pulls, and the pity counter.
 - Missing, corrupt or unknown-version data starts a fresh collection without an error screen. Counts for ids that are no longer in `cards.json` are kept in storage but not shown.
 
-## Photo credits
+## Image sources
 
-Every card shows its credit in its detail view: author, license name linked to `licenseUrl`, and a link to `source`. The site also has one page or panel, 圖片來源與授權, that lists every card's credit and says the photos were resized.
+The images are internet cat memes. Their rights stay with their owners, and the site is non-commercial.
+
+Every card shows its source in its detail view: the meme's name, the author when known, and a link to `source`. The site also has one page, 圖片來源, that lists every card's source. That page says the rights belong to the owners, that the site only resizes and crops the images, and that an owner can ask for removal by opening an issue at https://github.com/paramecium5/cat-gacha/issues.

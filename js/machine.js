@@ -3,10 +3,10 @@ import { atLeast, bestRarity } from './rules.js';
 export const IDLE = { phase: 'idle', batch: 0, drawn: [], best: 'N', index: -1, ready: false };
 
 const MS = {
-  summon: () => 1500,
-  omen: (s) => ({ N: 900, R: 1000, SR: 1400, SSR: 2000, UR: 3000 })[s.best],
-  jackpot: (s) => ({ SSR: 3000, UR: 4400 })[current(s).rarity],
-  reveal: (s) => ({ N: 650, R: 750, SR: 1000, SSR: 2800, UR: 3600 })[current(s).rarity],
+  summon: () => 2200,
+  omen: (s) => ({ N: 1100, R: 1200, SR: 1600, SSR: 2300, UR: 3000 })[s.best],
+  jackpot: (s) => ({ SSR: 3600, UR: 5600 })[current(s).rarity],
+  reveal: (s) => ({ N: 700, R: 800, SR: 1100, SSR: 3000, UR: 3800 })[current(s).rarity],
 };
 
 export const current = (s) => s.drawn[s.index]?.card;

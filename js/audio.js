@@ -28,7 +28,7 @@ function impulse(seconds, decay) {
 
 export function unlock() {
   if (ctx) {
-    if (ctx.state === 'suspended') ctx.resume();
+    if (ctx.state === 'suspended' || ctx.state === 'interrupted') ctx.resume();
     return;
   }
   const AudioContextClass = window.AudioContext || window.webkitAudioContext;

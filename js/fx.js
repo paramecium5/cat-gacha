@@ -34,7 +34,6 @@ function resize() {
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 
-// A soft glow is drawn once per color and stamped with drawImage, which is far cheaper than shadowBlur.
 function sprite(color) {
   if (!sprites.has(color)) {
     const s = document.createElement('canvas');

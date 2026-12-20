@@ -57,7 +57,6 @@ a { color: var(--gold-hi); }
   color: var(--gold-dim);
 }
 
-/* Top bar */
 .topbar {
   position: sticky;
   top: 0;
@@ -127,7 +126,6 @@ a { color: var(--gold-hi); }
 .mute[aria-pressed="true"] .wave { display: none; }
 .mute[aria-pressed="true"] { color: var(--dim); }
 
-/* The hall */
 .gacha {
   position: relative;
   isolation: isolate;
@@ -220,7 +218,6 @@ a { color: var(--gold-hi); }
 @keyframes breathe { 0%, 100% { opacity: 0.45; transform: scale(0.96); } 50% { opacity: 1; transform: scale(1.04); } }
 .verse { margin: 0; color: var(--muted); letter-spacing: 0.16em; line-height: 2; font-size: 15px; }
 
-/* The sigil, shared by the hall and the stage */
 .eye { position: relative; display: block; width: 100%; height: auto; overflow: visible; }
 .eye-whiskers, .eye-outer { fill: none; stroke: var(--gold-dim); stroke-width: 1.1; stroke-linecap: round; }
 .eye-inner { fill: none; stroke: var(--gold); stroke-width: 2.2; }
@@ -237,7 +234,6 @@ a { color: var(--gold-hi); }
 .gacha:has(.pull:hover, .pull:focus-visible) .lid-bottom { transform: translateY(13px); }
 .gacha:has(.pull:hover, .pull:focus-visible) .runes-lit path { opacity: 0.7; transition: opacity 1.2s; }
 
-/* Pity board and pull buttons */
 .board { display: grid; justify-items: center; gap: 6px; margin-top: 6px; }
 .board p { margin: 0; letter-spacing: 0.2em; color: var(--muted); }
 .pity b, .total b { font: 700 22px/1 var(--title); color: var(--gold-hi); letter-spacing: 0.05em; padding: 0 4px; }
@@ -320,7 +316,6 @@ a { color: var(--gold-hi); }
 .rates p { font-size: 13px; line-height: 1.9; letter-spacing: 0.05em; }
 .fatal { color: #e0907a; letter-spacing: 0.1em; }
 
-/* Cards */
 .card { position: relative; aspect-ratio: 63 / 88; container-type: inline-size; }
 .card-frame {
   position: absolute;
@@ -410,7 +405,6 @@ a { color: var(--gold-hi); }
 .card.is-locked .card-caption { color: var(--dim); }
 .sigil-mark { width: 62%; aspect-ratio: 4 / 3; color: rgba(217, 181, 106, 0.16); }
 
-/* Collection */
 .collection, .credits { max-width: 1240px; margin: 0 auto; padding: 40px clamp(14px, 3vw, 36px) 72px; }
 .col-head { display: grid; grid-template-columns: 1fr auto; gap: 24px 40px; align-items: end; }
 .col-title .kicker { margin-bottom: 14px; }
@@ -487,7 +481,6 @@ a { color: var(--gold-hi); }
 }
 .danger:hover { border-color: #d6806a; background: rgba(200, 110, 90, 0.08); }
 
-/* Credits */
 .credits { max-width: 980px; }
 .credits .kicker { margin-bottom: 14px; }
 .credits-intro { color: var(--muted); letter-spacing: 0.08em; line-height: 2; margin: 20px 0 30px; max-width: 46em; }
@@ -506,7 +499,6 @@ a { color: var(--gold-hi); }
 .credit-src { color: var(--muted); overflow-wrap: anywhere; }
 .credit-site { font-size: 13px; letter-spacing: 0.06em; }
 
-/* The stage */
 .stage { position: fixed; inset: 0; z-index: 50; overflow: hidden; background: #040405; color: var(--pale); outline: none; }
 .stage-bg, .stage-bg > *, .stage-fx, .stage-quake { position: absolute; inset: 0; }
 .stage-fx { width: 100%; height: 100%; pointer-events: none; z-index: 5; }
@@ -605,7 +597,6 @@ a { color: var(--gold-hi); }
 .stage[data-phase="reveal"][data-rarity="UR"] .stage-bloom::after { opacity: 0.8; }
 .stage[data-phase="results"] .stage-bloom { opacity: 0.18; transform: scale(1.2); }
 
-/* SSR and UR full-screen moments */
 .jp { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
 .jp > * { grid-area: 1 / 1; }
 .jp-dark { position: absolute; inset: 0; background: #000; }
@@ -693,7 +684,6 @@ a { color: var(--gold-hi); }
   80% { transform: translate(calc(var(--amp) * -0.2), 0); }
 }
 
-/* Card reveal */
 .stage-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2.2vh; margin-top: -6vh; }
 .stage[data-count="1"] .stage-card { margin-top: -2vh; }
 .flip { --card-w: min(300px, 62vw, 44vh); position: relative; width: var(--card-w); perspective: 1400px; }
@@ -802,7 +792,6 @@ a { color: var(--gold-hi); }
 kbd { font: 500 11px/1 var(--title); padding: 2px 5px; border: 1px solid var(--dim); margin-left: 4px; letter-spacing: 0.05em; }
 .stage[data-phase="results"] :is(.stage-hint, .stage-skip, .stage-tray, .stage-caption, .stage-card) { display: none; }
 
-/* Results */
 .stage-results {
   position: absolute;
   inset: 0;
@@ -847,7 +836,6 @@ kbd { font: 500 11px/1 var(--title); padding: 2px 5px; border: 1px solid var(--d
 .results-actions .hot { border-color: var(--gold); color: var(--gold-hi); }
 .results-actions .primary { background: linear-gradient(180deg, #e6c77e, #a17b37); color: #120e06; border-color: var(--gold-hi); font-weight: 900; }
 
-/* Detail and confirm dialogs */
 dialog { color: var(--pale); }
 dialog::backdrop { background: rgba(2, 2, 3, 0.82); }
 .detail {

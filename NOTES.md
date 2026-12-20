@@ -15,7 +15,7 @@ The pull sequence:
 
 The joke lives in the copy. Narration such as 「牠只是路過，順便被你召喚。」, 「眾神表示：嗯。」 and 「（牠又回來了。命運如此。）」 is delivered like scripture. The results headlines run from 只是灰燼。眾神打了個哈欠。 for N to 神話親臨！天選之人，快去買樂透！ for UR.
 
-Every line of rarity-keyed text sits in one table in `js/stage.js`: `TELL`, `REACTIONS`, `EPITHET` and `HEADLINE`. The beat shares inside a phase sit in `BEAT`. CSS reads them as `--strike-at`, `--wake-at`, `--burst-at`, `--tease-at` and `--seal-at`, and the sounds take the same numbers. Colors per rarity are custom properties keyed on `data-rarity` and `data-best`.
+Every line of rarity-keyed text sits in one table in `js/stage.js`: `TELL`, `REACTIONS`, `EPITHET` and `HEADLINE`. The beat shares inside a phase sit in `BEAT_SHARE`. CSS reads them as `--strike-at`, `--wake-at`, `--burst-at`, `--tease-at` and `--seal-at`, and the sounds take the same numbers. Colors per rarity are custom properties keyed on `data-rarity` and `data-best`.
 
 The sigil, the runes, the whisker motif, the Latin mottos and all the wording are original. The site uses no name, symbol, item, font, music or UI text from the game the user cited. `tools/verify.py` fails if a list of its names and phrases appears in the page or the source.
 

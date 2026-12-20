@@ -105,7 +105,6 @@ function noise(at, dur, { gain = 0.2, type = 'lowpass', freq = 800, q = 0.7, swe
   src.stop(t + dur + 0.05);
 }
 
-// A low swell: detuned saws under a lowpass that opens as it grows.
 function drone(at, dur, { note = 0, gain = 0.12, open = 600, attack = dur * 0.8, release = 0.3 } = {}) {
   const { env, t } = envelope(at, dur, gain, attack, release);
   const filter = ctx.createBiquadFilter();
@@ -131,7 +130,6 @@ function impact(at, gain = 0.6) {
   noise(at, 1.2, { gain: gain * 0.6, freq: 500, sweep: 60, attack: 0.003 });
 }
 
-// Detuned saws pushed through vowel formants read as distant voices.
 const VOWELS = { a: [730, 1090, 2440], o: [570, 840, 2410] };
 function choir(notes, at, dur, { gain = 0.05, vowel = 'a', attack = dur * 0.4, release = dur * 0.5 } = {}) {
   const { env, t } = envelope(at, dur, gain, attack, release);
@@ -173,7 +171,6 @@ function toll(at, note = 12, gain = 0.25) {
   }
 }
 
-// One chord per tell, from a hollow fifth for N to a wide major ninth for UR.
 const TELL_CHORD = {
   N: [12, 19],
   R: [12, 15, 19],

@@ -4,8 +4,7 @@ import { cardHTML, esc, rarityText, SIGIL } from './cards.js';
 import { sfx, cut } from './audio.js';
 import * as fx from './fx.js';
 
-// Shares of a phase's duration. CSS reads them as custom properties and the sounds use the same numbers.
-const BEAT = { strike: 0.14, wake: 0.1, burst: 0.46, tease: 0.66, seal: 0.25 };
+const BEAT_SHARE = { strike: 0.14, wake: 0.1, burst: 0.46, tease: 0.66, seal: 0.25 };
 const RUNE_START = 0.08;
 const RUNE_STEP = 0.075;
 const RUNE_AT = Array.from({ length: 9 }, (_, k) => RUNE_START + k * RUNE_STEP);
@@ -69,7 +68,7 @@ export function createStage(root, { reducedMotion, onAction }) {
   const resultsGrid = el('#results-grid');
   const summary = el('#results-summary');
   fx.initFx(el('.stage-fx'));
-  for (const [name, share] of Object.entries(BEAT)) root.style.setProperty(`--${name}-at`, share);
+  for (const [name, share] of Object.entries(BEAT_SHARE)) root.style.setProperty(`--${name}-at`, share);
   root.style.setProperty('--rune-start', RUNE_START);
   root.style.setProperty('--rune-step', RUNE_STEP);
 
@@ -146,14 +145,14 @@ export function createStage(root, { reducedMotion, onAction }) {
           <div class="flip-aura"></div><div class="flip-inner">${CARD_BACK}</div>
         </div>`;
       say(rarity === 'UR' ? '神話甦醒。萬物噤聲。' : '傳說降臨。聖所為之一亮。');
-      sfx.jackpot(rarity, ms / 1000, BEAT);
+      sfx.jackpot(rarity, ms / 1000, BEAT_SHARE);
       if (!motion()) return;
       const seconds = ms / 1000;
       if (rarity === 'UR') {
-        fx.emit('sparks', 0.1, 1, { rarity: 'UR', n: 120, speed: 9, after: seconds * BEAT.burst });
-        fx.emit('motes', seconds * (1 - BEAT.burst), 0.08, { rarity: 'UR', n: 2, after: seconds * BEAT.burst });
+        fx.emit('sparks', 0.1, 1, { rarity: 'UR', n: 120, speed: 9, after: seconds * BEAT_SHARE.burst });
+        fx.emit('motes', seconds * (1 - BEAT_SHARE.burst), 0.08, { rarity: 'UR', n: 2, after: seconds * BEAT_SHARE.burst });
       } else {
-        fx.emit('motes', seconds * (1 - BEAT.strike), 0.1, { rarity: 'SSR', n: 2, after: seconds * BEAT.strike });
+        fx.emit('motes', seconds * (1 - BEAT_SHARE.strike), 0.1, { rarity: 'SSR', n: 2, after: seconds * BEAT_SHARE.strike });
       }
     },
 
@@ -175,7 +174,7 @@ export function createStage(root, { reducedMotion, onAction }) {
       const again = d.isNew ? '' : '（牠又回來了。命運如此。）';
       say(`${pick(REACTIONS[card.rarity])}${again}`, `${rarityText(card.rarity)}「${card.name}」`);
       sfx.reveal(card.rarity);
-      if (epithet) sfx.epithet((ms * BEAT.seal) / 1000);
+      if (epithet) sfx.epithet((ms * BEAT_SHARE.seal) / 1000);
       if (!motion() || !atLeast(card.rarity, 'SR')) return;
       fx.burst('sparks', { rarity: card.rarity, n: { SR: 26, SSR: 50, UR: 80 }[card.rarity] });
       if (epithet) fx.emit('motes', ms / 1000, 0.12, { rarity: card.rarity, n: 1 });

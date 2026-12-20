@@ -23,7 +23,7 @@ RANK = {'N': 0, 'R': 1, 'SR': 2, 'SSR': 3, 'UR': 4}
 TELL = {'N': '#a7abb2', 'R': '#6f9fe8', 'SR': '#a77ee6', 'SSR': '#e8bd5c', 'UR': '#fff1cf'}
 UR_HEADLINE = '神話親臨！天選之人，快去買樂透！'
 UR_EPITHET = '神話 · 萬古唯一'
-OLD_LOOK = r'籤|廟|喵祖|燈籠|lantern|ticker|tube|couplet|plaque'
+OLD_LOOK = r'籤|廟|喵祖|燈籠|lantern|ticker|\btube\b|couplet|plaque'
 BORROWED = r'Elden|艾爾登|褪色者|Tarnished|Erdtree|黃金樹|賜福|YOU DIED|ENEMY FELLED|Site of Grace'
 
 console = []

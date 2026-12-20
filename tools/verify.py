@@ -229,6 +229,19 @@ def run_main_checks(browser, base, cards, ur):
     context.close()
 
     context, page = open_page(browser, 1440, 900)
+    load(page, f"{base}?seed={ur['seed']}")
+    page.click('#pull-10')
+    wait_phase(page, 'jackpot')
+    page.wait_for_timeout(300)
+    page.keyboard.press('Escape')
+    wait_phase(page, 'results')
+    page.wait_for_timeout(3500)
+    lit = page.evaluate('''() => { const c = document.querySelector('.stage-fx');
+        return c.getContext('2d').getImageData(0, 0, c.width, c.height).data.filter((v, i) => i % 4 === 3 && v > 8).length; }''')
+    check('skipping the UR moment fires none of its sparks behind the results', lit == 0, f'{lit} lit pixels 3.5 s after the skip')
+    context.close()
+
+    context, page = open_page(browser, 1440, 900)
     page.clock.install()
     load(page, f"{base}?seed={ur['seed']}")
     frames, unloaded = capture_sequence(page)

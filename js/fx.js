@@ -105,6 +105,10 @@ export function emit(kind, seconds, every, { after = 0, ...options } = {}) {
   run();
 }
 
+export function stopEmitting() {
+  emitters = [];
+}
+
 export function clear() {
   particles = [];
   emitters = [];

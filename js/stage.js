@@ -183,6 +183,7 @@ export function createStage(root, { reducedMotion, onAction }) {
 
     results(s) {
       cut();
+      fx.stopEmitting();
       root.dataset.best = s.best;
       jackpot.replaceChildren();
       const fresh = s.drawn.filter((d) => d.isNew).length;

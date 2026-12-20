@@ -492,6 +492,11 @@ def run_reduced_motion(browser, base, ur):
     check('reduced motion: same tell text', '神話' in page.inner_text('.stage-caption'), page.inner_text('.stage-caption'))
     nova = page.eval_on_selector('.jp-nova', 'e => getComputedStyle(e).display')
     check('reduced motion: no expanding nova ring', nova == 'none', nova)
+    column = float(page.eval_on_selector('.jp-column', 'e => getComputedStyle(e).opacity'))
+    page.wait_for_timeout(1700)
+    eyes = page.eval_on_selector_all('.jp-eye', 'els => els.map(e => +getComputedStyle(e).opacity)')
+    check('reduced motion: the column waits for the burst and the giant eyes leave before the card rises',
+          column == 0 and eyes == [0, 0], f'column {column} before the burst, eyes {eyes} after it')
     page.screenshot(path=str(SHOTS / 'reduced-motion-jackpot.png'))
     wait_phase(page, 'reveal')
     page.wait_for_timeout(500)

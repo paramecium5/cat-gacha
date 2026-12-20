@@ -282,6 +282,8 @@ def run_main_checks(browser, base, cards, ur):
     page.keyboard.press('Enter')
     wait_phase(page, 'idle')
     check('Enter on results closes the sequence', phase(page) == 'idle')
+    check('closing a ten-pull returns focus to 十連抽', page.evaluate('document.activeElement.id') == 'pull-10',
+          page.evaluate('document.activeElement.id || document.activeElement.tagName'))
     page.click('#pull-1')
     page.wait_for_timeout(150)
     before = phase(page)
@@ -298,6 +300,8 @@ def run_main_checks(browser, base, cards, ur):
     page.keyboard.press('Escape')
     page.wait_for_timeout(50)
     check('Esc on results returns to idle', phase(page) == 'idle')
+    check('closing a single pull returns focus to 單抽', page.evaluate('document.activeElement.id') == 'pull-1',
+          page.evaluate('document.activeElement.id || document.activeElement.tagName'))
     save = saved(page)
     check('total pulls persisted', save['totalPulls'] == 11, save['totalPulls'])
     check('pity counter matches saved pity', page.inner_text('#pity-left') == str(60 - save['pity']),

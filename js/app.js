@@ -43,7 +43,7 @@ function dispatch(event) {
   $('.topbar').inert = open;
   document.body.classList.toggle('stage-open', open);
   stage.present(next, ms);
-  if (!open) $('#pull-10').focus({ preventScroll: true });
+  if (!open) $(prev.drawn.length === 1 ? '#pull-1' : '#pull-10').focus({ preventScroll: true });
 }
 
 function preload(drawn) {

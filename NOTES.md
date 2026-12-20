@@ -63,7 +63,7 @@ Reduced motion halves every duration. The UR ten-pull takes 23 s at full motion 
 3. `python3 tools/verify.py` with Playwright for Python: drives Chromium, rewrites `shots/`, and exits 1 on a failed check or any console error or warning.
 4. `node tools/find-seed.mjs [cards.json] [rarity]`: prints the first `?seed=` whose first ten-pull holds that rarity.
 
-Last run, on the interim 120-card set:
+Last run, on the 120-card 貓meme set:
 
 - Unit tests 32 of 32 passed. Mutants 6 of 6 caught.
 - `tools/verify.py`: 73 checks passed, 0 failed, 0 console errors or warnings. New checks cover the tell color, the UR throne and epithet, no leftover temple look, no borrowed names, the credits page at 390 px, reduced motion with no quake, flash or nova, the giant eyes leaving under reduced motion, and no sparks firing behind the results after a skip.

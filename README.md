@@ -32,11 +32,11 @@ python3 -m http.server 8000
 | `python3 -I tools/check_cards.py` | `data/cards.json` 和 `img/cards/` 符合 `CONTRACT.md` |
 | `python3 tools/verify.py` | 用無頭 Chromium 跑完整流程，截圖存到 `shots/` |
 
-`check_cards.py`、`build_cards.py` 和 `sheets.py` 需要 Pillow。`verify.py` 和 `pacing.py` 需要 Python 版的 Playwright 和它的 Chromium。
+`check_cards.py`、`build_cards.py` 和 `sheets.py` 需要 Pillow，`clips.py` 還需要 `ffmpeg`。`verify.py` 和 `pacing.py` 需要 Python 版的 Playwright 和它的 Chromium。
 
 ## 修改卡片
 
-每張卡的照片來源、名稱、台詞、稀有度和裁切焦點都寫在 `tools/picks.json`。
+每張卡的圖片來源、名稱、台詞、稀有度、裁切範圍和焦點都寫在 `tools/picks.json`。
 
 1. 編輯 `tools/picks.json`。
 2. 執行 `python3 -I tools/build_cards.py`，重建 `data/cards.json` 和 `img/cards/`。
@@ -44,7 +44,12 @@ python3 -m http.server 8000
 
 玩家的收藏用卡片 id 記錄。已經上線的 id 不要改名，也不要拿來給別張卡用。
 
-要找新照片時，`tools/search.py` 會從 Openverse 和 Wikimedia Commons 收集有授權的候選照片。`tools/sheets.py` 會把候選照片排成編號縮圖表，方便挑選。
+要找新圖時有兩個工具，候選圖都會先存進 `.cache/`：
+
+- `tools/search.py` 從 Know Your Meme、imgflip 和 Bored Panda 收集貓咪迷因的候選圖。
+- `tools/clips.py` 收集短影音迷因的畫面。每個迷因要去哪裡找寫在 `tools/targets.json`，來源有 Tenor 的影片（用 `ffmpeg` 抽出畫面）、Know Your Meme、YouTube 縮圖和 Bilibili 封面。
+
+`tools/sheets.py` 會把候選圖排成編號縮圖表，方便挑選。挑好之後寫進 `tools/picks.json`，再照上面的步驟重建。
 
 ## 圖片來源
 

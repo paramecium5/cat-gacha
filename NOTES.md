@@ -66,9 +66,9 @@ Reduced motion halves every duration. The UR ten-pull takes 23 s at full motion 
 Last run, on the interim 120-card set:
 
 - Unit tests 32 of 32 passed. Mutants 6 of 6 caught.
-- `tools/verify.py`: 71 checks passed, 0 failed, 0 console errors or warnings. New checks cover the tell color, the UR throne and epithet, no leftover temple look, no borrowed names, the credits page at 390 px, and reduced motion with no quake, flash or nova.
+- `tools/verify.py`: 73 checks passed, 0 failed, 0 console errors or warnings. New checks cover the tell color, the UR throne and epithet, no leftover temple look, no borrowed names, the credits page at 390 px, reduced motion with no quake, flash or nova, the giant eyes leaving under reduced motion, and no sparks firing behind the results after a skip.
 - UR ten-pull with seed 12: `shots/seq-000.png` to `shots/seq-092.png`, one frame per 250 ms over 23 s.
-- Real-time frame pacing during that pull in headless Chromium with CPU raster: p50 17 ms, p95 33 ms, max 67 to 83 ms over two runs.
+- Real-time frame pacing during that pull in headless Chromium with CPU raster, from `tools/pacing.py` over 5 runs: p50 17 ms, p95 17 ms, frames over 20 ms 4.2% (range 4.1 to 4.5). The display compositor drawing quads is the limit, and most slow frames left fall in the UR tell.
 - 200-card copy in a temporary folder, from one run: filters reach the next frame in 15 to 64 ms. A full scroll in 2.5 s had p95 17 ms and no frame over 50 ms.
 - Screenshots: `idle-1440.png`, `idle-390.png`, `results-1440.png`, `collection-1440.png`, `collection-390.png`, `detail-1440.png`, `detail-390.png`, `credits-1440.png`, `credits-390.png`, `reduced-motion-jackpot.png`, `reduced-motion-spotlight.png`, `collection-200-cards.png`, and the `seq-*.png` frames.
 

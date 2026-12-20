@@ -1,18 +1,22 @@
+"""Shared paths, polite cached HTTP and JSON helpers for the meme card tools.
+
+Every script takes OUT as an optional first argument. Without it, OUT is the
+parent of this tools/ folder, so the scripts keep working after a copy.
+Everything fetched lands in OUT/.cache/ and is treated as untrusted data.
+"""
 import hashlib
-import html
 import json
 import os
-import re
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
 
-UA = "cat-gacha-builder/0.1"
-OPENVERSE = "https://api.openverse.org/v1/images/"
-COMMONS = "https://commons.wikimedia.org/w/api.php"
+UA = "cat-gacha-builder/0.2"
+MIN_INTERVAL = 1.1  # seconds between requests to one host
 
 
 def out_dir() -> Path:
@@ -24,118 +28,174 @@ def out_dir() -> Path:
 OUT = out_dir()
 CACHE = OUT / ".cache"
 
+_host_locks: dict[str, threading.Lock] = {}
+_host_last: dict[str, float] = {}
+_host_slow: dict[str, float] = {}
+_locks_guard = threading.Lock()
 
-class Throttled(Exception):
+
+class NotFound(Exception):
     pass
-
-
-_last_call: dict[str, float] = {}
-MIN_INTERVAL = {"api.openverse.org": 1.5, "commons.wikimedia.org": 0.5}
 
 
 def write_atomic(path: Path, data: bytes) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + ".part")
+    tmp = path.with_name(path.name + f".{threading.get_ident()}.part")
     tmp.write_bytes(data)
     os.replace(tmp, path)
 
 
+def _host_lock(host: str) -> threading.Lock:
+    with _locks_guard:
+        return _host_locks.setdefault(host, threading.Lock())
+
+
 def http_get(url: str) -> bytes:
+    """GET with one request at a time per host, at least MIN_INTERVAL apart.
+
+    HTTP 429 doubles that host's interval and waits before retrying.
+    404 and 410 raise NotFound.
+    """
     host = urllib.parse.urlsplit(url).hostname or ""
-    wait = MIN_INTERVAL.get(host, 0.2) - (time.monotonic() - _last_call.get(host, 0.0))
-    if wait > 0:
-        time.sleep(wait)
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    for attempt in range(4):
-        try:
-            with urllib.request.urlopen(req, timeout=60) as resp:
-                data = resp.read()
-            _last_call[host] = time.monotonic()
-            return data
-        except urllib.error.HTTPError as e:
-            _last_call[host] = time.monotonic()
-            if e.code == 429:
-                wait = int(e.headers.get("retry-after") or 0) if str(e.headers.get("retry-after") or "").isdigit() else 0
-                if host == "api.openverse.org" or wait > 60:
-                    raise Throttled(f"{url} (retry after {wait}s)") from e
-                time.sleep(max(wait, 10 * (attempt + 1)))
-                continue
-            raise
-        except (urllib.error.URLError, TimeoutError):
-            time.sleep(3 * (attempt + 1))
+    with _host_lock(host):
+        for attempt in range(5):
+            gap = MIN_INTERVAL + _host_slow.get(host, 0.0)
+            wait = gap - (time.monotonic() - _host_last.get(host, 0.0))
+            if wait > 0:
+                time.sleep(wait)
+            try:
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    data = resp.read()
+                    if resp.headers.get("Content-Encoding") == "gzip" or data[:2] == b"\x1f\x8b":
+                        import gzip
+                        data = gzip.decompress(data)
+                _host_last[host] = time.monotonic()
+                return data
+            except urllib.error.HTTPError as e:
+                _host_last[host] = time.monotonic()
+                if e.code in (404, 410):
+                    raise NotFound(url) from e
+                if e.code == 429 or e.code >= 500:
+                    _host_slow[host] = min(30.0, max(2.0, _host_slow.get(host, 0.0) * 2))
+                    after = str(e.headers.get("retry-after") or "")
+                    time.sleep(int(after) if after.isdigit() and int(after) < 300 else 15 * (attempt + 1))
+                    continue
+                raise
+            except (urllib.error.URLError, TimeoutError, ConnectionError):
+                _host_last[host] = time.monotonic()
+                time.sleep(3 * (attempt + 1))
     raise RuntimeError(f"giving up on {url}")
-
-
-def build_url(base: str, params: dict) -> str:
-    return base + "?" + urllib.parse.urlencode(params, safe=",|:", quote_via=urllib.parse.quote)
-
-
-def api_json(base: str, params: dict) -> dict:
-    url = build_url(base, params)
-    host = urllib.parse.urlsplit(url).hostname
-    path = CACHE / "api" / host / (hashlib.sha1(url.encode()).hexdigest()[:20] + ".json")
-    if path.exists():
-        cached = json.loads(path.read_text())
-        if "error" not in cached:
-            return cached
-    for attempt in range(3):
-        data = http_get(url)
-        parsed = json.loads(data)
-        if "error" not in parsed:
-            write_atomic(path, data)
-            return parsed
-        time.sleep(5 * (attempt + 1))
-    raise RuntimeError(f"API error for {url}: {parsed['error']}")
-
-
-def download(url: str, path: Path) -> Path:
-    if not path.exists():
-        write_atomic(path, http_get(url))
-    return path
 
 
 def url_key(url: str) -> str:
     return hashlib.sha1(url.encode()).hexdigest()[:20]
 
 
-def strip_html(s: str) -> str:
-    s = re.sub(r"<[^>]+>", " ", s or "")
-    return re.sub(r"\s+", " ", html.unescape(s)).strip()
+def cache_path(kind: str, url: str, ext: str = "") -> Path:
+    host = urllib.parse.urlsplit(url).hostname or "nohost"
+    return CACHE / kind / host / (url_key(url) + ext)
 
 
-def clean_author(s: str) -> str:
-    m = re.match(r"No machine-readable author provided\.\s*(.+?) assumed", s)
-    if m:
-        return m.group(1)
-    s = re.sub(r"\(\s*(?:talk|contribs|category|email)\s*\)", "", s)
-    return re.sub(r"\s+", " ", s.lstrip("© ")).strip()
+MISSING = b"\x00missing\x00"
 
 
-_VERSIONS = {"1.0", "2.0", "2.5", "3.0", "4.0"}
-
-
-def parse_license(text: str):
-    t = (text or "").strip()
-    low = t.lower()
-    if re.fullmatch(r"cc0(?: 1\.0)?(?: universal)?", low) or low in {"cc-zero", "cc0 1.0 universal"}:
-        return "CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"
-    if low in {"public domain", "public domain mark", "public domain mark 1.0", "pdm", "pdm 1.0"}:
-        return "Public Domain Mark 1.0", "https://creativecommons.org/publicdomain/mark/1.0/"
-    m = re.fullmatch(r"cc[ -](by|by-sa)[ -](\d\.\d)(?:[ -]([a-z]{2}))?", low)
-    if not m or m.group(2) not in _VERSIONS:
+def fetch(url: str, kind: str) -> bytes | None:
+    """Cached GET. A 404 is cached too, as a marker, and returns None."""
+    path = cache_path(kind, url)
+    if path.exists():
+        data = path.read_bytes()
+        return None if data == MISSING else data
+    try:
+        data = http_get(url)
+    except NotFound:
+        data = MISSING
+    except urllib.error.HTTPError as e:
+        print(f"HTTP {e.code} for {url}, not cached")
         return None
-    kind, ver, port = m.groups()
-    label = f"CC {kind.upper()} {ver}" + (f" {port.upper()}" if port else "")
-    url = f"https://creativecommons.org/licenses/{kind}/{ver}/" + (f"{port}/" if port else "")
-    return label, url
+    write_atomic(path, data)
+    return None if data == MISSING else data
 
 
-_AUTHOR_NOISE = {"photographer", "photog", "unknown", "author", "the", "and", "or", "not", "provided"}
+def get_text(url: str) -> str | None:
+    data = fetch(url, "pages")
+    return data.decode("utf-8", "replace") if data is not None else None
 
 
-def author_key(author: str) -> frozenset:
-    name = re.split(r" from ", author or "", maxsplit=1)[0].lower()
-    return frozenset(w for w in re.findall(r"[^\W\d_]+", name) if w not in _AUTHOR_NOISE)
+def image_file(url: str) -> Path | None:
+    """Path of the cached original image, downloading it on first use."""
+    return cache_path("img", url) if fetch(url, "img") is not None else None
+
+
+def video_frame(url: str, t: float) -> Path | None:
+    """One frame of a cached video at `t` seconds, extracted with ffmpeg as PNG."""
+    import subprocess
+
+    out = CACHE / "frames" / f"{url_key(url)}-{t:.2f}.png"
+    if out.exists():
+        return out
+    video = image_file(url)
+    if video is None:
+        return None
+    out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out.with_name(out.stem + ".part.png")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.3f}", "-i", str(video), "-frames:v", "1", str(tmp)],
+                   check=True, stdin=subprocess.DEVNULL)
+    if not tmp.exists():  # t past the end: ffmpeg writes nothing
+        return None
+    os.replace(tmp, out)
+    return out
+
+
+def candidate_image(rec: dict, t: float | None = None) -> Path | None:
+    """Cached original for a candidate, trying its fallback URLs after a 404.
+
+    A video candidate gives the frame at `t` seconds, by default its middle.
+    """
+    if rec.get("video"):
+        return video_frame(rec["url"], rec.get("duration", 2) / 2 if t is None else t)
+    for url in [rec["url"], *rec.get("fallback", [])]:
+        path = image_file(url)
+        if path:
+            return path
+    return None
+
+
+def all_candidates() -> dict[str, dict]:
+    """key -> candidate, from the first set's search.py and round 2's clips.py."""
+    recs = load_json(CACHE / "candidates.json", []) + load_json(CACHE / "clips.json", [])
+    return {r["key"]: r for r in recs}
+
+
+def load_rgb(path: Path, frame: int | None = None, bg: str = "white"):
+    """Open a downloaded image as RGB.
+
+    Animated images use `frame`, or the middle frame by default, since a
+    GIF's first frame is often blank or before the joke. Transparency is
+    composited on `bg`.
+    """
+    import io
+
+    from PIL import Image, ImageCms, ImageOps
+
+    img = Image.open(path)
+    n = getattr(img, "n_frames", 1)
+    if n > 1:
+        img.seek(min(n - 1, n // 2 if frame is None else frame))
+    icc = img.info.get("icc_profile")
+    img = ImageOps.exif_transpose(img)
+    if img.mode in ("RGBA", "LA", "PA") or (img.mode == "P" and "transparency" in img.info):
+        img = img.convert("RGBA")
+        base = Image.new("RGB", img.size, bg)
+        base.paste(img, mask=img.getchannel("A"))
+        img = base
+    if icc and img.mode in ("RGB", "CMYK"):
+        try:
+            src = ImageCms.ImageCmsProfile(io.BytesIO(icc))
+            return ImageCms.profileToProfile(img, src, ImageCms.createProfile("sRGB"), outputMode="RGB")
+        except (ImageCms.PyCMSError, OSError):
+            pass
+    return img.convert("RGB")
 
 
 def load_json(path: Path, default=None):
@@ -144,30 +204,3 @@ def load_json(path: Path, default=None):
 
 def save_json(path: Path, obj) -> None:
     write_atomic(path, (json.dumps(obj, ensure_ascii=False, indent=1) + "\n").encode())
-
-
-STANDARD_WIDTHS = (1920, 1280, 960, 500)
-
-
-def full_url(rec: dict) -> str:
-    """Commons serves originals under a strict rate limit, so prefer its
-    standard thumbnail widths, which come from the CDN. Fall back to the
-    original only when no standard width keeps a long side of 720 px.
-    """
-    w, h = rec["w"], rec["h"]
-    if rec["provider"] != "commons" or "/330px-" not in rec["thumb"]:
-        return rec["url"]
-    for sw in STANDARD_WIDTHS:
-        long_side = max(sw, round(sw * h / w))
-        if sw <= w and 720 <= long_side <= 1700:
-            return rec["thumb"].replace("/330px-", f"/{sw}px-")
-    return rec["url"]
-
-
-def thumb_file(rec: dict) -> Path:
-    return download(rec["thumb"], CACHE / "thumbs" / (url_key(rec["thumb"]) + ".img"))
-
-
-def full_file(rec: dict) -> Path:
-    url = full_url(rec)
-    return download(url, CACHE / "full" / (url_key(url) + ".img"))

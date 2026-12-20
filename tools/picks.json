@@ -1,122 +1,1020 @@
 [
- {"id": "c001", "key": "wc:154307308", "rarity": "UR", "name": "不爽貓本尊", "caption": "笑？我這輩子沒笑過", "focus": "45% 35%"},
- {"id": "c002", "key": "wc:70484693", "rarity": "UR", "name": "太空小布", "caption": "舌頭收不回去，宇宙也救不了"},
- {"id": "c003", "key": "wc:19432913", "rarity": "UR", "name": "吐司貓", "caption": "我是吐司，請勿食用", "focus": "38% 40%"},
- {"id": "c004", "key": "wc:114599286", "rarity": "SSR", "name": "對天吶喊", "caption": "我的老天鵝啊啊啊啊", "focus": "40% 30%"},
- {"id": "c005", "key": "wc:45268032", "rarity": "SSR", "name": "無毛吶喊", "caption": "誰把我的毛拿走了！"},
- {"id": "c006", "key": "wc:160197932", "rarity": "UR", "name": "笑死白貓", "caption": "笑死，你再說一次"},
- {"id": "c007", "key": "wc:151135355", "rarity": "SSR", "name": "馬桶演說家", "caption": "這裡是我的舞台，閃開", "focus": "55% 35%"},
- {"id": "c008", "key": "wc:125544790", "rarity": "SR", "name": "暴怒灰貓", "caption": "再摸一下試試看"},
- {"id": "c009", "key": "wc:42361012", "rarity": "SR", "name": "笑到流淚", "caption": "老闆說今年沒有年終"},
- {"id": "c010", "key": "wc:11366185", "rarity": "SR", "name": "炸毛大王", "caption": "是在哈囉？？", "author": "Luis Miguel Bugallo Sánchez (Lmbuga); derivative work: Bff"},
- {"id": "c011", "key": "wc:134402306", "rarity": "SR", "name": "狂笑長毛", "caption": "哈哈哈哈你的薪水"},
- {"id": "c012", "key": "wc:82808950", "rarity": "R", "name": "吸血鬼伯爵", "caption": "今晚想喝點番茄汁"},
- {"id": "c013", "key": "ov:7054ac17-7aae-4ac2-896f-49b785f99323", "rarity": "R", "name": "窗邊嗆聲", "caption": "外面那隻鳥給我下來"},
- {"id": "c014", "key": "wc:40601581", "rarity": "N", "name": "不想看醫生", "caption": "我沒病！我要回家！"},
- {"id": "c015", "key": "wc:10876384", "rarity": "SSR", "name": "傻眼貓咪", "caption": "蛤？你剛剛說什麼", "author": "Tilman Piesk (Watchduck)"},
- {"id": "c016", "key": "wc:28402687", "rarity": "SR", "name": "橘貓驚呆", "caption": "我的罐罐被誰吃了"},
- {"id": "c017", "key": "wc:184341293", "rarity": "SR", "name": "蛤貓", "caption": "等等，你說要帶我去洗澡"},
- {"id": "c018", "key": "wc:26652264", "rarity": "R", "name": "嚇到吃手手", "caption": "剛剛那是黃瓜嗎"},
- {"id": "c019", "key": "wc:174392362", "rarity": "N", "name": "圓眼小虎", "caption": "我什麼都沒看到", "focus": "50% 30%"},
- {"id": "c020", "key": "wc:148387006", "rarity": "N", "name": "暹羅嚇一跳", "caption": "窩不知道，不是我推的", "focus": "50% 30%"},
- {"id": "c021", "key": "ov:946229cc-c504-4aa7-8500-2064c2e8eac0", "rarity": "SR", "name": "厭世波斯", "caption": "人生好難，貓生更難"},
- {"id": "c022", "key": "wc:29093638", "rarity": "SR", "name": "銀色怒視", "caption": "已讀不回是我的權利"},
- {"id": "c023", "key": "wc:170572844", "rarity": "R", "name": "殺氣虎斑", "caption": "你再靠近一步試試"},
- {"id": "c024", "key": "wc:64174774", "rarity": "R", "name": "大眼三花", "caption": "我很冷靜，我非常冷靜"},
- {"id": "c025", "key": "wc:197902054", "rarity": "R", "name": "白眼暹羅", "caption": "又來了，又要拍照"},
- {"id": "c026", "key": "wc:144326209", "rarity": "R", "name": "橘貓老闆", "caption": "這個提案，我不行", "focus": "50% 30%"},
- {"id": "c027", "key": "wc:156554757", "rarity": "N", "name": "斜眼三花", "caption": "喔，是喔，好喔"},
- {"id": "c028", "key": "wc:133212769", "rarity": "N", "name": "黑豆眼", "caption": "我只是一顆湯圓"},
- {"id": "c029", "key": "wc:36090143", "rarity": "N", "name": "拖把臉", "caption": "我今天沒有梳頭"},
- {"id": "c030", "key": "wc:162825522", "rarity": "N", "name": "不屑一顧", "caption": "你也配跟我說話"},
- {"id": "c031", "key": "wc:40600977", "rarity": "N", "name": "證件照", "caption": "身分證照片就這張"},
- {"id": "c032", "key": "wc:45266940", "rarity": "N", "name": "假笑灰貓", "caption": "我很好，我真的很好"},
- {"id": "c033", "key": "wc:41780087", "rarity": "SR", "name": "暹羅吐舌", "caption": "舌頭忘記收了，不要管"},
- {"id": "c034", "key": "wc:71092866", "rarity": "R", "name": "舔嘴大眼", "caption": "剛剛那個罐罐超好吃"},
- {"id": "c035", "key": "wc:77226167", "rarity": "R", "name": "小貓大舌", "caption": "我的舌頭比我還大"},
- {"id": "c036", "key": "wc:107361410", "rarity": "N", "name": "舔鼻黑貓", "caption": "鼻子癢，等我一下"},
- {"id": "c037", "key": "wc:114370128", "rarity": "N", "name": "吐舌賓士", "caption": "略略略～抓不到"},
- {"id": "c038", "key": "wc:6645130", "rarity": "N", "name": "爽到吐舌", "caption": "按摩師傅再大力點"},
- {"id": "c039", "key": "wc:56596931", "rarity": "N", "name": "偷吃餅乾", "caption": "這不是我吃的"},
- {"id": "c040", "key": "wc:203683269", "rarity": "SR", "name": "睜眼哈欠", "caption": "我在打哈欠但我在看你"},
- {"id": "c041", "key": "wc:1239793", "rarity": "R", "name": "認真哈欠", "caption": "哈～這週好漫長"},
- {"id": "c042", "key": "wc:40589121", "rarity": "R", "name": "派對結束", "caption": "派對結束，誰來收拾", "focus": "60% 30%"},
- {"id": "c043", "key": "wc:3718251", "rarity": "N", "name": "深淵巨口", "caption": "歡迎來到我的嘴巴"},
- {"id": "c044", "key": "wc:204664521", "rarity": "N", "name": "假老虎", "caption": "我是老虎，怕了吧"},
- {"id": "c045", "key": "wc:177490321", "rarity": "N", "name": "抱烏龜哈欠", "caption": "早安，可以再睡五分鐘"},
- {"id": "c046", "key": "wc:24403863", "rarity": "R", "name": "灰波斯怒", "caption": "誰說我胖，站出來", "focus": "50% 30%"},
- {"id": "c047", "key": "wc:53416954", "rarity": "R", "name": "金色扁臉", "caption": "我的鼻子去哪了"},
- {"id": "c048", "key": "wc:44657818", "rarity": "N", "name": "碗公貓", "caption": "這個碗是我的床"},
- {"id": "c049", "key": "wc:53416868", "rarity": "N", "name": "扁臉厭世", "caption": "又是不想起床的一天"},
- {"id": "c050", "key": "wc:95212810", "rarity": "N", "name": "扁臉午睡", "caption": "午休時間，誰都別吵"},
- {"id": "c051", "key": "wc:153647631", "rarity": "SSR", "name": "亮片天使", "caption": "我是天使，請叫我小天", "focus": "50% 20%"},
- {"id": "c052", "key": "wc:85682175", "rarity": "SR", "name": "歪頭外星人", "caption": "地球人，帶我去見你們老大"},
- {"id": "c053", "key": "wc:93250085", "rarity": "SR", "name": "浴缸二人組", "caption": "水呢？說好的泡澡呢"},
- {"id": "c054", "key": "wc:148816085", "rarity": "R", "name": "草帽阿伯", "caption": "今年的高麗菜大豐收"},
- {"id": "c055", "key": "wc:93250005", "rarity": "N", "name": "泡澡完畢", "caption": "泡完澡，人生好空虛"},
- {"id": "c056", "key": "wc:137214586", "rarity": "N", "name": "大眼無毛", "caption": "可以給我一件外套嗎"},
- {"id": "c057", "key": "wc:200138872", "rarity": "N", "name": "電競無毛", "caption": "再一場就睡，真的"},
- {"id": "c058", "key": "wc:130540175", "rarity": "SR", "name": "鬥雞眼", "caption": "我在看你，兩個你"},
- {"id": "c059", "key": "wc:1842276", "rarity": "N", "name": "暹羅對眼", "caption": "眼睛自己會打架"},
- {"id": "c060", "key": "wc:138899798", "rarity": "SSR", "name": "中年大叔", "caption": "肚子是福氣，不是胖", "focus": "50% 30%"},
- {"id": "c061", "key": "wc:18281378", "rarity": "SR", "name": "大餅臉", "caption": "這張臉，剛剛好一個鏡頭"},
- {"id": "c062", "key": "wc:198995041", "rarity": "SR", "name": "巨型毛球", "caption": "我不是胖，是毛多"},
- {"id": "c063", "key": "wc:3407234", "rarity": "R", "name": "兔貓同款", "caption": "我們是雙胞胎，不像嗎"},
- {"id": "c064", "key": "wc:17279985", "rarity": "R", "name": "雪中黑貓", "caption": "誰在我頭上撒糖粉", "focus": "40% 50%"},
- {"id": "c065", "key": "wc:1382653", "rarity": "R", "name": "報時貓", "caption": "現在時間：吃飯時間", "focus": "50% 15%"},
- {"id": "c066", "key": "wc:24651185", "rarity": "N", "name": "引擎蓋守衛", "caption": "這台車我先坐了", "focus": "52% 35%"},
- {"id": "c067", "key": "wc:8043821", "rarity": "N", "name": "豬隊友", "caption": "我旁邊那隻比較胖", "focus": "45% 70%"},
- {"id": "c068", "key": "wc:34897143", "rarity": "N", "name": "坐扁水果", "caption": "香蕉？什麼香蕉"},
- {"id": "c069", "key": "wc:22520040", "rarity": "N", "name": "白麻糬", "caption": "請勿戳，會爆餡"},
- {"id": "c070", "key": "wc:135948858", "rarity": "SSR", "name": "長貓", "caption": "貓是液體，也是麵條"},
- {"id": "c071", "key": "wc:40420280", "rarity": "SR", "name": "萬歲貓", "caption": "萬歲！今天放假！"},
- {"id": "c072", "key": "wc:11801484", "rarity": "R", "name": "雙胞胎翻肚", "caption": "我們一起放棄了"},
- {"id": "c073", "key": "wc:41147828", "rarity": "R", "name": "倒立扁臉", "caption": "我是一顆會呼吸的饅頭"},
- {"id": "c074", "key": "wc:24523348", "rarity": "R", "name": "倒臉貓", "caption": "我的臉在下巴上面"},
- {"id": "c075", "key": "wc:108125417", "rarity": "R", "name": "倒頭大眼", "caption": "你為什麼倒過來了"},
- {"id": "c076", "key": "wc:169420038", "rarity": "N", "name": "躺平看山", "caption": "風景好美，我先躺平", "focus": "60% 75%"},
- {"id": "c077", "key": "wc:47401620", "rarity": "N", "name": "融化中", "caption": "太熱了，我要融化了"},
- {"id": "c078", "key": "wc:155321469", "rarity": "SSR", "name": "頭卡住了", "caption": "前面是什麼？我看不到"},
- {"id": "c079", "key": "wc:111545475", "rarity": "SSR", "name": "投遞口", "caption": "您的貓咪已送達"},
- {"id": "c080", "key": "wc:87166086", "rarity": "R", "name": "完美收納", "caption": "剛剛好，一公分都不差"},
- {"id": "c081", "key": "wc:157561075", "rarity": "R", "name": "購物袋貓", "caption": "這袋多少錢？不賣"},
- {"id": "c082", "key": "wc:78616065", "rarity": "R", "name": "太空背包", "caption": "艦長，準備出發", "focus": "45% 50%"},
- {"id": "c083", "key": "wc:67087635", "rarity": "N", "name": "相機貓", "caption": "笑一個，我要拍了"},
- {"id": "c084", "key": "wc:116055594", "rarity": "N", "name": "雙貓屁股", "caption": "我們在開會，請稍候"},
- {"id": "c085", "key": "wc:1432681", "rarity": "N", "name": "水槽偷看", "caption": "你洗你的，我看我的", "focus": "65% 55%"},
- {"id": "c086", "key": "wc:24815492", "rarity": "N", "name": "孵蛋中", "caption": "這些都是我的小孩", "focus": "70% 25%"},
- {"id": "c087", "key": "wc:24831505", "rarity": "N", "name": "垃圾桶住戶", "caption": "我住這，不用倒"},
- {"id": "c088", "key": "wc:32710164", "rarity": "N", "name": "火鍋料", "caption": "今晚吃火鍋？母湯"},
- {"id": "c089", "key": "wc:62820894", "rarity": "SSR", "name": "被鯊魚吃", "caption": "救命，我被鯊魚吃了", "focus": "50% 60%"},
- {"id": "c090", "key": "wc:104981045", "rarity": "SSR", "name": "董事長", "caption": "這個月的KPI呢", "focus": "50% 30%"},
- {"id": "c091", "key": "wc:117893363", "rarity": "SR", "name": "紅髮歌后", "caption": "下一首，我的成名曲"},
- {"id": "c092", "key": "wc:69499419", "rarity": "SR", "name": "西瓜頭", "caption": "夏天到了，西瓜一顆", "focus": "50% 30%"},
- {"id": "c093", "key": "wc:158310306", "rarity": "SR", "name": "獅子王", "caption": "從今天起，我是萬獸之王"},
- {"id": "c094", "key": "wc:3597770", "rarity": "R", "name": "頭頂鴨鴨", "caption": "鴨鴨是我的帽子"},
- {"id": "c095", "key": "wc:95606029", "rarity": "R", "name": "圓框墨鏡", "caption": "太陽太大，我先戴"},
- {"id": "c096", "key": "wc:99198549", "rarity": "R", "name": "頭巾阿伯", "caption": "少年仔，來泡茶", "focus": "50% 25%"},
- {"id": "c097", "key": "wc:126954984", "rarity": "R", "name": "不爽超人", "caption": "我不想拯救世界"},
- {"id": "c098", "key": "wc:96862903", "rarity": "R", "name": "生日快樂嗎", "caption": "又老了一歲，開心嗎", "focus": "50% 30%"},
- {"id": "c099", "key": "wc:117893349", "rarity": "N", "name": "蜜蜂貓", "caption": "嗡嗡嗡，我不會叮人"},
- {"id": "c100", "key": "wc:151236630", "rarity": "N", "name": "牛仔貓", "caption": "這個小鎮不夠我們兩個", "focus": "50% 30%"},
- {"id": "c101", "key": "wc:156707608", "rarity": "SR", "name": "百年生日會", "caption": "百年前我就在吃蛋糕了", "focus": "65% 30%"},
- {"id": "c102", "key": "wc:67991912", "rarity": "R", "name": "小貓婚禮", "caption": "說好的喜餅呢？"},
- {"id": "c103", "key": "wc:67992165", "rarity": "N", "name": "單槓兄弟", "caption": "撐住！體育老師在看"},
- {"id": "c104", "key": "wc:160465506", "rarity": "N", "name": "小提琴手", "caption": "這首曲子叫〈肚子餓〉"},
- {"id": "c105", "key": "wc:2330381", "rarity": "SR", "name": "加班睡著", "caption": "加班到睡著，想下班", "focus": "40% 45%"},
- {"id": "c106", "key": "wc:116828213", "rarity": "R", "name": "看雜誌", "caption": "星座說我今天會被摸", "focus": "60% 60%"},
- {"id": "c107", "key": "wc:186688335", "rarity": "N", "name": "鋼琴家", "caption": "我只會彈一個音"},
- {"id": "c108", "key": "wc:82788680", "rarity": "N", "name": "實習生", "caption": "這個Excel怎麼用", "focus": "65% 45%"},
- {"id": "c109", "key": "wc:96075023", "rarity": "N", "name": "沙發馬鈴薯", "caption": "遙控器給我，我要轉台"},
- {"id": "c110", "key": "wc:129829844", "rarity": "SSR", "name": "翹腳大爺", "caption": "給我一杯珍奶，半糖", "focus": "50% 30%"},
- {"id": "c111", "key": "wc:69499418", "rarity": "SR", "name": "飛天虎斑", "caption": "我會飛，只是不太會降落", "focus": "80% 40%"},
- {"id": "c112", "key": "wc:162795309", "rarity": "R", "name": "肉球貼窗", "caption": "開門！我知道你在家"},
- {"id": "c113", "key": "wc:121424499", "rarity": "R", "name": "坐姿怪怪", "caption": "這樣坐比較舒服啦", "focus": "50% 25%"},
- {"id": "c114", "key": "wc:196866849", "rarity": "N", "name": "外八走路", "caption": "我走路就是這麼帥"},
- {"id": "c115", "key": "wc:135060435", "rarity": "N", "name": "沙灘大字", "caption": "這片沙灘我包了"},
- {"id": "c116", "key": "wc:132051786", "rarity": "N", "name": "站起來了", "caption": "我站起來了！快拍！", "focus": "50% 25%"},
- {"id": "c117", "key": "wc:11255434", "rarity": "R", "name": "衛生紙大盜", "caption": "最後一捲是我的", "focus": "60% 60%", "author": "Dan4th; cropped and brightened by Melchoir"},
- {"id": "c118", "key": "wc:173633422", "rarity": "N", "name": "傳送門", "caption": "我剛從另一個世界回來", "focus": "75% 40%"},
- {"id": "c119", "key": "wc:4009946", "rarity": "N", "name": "馬桶水好喝", "caption": "這裡的水比較甜", "focus": "40% 55%"},
- {"id": "c120", "key": "wc:104812954", "rarity": "N", "name": "濕貓專區", "caption": "這裡沒有貓，只有罐頭", "focus": "45% 30%"}
+ {
+  "id": "m001",
+  "key": "tn:18016892455935037863",
+  "rarity": "UR",
+  "name": "Happy貓",
+  "caption": "Happy Happy Happy～",
+  "t": 0.2,
+  "title": "Happy Happy Happy Cat",
+  "author": "1Nssu",
+  "focus": "50% 40%"
+ },
+ {
+  "id": "m002",
+  "key": "tn:16356109562866700958",
+  "rarity": "UR",
+  "name": "chipi貓",
+  "caption": "chipi chipi dubi dubi～",
+  "t": 3.28,
+  "title": "Chipi Chipi Chapa Chapa Cat",
+  "author": "mugimeshi323"
+ },
+ {
+  "id": "m003",
+  "key": "kym:huh-cat:2681863",
+  "focus": "50% 25%",
+  "rarity": "UR",
+  "name": "蛤貓",
+  "caption": "Huh？你剛剛說什麼？",
+  "title": "Huh Cat",
+  "author": "benchonkycat"
+ },
+ {
+  "id": "m004",
+  "key": "tn:6243170817770634506",
+  "rarity": "UR",
+  "name": "啵啵貓",
+  "caption": "啵！啵！啵！嘴巴停不下來",
+  "t": 0.05,
+  "title": "Pop Cat",
+  "author": "XavierBFB"
+ },
+ {
+  "id": "m005",
+  "key": "kym:maxwell-the-cat-spinning-cat:icon",
+  "drawing": true,
+  "rarity": "UR",
+  "name": "臭貓",
+  "caption": "我不會說話，但我會轉圈圈",
+  "title": "Maxwell the Cat",
+  "author": "Voidhawk42"
+ },
+ {
+  "id": "m006",
+  "key": "kym:oo-ee-a-e-a-cat-remixes:2606605",
+  "rarity": "SSR",
+  "name": "OIIA貓",
+  "caption": "歐咿啊歐咿啊，轉起來～",
+  "title": "OIIA Cat",
+  "author": "oiiacat_ethel"
+ },
+ {
+  "id": "m007",
+  "key": "tn:400571990859903070",
+  "rarity": "SSR",
+  "name": "香蕉貓",
+  "caption": "香蕉裝穿好了，眼淚也是",
+  "title": "Sad Banana Cat"
+ },
+ {
+  "id": "m008",
+  "key": "tn:9943353718947875237",
+  "rarity": "SR",
+  "name": "蘋果貓",
+  "caption": "一天一蘋果，眼淚遠離我？",
+  "title": "Apple Cat"
+ },
+ {
+  "id": "m009",
+  "key": "kym:catjam-vibing-cat:icon",
+  "rarity": "SR",
+  "name": "搖頭貓",
+  "caption": "這首可以，頭停不下來",
+  "title": "CatJAM / Vibing Cat",
+  "author": "micklagi"
+ },
+ {
+  "id": "m010",
+  "key": "tn:14761002935496933972",
+  "rarity": "SR",
+  "name": "打碟貓",
+  "caption": "動次動次，DJ喵上線",
+  "t": 1.35,
+  "title": "DJ Cat",
+  "author": "lilou_ma_vie6"
+ },
+ {
+  "id": "m011",
+  "key": "bili:BV1UW421F7eT",
+  "rarity": "SR",
+  "name": "跳舞胖虎",
+  "caption": "Hey hey you you，跳就對了",
+  "title": "Dancing Cat (Girlfriend)",
+  "author": "瘦巴巴的胖虎"
+ },
+ {
+  "id": "m012",
+  "key": "tn:1610673360562072608",
+  "rarity": "R",
+  "name": "跳舞奶牛貓",
+  "caption": "AI教我跳的，帥吧",
+  "t": 4.38,
+  "title": "Dancing Tuxedo Cat (AI)",
+  "author": "奶糖味小嘎酱",
+  "drawing": true
+ },
+ {
+  "id": "m013",
+  "key": "tn:15986253396769298396",
+  "rarity": "R",
+  "name": "麥克風貓",
+  "caption": "喵～這首歌送給罐罐",
+  "t": 0.27,
+  "title": "Cat with Microphone"
+ },
+ {
+  "id": "m014",
+  "key": "kym:thurston-waffles:1614285",
+  "rarity": "SR",
+  "name": "長嘯迷因貓",
+  "caption": "喵嗚嗚嗚嗚嗚——！",
+  "title": "Thurston Waffles",
+  "author": "Thurston Waffles"
+ },
+ {
+  "id": "m015",
+  "key": "kym:kitty-cat-dance:icon",
+  "rarity": "N",
+  "name": "跳舞貓",
+  "caption": "我是一隻貓，我跳舞跳舞"
+ },
+ {
+  "id": "m016",
+  "key": "kym:bongo-cat:icon",
+  "drawing": true,
+  "rarity": "R",
+  "name": "敲鼓貓",
+  "caption": "咚咚咚，節奏我負責"
+ },
+ {
+  "id": "m017",
+  "key": "if:1ikjb6",
+  "title": "Keyboard Cat",
+  "rarity": "SR",
+  "name": "鍵盤貓",
+  "caption": "下一位，請彈他下台"
+ },
+ {
+  "id": "m018",
+  "key": "kym:nyan-cat:icon",
+  "drawing": true,
+  "rarity": "SR",
+  "name": "彩虹貓",
+  "caption": "喵喵喵喵喵喵喵喵～"
+ },
+ {
+  "id": "m019",
+  "key": "tn:5105283734783334222",
+  "rarity": "SSR",
+  "name": "尖叫小貓",
+  "caption": "啊啊啊——抱頭崩潰中",
+  "t": 2.68,
+  "title": "Screaming Kitten",
+  "author": "椒盐茉莉"
+ },
+ {
+  "id": "m020",
+  "key": "kym:screaming-cat:icon",
+  "rarity": "R",
+  "name": "yamero貓",
+  "caption": "やめろ！不要抱我！",
+  "title": "Yamero Cat (Crying Screaming Cat)"
+ },
+ {
+  "id": "m021",
+  "key": "bili:BV1sW4y197cE",
+  "rarity": "SSR",
+  "name": "被罵悲傷貓",
+  "caption": "我沒被罵，我只是餓了",
+  "title": "Sad Cat (Guangdang)",
+  "author": "吟游诗人咣当"
+ },
+ {
+  "id": "m022",
+  "key": "kym:crying-cat:icon",
+  "rarity": "SSR",
+  "name": "馬鈴薯哭貓",
+  "caption": "沒事，只是眼睛在下雨"
+ },
+ {
+  "id": "m023",
+  "key": "kym:thumbs-up-crying-cat:icon",
+  "focus": "68% 50%",
+  "rarity": "SR",
+  "name": "含淚按讚",
+  "caption": "好喔…很棒喔…（哭）"
+ },
+ {
+  "id": "m024",
+  "key": "if:8woom5",
+  "rarity": "N",
+  "name": "感動哭",
+  "caption": "你給我罐罐，我好感動"
+ },
+ {
+  "id": "m025",
+  "key": "if:37a3vk",
+  "rarity": "N",
+  "name": "餐桌哭",
+  "caption": "等不到開飯，好想哭"
+ },
+ {
+  "id": "m026",
+  "key": "if:3wa67h",
+  "focus": "50% 40%",
+  "rarity": "N",
+  "name": "慶生貓",
+  "caption": "生日快樂…給我自己"
+ },
+ {
+  "id": "m027",
+  "key": "if:69k2v",
+  "rarity": "N",
+  "name": "委屈貓",
+  "caption": "你都不陪我玩"
+ },
+ {
+  "id": "m028",
+  "key": "kym:wawa-cat-oh-the-misery-cat:2378224",
+  "focus": "50% 35%",
+  "rarity": "R",
+  "name": "哇哇貓",
+  "caption": "哇哇，生活好苦喔"
+ },
+ {
+  "id": "m029",
+  "key": "kym:cat-crying-into-microphone:icon",
+  "rarity": "N",
+  "name": "哭唱貓",
+  "caption": "這首歌…獻給我的前任"
+ },
+ {
+  "id": "m030",
+  "key": "tn:11388285539348222113",
+  "rarity": "SR",
+  "name": "大笑貓",
+  "caption": "哇加加加～笑到模糊",
+  "t": 1.44,
+  "title": "Wajaja Cat"
+ },
+ {
+  "id": "m031",
+  "key": "if:5qke6k",
+  "rarity": "R",
+  "name": "嘿嘿貓",
+  "caption": "嘿嘿，我幹了壞事"
+ },
+ {
+  "id": "m032",
+  "key": "if:amuvy",
+  "rarity": "R",
+  "name": "假笑貓",
+  "caption": "我很好，我真的很好"
+ },
+ {
+  "id": "m033",
+  "key": "kym:polite-cat:icon",
+  "rarity": "SSR",
+  "name": "有禮貌貓",
+  "caption": "我很有禮貌，你呢？",
+  "title": "Polite Cat",
+  "author": "enpu"
+ },
+ {
+  "id": "m034",
+  "key": "kym:smug-cat:1088675",
+  "focus": "50% 30%",
+  "crop": [
+   0,
+   0,
+   1,
+   0.9
+  ],
+  "rarity": "SR",
+  "name": "得意貓",
+  "caption": "我的壽司，你吃不起"
+ },
+ {
+  "id": "m035",
+  "key": "if:5ltiyp",
+  "rarity": "SR",
+  "name": "紅溫貓",
+  "caption": "盯——我沒生氣，只是紅溫",
+  "title": "Staring Cat (Stewly)",
+  "author": "stewlyblume"
+ },
+ {
+  "id": "m036",
+  "key": "if:84qza4",
+  "rarity": "SR",
+  "name": "盯盯貓",
+  "caption": "Uni uni～盯著你看",
+  "title": "Uni Uni Stare"
+ },
+ {
+  "id": "m037",
+  "key": "if:8d84wa",
+  "rarity": "R",
+  "name": "同一ID貓",
+  "caption": "每個遊戲都用這個ID",
+  "title": "Zazu Cat",
+  "author": "zazubabyman"
+ },
+ {
+  "id": "m038",
+  "key": "if:6x0dwj",
+  "title": "Starecat",
+  "rarity": "N",
+  "name": "瞪眼貓",
+  "caption": "……（持續瞪著你）"
+ },
+ {
+  "id": "m039",
+  "key": "if:7hyh5e",
+  "crop": [
+   0,
+   0.34,
+   1,
+   1
+  ],
+  "rarity": "R",
+  "name": "偷看貓",
+  "caption": "裡面有什麼好吃的？"
+ },
+ {
+  "id": "m040",
+  "key": "if:4pfhbi",
+  "rarity": "N",
+  "name": "求回應貓",
+  "caption": "我都給你看了，你回啊"
+ },
+ {
+  "id": "m041",
+  "key": "kym:rigby-the-cat:icon",
+  "rarity": "R",
+  "name": "瑞格比",
+  "caption": "（吐舌）有事嗎？"
+ },
+ {
+  "id": "m042",
+  "key": "tn:14787572273979504208",
+  "rarity": "R",
+  "name": "翻白眼吐舌貓",
+  "caption": "嘿嘿嘿～舌頭收不回來",
+  "t": 1.5,
+  "title": "Eye Roll Tongue Cat"
+ },
+ {
+  "id": "m043",
+  "key": "if:4yi479",
+  "rarity": "N",
+  "name": "當機貓",
+  "caption": "腦袋當機，舌頭外露"
+ },
+ {
+  "id": "m044",
+  "key": "if:ezkn",
+  "rarity": "N",
+  "name": "瞪大眼",
+  "caption": "欸不是，你認真？"
+ },
+ {
+  "id": "m045",
+  "key": "kym:omg-cat:icon",
+  "rarity": "R",
+  "name": "我的天貓",
+  "caption": "我的老天鵝啊！"
+ },
+ {
+  "id": "m046",
+  "key": "if:9ebdz",
+  "rarity": "N",
+  "name": "驚訝貓",
+  "caption": "真的假的？"
+ },
+ {
+  "id": "m047",
+  "key": "if:7e296s",
+  "rarity": "N",
+  "name": "驚呆貓",
+  "caption": "什麼？！你養了狗？"
+ },
+ {
+  "id": "m048",
+  "key": "if:2hgfw",
+  "rarity": "N",
+  "name": "嚇到貓",
+  "caption": "嚇到吃手手"
+ },
+ {
+  "id": "m049",
+  "key": "if:1opzcr",
+  "rarity": "N",
+  "name": "落湯貓",
+  "caption": "誰叫我洗澡的？"
+ },
+ {
+  "id": "m050",
+  "key": "if:f0lon",
+  "rarity": "R",
+  "name": "喘喘貓",
+  "caption": "（呼吸逐漸急促）"
+ },
+ {
+  "id": "m051",
+  "key": "kym:coughing-cat:icon",
+  "rarity": "R",
+  "name": "咳咳貓",
+  "caption": "咳咳，我沒事，咳"
+ },
+ {
+  "id": "m052",
+  "key": "tn:5488810225997312326",
+  "rarity": "SR",
+  "name": "嘔吐貓",
+  "caption": "嘔——禮拜一的味道",
+  "t": 0.56,
+  "title": "Vomit Cat (Belyash)"
+ },
+ {
+  "id": "m053",
+  "key": "if:36qm3b",
+  "rarity": "N",
+  "name": "哈氣貓",
+  "caption": "哈～！離我遠一點！"
+ },
+ {
+  "id": "m054",
+  "key": "kym:grumpy-cat:406325",
+  "focus": "50% 30%",
+  "rarity": "SSR",
+  "name": "不爽貓",
+  "caption": "開心？那是什麼，能吃嗎"
+ },
+ {
+  "id": "m055",
+  "key": "if:d129v",
+  "rarity": "N",
+  "name": "暴躁加菲",
+  "caption": "今天也是想咬人的一天"
+ },
+ {
+  "id": "m056",
+  "key": "if:3nd78",
+  "title": "Serious Cat",
+  "rarity": "R",
+  "name": "嚴肅貓",
+  "caption": "我很認真，你笑什麼"
+ },
+ {
+  "id": "m057",
+  "key": "kym:cursed-cat:1471100",
+  "rarity": "SR",
+  "name": "氣到咪咪帽帽",
+  "caption": "背都拱起來了，別惹我",
+  "title": "Cursed Cat"
+ },
+ {
+  "id": "m058",
+  "key": "kym:loading-cat:1668801",
+  "rarity": "SR",
+  "name": "讀取中貓",
+  "caption": "腦袋讀取中，請稍候"
+ },
+ {
+  "id": "m059",
+  "key": "kym:cat-thinking:icon",
+  "focus": "25% 40%",
+  "rarity": "N",
+  "name": "沉思貓",
+  "caption": "晚餐吃什麼，好難喔"
+ },
+ {
+  "id": "m060",
+  "key": "tn:17455274984507451563",
+  "rarity": "SSR",
+  "name": "優雅貓",
+  "caption": "優雅，永不過時",
+  "t": 1.29,
+  "title": "Zoning Out Cat",
+  "author": "imachu63"
+ },
+ {
+  "id": "m061",
+  "key": "tn:523236344074681984",
+  "rarity": "SSR",
+  "name": "淋濕貓",
+  "caption": "濕答答…我的帥氣呢",
+  "t": 1.5,
+  "title": "Cat Wet (Googas)",
+  "author": "wat.ki0"
+ },
+ {
+  "id": "m062",
+  "key": "tn:13921354793982557222",
+  "rarity": "SSR",
+  "name": "開車貓",
+  "caption": "繫好安全帶，喵要上路了",
+  "t": 0.3,
+  "title": "Driving Cat (Louie)",
+  "author": "culpepurrr"
+ },
+ {
+  "id": "m063",
+  "key": "bili:BV1Zg4y197YB",
+  "rarity": "R",
+  "name": "睡覺貓",
+  "caption": "坐著也能睡，這是天賦",
+  "title": "Sleepy Cat (Qiqi)",
+  "author": "山山牌猫咖"
+ },
+ {
+  "id": "m064",
+  "key": "tn:798378982357084986",
+  "rarity": "SR",
+  "name": "吃東西貓",
+  "caption": "喀滋喀滋，ASMR時間",
+  "t": 1.12,
+  "title": "Crunchy Cat Luna",
+  "author": "monkeycatluna"
+ },
+ {
+  "id": "m065",
+  "key": "tn:7339469281817108398",
+  "rarity": "R",
+  "name": "吃薯片貓",
+  "caption": "洋芋片的聲音最療癒",
+  "title": "Cat Eating Chips",
+  "author": "ganymedeshouse"
+ },
+ {
+  "id": "m066",
+  "key": "tn:4078529763333799268",
+  "rarity": "R",
+  "name": "吃玉米貓",
+  "caption": "一排一排啃，很有規矩",
+  "t": 0.59,
+  "title": "Cat Eating Corn"
+ },
+ {
+  "id": "m067",
+  "key": "tn:13484529227984596079",
+  "rarity": "R",
+  "name": "敲碗貓",
+  "caption": "敲敲敲，飯呢？飯呢？",
+  "t": 0.75,
+  "title": "Cat Banging Bowl",
+  "author": "kotpersik27"
+ },
+ {
+  "id": "m068",
+  "key": "tn:4530324481457379247",
+  "rarity": "SSR",
+  "name": "新鮮哥",
+  "caption": "看什麼看，沒看過帥哥？",
+  "t": 1.79,
+  "title": "Mr. Fresh"
+ },
+ {
+  "id": "m069",
+  "key": "tn:2931901768697691084",
+  "rarity": "SR",
+  "name": "矇逼哥",
+  "caption": "蛤？現在是什麼情況？",
+  "t": 2.62,
+  "title": "Confused Cat (Mengbi)"
+ },
+ {
+  "id": "m070",
+  "key": "bili:BV1Gw411F7Hb",
+  "rarity": "R",
+  "name": "客服貓",
+  "caption": "您好，有什麼能幫您的喵",
+  "title": "Customer Service Cat",
+  "author": "牛奶是只客服猫"
+ },
+ {
+  "id": "m071",
+  "key": "yt:IdA_fLC7WIQ",
+  "rarity": "R",
+  "name": "修指甲貓",
+  "caption": "等一下，我先把指甲修好",
+  "title": "Black Cat Filing Nails (Cravendale)",
+  "crop": [
+   0.18,
+   0,
+   0.68,
+   1
+  ]
+ },
+ {
+  "id": "m072",
+  "key": "tn:15988353544073598272",
+  "rarity": "N",
+  "name": "洗衣貓",
+  "caption": "搓搓搓，今天的衣服我包了",
+  "t": 0.69,
+  "title": "Cat Washing Clothes"
+ },
+ {
+  "id": "m073",
+  "key": "tn:18178116298175062100",
+  "rarity": "R",
+  "name": "背包小貓",
+  "caption": "出門要帶我，說好的",
+  "t": 1.47,
+  "title": "Backpack Kitten"
+ },
+ {
+  "id": "m074",
+  "key": "yt:z9lat2nrabU",
+  "rarity": "R",
+  "name": "按鈕爆炸貓",
+  "caption": "按下去就對了，後果再說",
+  "title": "Cat Pressing Button",
+  "crop": [
+   0.015,
+   0.025,
+   0.985,
+   0.975
+  ]
+ },
+ {
+  "id": "m075",
+  "key": "tn:2841814509899683930",
+  "rarity": "R",
+  "name": "大局逆轉貓",
+  "caption": "將大局逆轉吧！",
+  "t": 0.24,
+  "title": "Turn the Tables Cat"
+ },
+ {
+  "id": "m076",
+  "key": "tn:15982960652768312880",
+  "rarity": "SR",
+  "name": "nono貓",
+  "caption": "No no no no no～",
+  "t": 0.06,
+  "title": "No No Cat (Marquis)",
+  "author": "MrDron059"
+ },
+ {
+  "id": "m077",
+  "key": "yt:PM5BCjNswd0",
+  "rarity": "R",
+  "name": "no貓",
+  "caption": "No.（就是不要）",
+  "title": "Cat Saying No (Tigger)",
+  "author": "mackigger"
+ },
+ {
+  "id": "m078",
+  "key": "tn:432047568239470817",
+  "rarity": "R",
+  "name": "mur貓",
+  "caption": "奇怪的知識增加了",
+  "t": 0.34,
+  "title": "Mur Cat",
+  "author": "皆本フランツ"
+ },
+ {
+  "id": "m079",
+  "key": "kym:stepan-the-cat:2329968",
+  "rarity": "SR",
+  "name": "紅酒貓",
+  "caption": "今晚不醉不歸，喵",
+  "title": "Stepan the Cat",
+  "author": "loveyoustepan"
+ },
+ {
+  "id": "m080",
+  "key": "kym:woman-yelling-at-a-cat:1505718",
+  "focus": "47% 45%",
+  "title": "Smudge the Cat",
+  "rarity": "SSR",
+  "name": "沙拉貓",
+  "caption": "我只是吃個菜，你兇屁喔",
+  "author": "smudge_lord"
+ },
+ {
+  "id": "m081",
+  "key": "kym:cats-can-have-little-a-salami:icon",
+  "rarity": "R",
+  "name": "薩拉米貓",
+  "caption": "貓咪可以吃一點點薩拉米"
+ },
+ {
+  "id": "m082",
+  "key": "kym:cat-at-doorbell:icon",
+  "rarity": "R",
+  "name": "按門鈴貓",
+  "caption": "開門！我回來了！",
+  "title": "Cat at Doorbell",
+  "crop": [
+   0.1,
+   0.05,
+   0.95,
+   0.92
+  ]
+ },
+ {
+  "id": "m083",
+  "key": "if:8w5zhu",
+  "rarity": "N",
+  "name": "想睡貓",
+  "caption": "好睏，五分鐘就好"
+ },
+ {
+  "id": "m084",
+  "key": "if:3e5sun",
+  "rarity": "N",
+  "name": "起床貓",
+  "caption": "醒了，但代價是什麼"
+ },
+ {
+  "id": "m085",
+  "key": "if:ut9dy",
+  "focus": "72% 50%",
+  "rarity": "N",
+  "name": "打字貓",
+  "caption": "老闆，報告快好了"
+ },
+ {
+  "id": "m086",
+  "key": "if:2ycvju",
+  "rarity": "N",
+  "name": "接線生貓",
+  "caption": "喂？您好，這裡是貓"
+ },
+ {
+  "id": "m087",
+  "key": "tn:8804953329382233463",
+  "rarity": "SR",
+  "name": "賓格斯",
+  "caption": "沒有毛，但有很多愛",
+  "t": 3.26,
+  "title": "Bingus"
+ },
+ {
+  "id": "m088",
+  "key": "kym:big-floppa:icon",
+  "focus": "40% 50%",
+  "rarity": "SR",
+  "name": "佛洛帕",
+  "caption": "耳朵很大，你有意見？"
+ },
+ {
+  "id": "m089",
+  "key": "kym:sogga:2060925",
+  "focus": "50% 25%",
+  "rarity": "N",
+  "name": "薩嘎",
+  "caption": "浴缸是我的，你去別間"
+ },
+ {
+  "id": "m090",
+  "key": "if:6m83oo",
+  "title": "Pallas's Cat",
+  "rarity": "N",
+  "name": "兔猻",
+  "caption": "身體是圓的，腿是短的"
+ },
+ {
+  "id": "m091",
+  "key": "kym:snow-leopard-paws-at-you:3338589",
+  "focus": "50% 30%",
+  "rarity": "N",
+  "name": "雪豹舉手",
+  "caption": "抓抓抓，抓到你了",
+  "title": "Snow Leopard Paws at You"
+ },
+ {
+  "id": "m092",
+  "key": "kym:mewing-cat:icon",
+  "rarity": "N",
+  "name": "Mewing貓",
+  "caption": "下顎線練起來",
+  "title": "Mewing Cat"
+ },
+ {
+  "id": "m093",
+  "key": "if:1mvqvk",
+  "focus": "50% 12%",
+  "rarity": "SR",
+  "name": "超長貓",
+  "caption": "我還沒結束，還在長"
+ },
+ {
+  "id": "m094",
+  "key": "kym:persian-cat-room-guardian:1077553",
+  "focus": "50% 25%",
+  "rarity": "R",
+  "name": "房間守衛",
+  "caption": "此房由我守護，閒人勿進"
+ },
+ {
+  "id": "m095",
+  "key": "kym:if-it-fits-i-sits:264185",
+  "rarity": "N",
+  "name": "塞得進去",
+  "caption": "塞得進去，就是我的"
+ },
+ {
+  "id": "m096",
+  "key": "kym:maru-the-cat:icon",
+  "rarity": "R",
+  "name": "丸丸",
+  "caption": "看到箱子就是要進去"
+ },
+ {
+  "id": "m097",
+  "key": "kym:lil-bub:icon",
+  "rarity": "R",
+  "name": "小布",
+  "caption": "舌頭出門透透氣"
+ },
+ {
+  "id": "m098",
+  "key": "kym:colonel-meow:419701",
+  "rarity": "N",
+  "name": "喵上校",
+  "caption": "全體立正，本上校駕到"
+ },
+ {
+  "id": "m099",
+  "key": "if:6wnfpb",
+  "focus": "62% 50%",
+  "title": "Henri, le Chat Noir",
+  "rarity": "N",
+  "name": "憂鬱亨利",
+  "caption": "存在的意義，是什麼呢"
+ },
+ {
+  "id": "m100",
+  "key": "kym:venus-the-two-faced-cat:389247",
+  "rarity": "N",
+  "name": "雙面貓",
+  "caption": "左臉上班，右臉下班"
+ },
+ {
+  "id": "m101",
+  "key": "if:1bh7",
+  "rarity": "R",
+  "name": "商務貓",
+  "caption": "三點的會取消，我要看鳥"
+ },
+ {
+  "id": "m102",
+  "key": "kym:i-should-buy-a-boat-cat:icon",
+  "focus": "80% 50%",
+  "rarity": "R",
+  "name": "買船貓",
+  "caption": "我想，我該買艘船了"
+ },
+ {
+  "id": "m103",
+  "key": "if:uhdh2",
+  "title": "Ceiling Cat",
+  "rarity": "R",
+  "name": "天花板貓",
+  "caption": "我一直都在看著你喔"
+ },
+ {
+  "id": "m104",
+  "key": "if:2fkday",
+  "title": "Monorail Cat",
+  "rarity": "N",
+  "name": "單軌貓",
+  "caption": "前方到站：扶手站"
+ },
+ {
+  "id": "m105",
+  "key": "kym:limecat:icon",
+  "rarity": "N",
+  "name": "萊姆貓",
+  "caption": "萊姆帽戴好，不准笑"
+ },
+ {
+  "id": "m106",
+  "key": "kym:hang-in-there-baby:1166377",
+  "rarity": "N",
+  "name": "撐住貓",
+  "caption": "撐住啊，快週末了",
+  "title": "Hang In There, Baby",
+  "crop": [
+   0,
+   0,
+   1,
+   0.8
+  ]
+ },
+ {
+  "id": "m107",
+  "key": "kym:do-you-think-this-is-a-game:191081",
+  "rarity": "N",
+  "name": "你當遊戲貓",
+  "caption": "你以為這是在玩嗎？",
+  "title": "Do You Think This Is a Game?",
+  "crop": [
+   0,
+   0,
+   1,
+   0.85
+  ]
+ },
+ {
+  "id": "m108",
+  "key": "kym:chemistry-cat:155144",
+  "focus": "50% 25%",
+  "rarity": "N",
+  "name": "化學貓",
+  "caption": "講個化學笑話，可是沒反應"
+ },
+ {
+  "id": "m109",
+  "key": "if:24uu",
+  "focus": "50% 65%",
+  "rarity": "N",
+  "name": "散步貓",
+  "caption": "老子走路有風"
+ },
+ {
+  "id": "m110",
+  "key": "if:8o8i",
+  "rarity": "N",
+  "name": "請坐貓",
+  "caption": "坐，我們好好談談"
+ },
+ {
+  "id": "m111",
+  "key": "if:2k1lhy",
+  "rarity": "N",
+  "name": "躲貓貓",
+  "caption": "噓，牠們看不到我"
+ },
+ {
+  "id": "m112",
+  "key": "if:7snc",
+  "rarity": "N",
+  "name": "貓幫",
+  "caption": "你走錯巷子了吧"
+ },
+ {
+  "id": "m113",
+  "key": "if:9sqpc",
+  "rarity": "N",
+  "name": "帥貓不回頭",
+  "caption": "帥的貓不看爆炸"
+ },
+ {
+  "id": "m114",
+  "key": "if:6td9n5",
+  "rarity": "N",
+  "name": "墨鏡貓",
+  "caption": "墨鏡一戴，誰都不愛"
+ },
+ {
+  "id": "m115",
+  "key": "if:77km4",
+  "rarity": "N",
+  "name": "披薩貓",
+  "caption": "我就是披薩本人"
+ },
+ {
+  "id": "m116",
+  "key": "if:633swt",
+  "rarity": "N",
+  "name": "漩渦貓",
+  "caption": "這個洞…通往哪裡？"
+ },
+ {
+  "id": "m117",
+  "key": "if:30cls",
+  "rarity": "N",
+  "name": "互毆貓",
+  "caption": "你再說一次我胖試試看"
+ },
+ {
+  "id": "m118",
+  "key": "kym:drooling-cat-crowd-of-drooling-cats:icon",
+  "rarity": "N",
+  "name": "流口水",
+  "caption": "有人說…罐罐？"
+ },
+ {
+  "id": "m119",
+  "key": "kym:jinx-the-cat:2349700",
+  "focus": "50% 35%",
+  "rarity": "N",
+  "name": "金克斯",
+  "caption": "黑黑的，很可愛吧"
+ },
+ {
+  "id": "m120",
+  "key": "kym:oupi-goupi:icon",
+  "rarity": "N",
+  "name": "歐皮咕皮",
+  "caption": "我還小，不要兇我"
+ }
 ]
